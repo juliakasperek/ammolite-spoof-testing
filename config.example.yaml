@@ -1,0 +1,4 @@
+# Copy to config.yaml and point these at your own data.
+# Swap in the controlled Ammolite dataset here once it's available.
+data_dir: data/sample
+output_dir: results

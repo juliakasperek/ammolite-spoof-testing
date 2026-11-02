@@ -1,0 +1,5 @@
+# Add packages here as the team starts using them, e.g.:
+# opencv-python
+# numpy
+# scikit-image
+# matplotlib

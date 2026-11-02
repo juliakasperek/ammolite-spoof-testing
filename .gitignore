@@ -218,3 +218,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project data and outputs: never commit images or results
+data/controlled/
+results/*
+!results/.gitkeep
+config.yaml
+.DS_Store
