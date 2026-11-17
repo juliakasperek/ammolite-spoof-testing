@@ -32,14 +32,7 @@ Collected a working set of real images (stored locally only, never committed):
 | `data/controlled/ammolite/` | Photos of Ammolite samples | 413 |
 | `data/controlled/texture/` | Texture reference images | 29 |
 
-### 4. Setup check script
-
-Wrote `src/test.py` to confirm that Python, OpenCV, and the dataset are working together.
-It opens the first Ammolite photo, applies a Gaussian blur (a simple example of an
-image-manipulation attack), and saves the result to `results/test_blurred.jpg`.
-On the current dataset it runs successfully and reports 413 usable photos.
-
-### 5. Baseline matcher
+### 4. Baseline matcher
 
 Wrote `src/matcher.py`, a stand-in for the future scanner. It compares two photos and
 returns a score: how many distinctive spots (crack edges, pattern details) line up
@@ -50,7 +43,7 @@ It works in greyscale, so it judges the pattern, not the colour.
 python src/matcher.py path/to/photo1.jpg path/to/photo2.jpg
 ```
 
-### 6. Synthetic dataset
+### 5. Synthetic dataset
 
 The real photos have only one image per stone, so they can't show whether the matcher
 recognizes the same stone across different captures. `src/generate_synthetic.py` builds
@@ -66,7 +59,7 @@ a labelled set of simulated gems instead:
 The images are generated from a fixed seed, so every run produces the same dataset.
 They are saved to `data/synthetic/`, which git ignores; run the script to recreate them.
 
-### 7. Matcher evaluation on the synthetic dataset
+### 6. Matcher evaluation on the synthetic dataset
 
 `src/test_synthetic.py` runs 334 comparisons to answer two questions:
 
@@ -134,7 +127,6 @@ It saves every score to `results/synthetic_scores.csv` and a chart to
 | `docs/05-physical-validation/` | Future physical validation protocol |
 | `docs/06-final-report/` | Final technical report & presentation |
 | `research/` | Literature notes and references |
-| `src/test.py` | Setup check |
 | `src/matcher.py` | Baseline matcher |
 | `src/generate_synthetic.py` | Synthetic dataset generator |
 | `src/test_synthetic.py` | Matcher evaluation on the synthetic dataset |
@@ -158,7 +150,6 @@ cp config.example.yaml config.yaml
 Run these from the repository folder with the environment active (`(venv)` shows in the Terminal):
 
 ```bash
-python src/test.py                  # setup check (needs photos in data/controlled/ammolite/)
 python src/generate_synthetic.py    # creates the 120 synthetic images (about 10 seconds)
 python src/test_synthetic.py        # runs the 334 comparisons (about 30 seconds)
 ```
