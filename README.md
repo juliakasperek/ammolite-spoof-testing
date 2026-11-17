@@ -89,3 +89,5 @@ python src/test.py
 ## Team
 
 - Julia Kasperek
+- Muddassir Khalid
+- Dhivyarackshana Sridharan
