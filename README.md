@@ -107,13 +107,66 @@ It saves every score to `results/synthetic_scores.csv` and a chart to
 - The sample is small; a single blurry image determines the false-reject rate.
 - Unrelated gems were compared reference-to-reference only, not with blurred or glare variations.
 
+### 7. Attacks (fakes) and attack tests
+
+`src/spoof_tests/` has one small file per trick an attacker could use to make a fake.
+Each one takes a photo and a strength (0 = no change, 1 = very strong) and returns a faked copy:
+
+| File | Trick |
+|---|---|
+| `colour.py` | Change the colours (hue, colour strength, brightness) |
+| `geometry.py` | Rotate or crop the photo |
+| `blur_noise.py` | Make the photo blurry or grainy |
+| `compression.py` | Save the photo as a low-quality JPEG |
+| `screen.py` | Make it look like a photo of a phone screen (pixel grid, wavy moiré stripes, blue tint, glare) |
+| `splice.py` | Cut part of another gem's photo and paste it onto this one |
+| `fake_pattern.py` | Draw a brand-new fake gem with the same main colour but its own cracks |
+
+`src/run_attacks.py` tests them. For each of the 20 synthetic gems, the scanner's saved
+photo is `reference.png` and the attacker's photo is `angle.png` (a different photo of the
+same gem). It makes every fake at three strengths (weak 0.2, medium 0.5, strong 1.0),
+compares each fake with the saved photo using the matcher, and counts the fake as having
+**fooled** the matcher if it scores 15 or more. It saves the fakes to `results/attacks/`,
+the scores to `results/attack_scores.csv`, and a chart to `results/attack_scores.png`.
+
+**Results** (share of the 20 gems where the fake fooled the matcher)
+
+| Attack | Weak | Medium | Strong |
+|---|---|---|---|
+| No attack (attacker's photo as is) | 100% | | |
+| Colour | 100% | 100% | 100% |
+| Rotate | 100% | 100% | 100% |
+| Crop | 100% | 100% | 70% |
+| Blur | 100% | 80% | 0% |
+| Grain | 100% | 100% | 100% |
+| Compression | 100% | 100% | 100% |
+| Phone screen | 100% | 100% | 50% |
+| Cut and paste | 100% | 95% | 0% |
+| Fully fake pattern | 0% | | |
+
+**Findings**
+
+- Almost every fake fooled the matcher. Any fake that keeps the real gem's crack pattern
+  passes: changed colours, rotation, grain, low JPEG quality, and the phone-screen photo.
+- The matcher only checks *whether the pattern is the same*, not *whether it is looking at a
+  real gem*. On its own it gives no protection against copies of a real gem's photo.
+- The fakes that fail are the ones that destroy the pattern: very strong blur, a very small
+  crop, mostly replacing the gem with another gem, or a brand-new pattern (scores 4–7).
+- With half of the photo replaced by another gem, 95% still passed, so a partial copy is enough.
+- A fake detector (liveness check) is needed to catch the copies the matcher accepts.
+
+**Limitations**
+
+- Simulated gems and simulated attacks, not real fakes held up to a real scanner.
+- The phone-screen and colour attacks are digital copies of the effects; a real screen or
+  print may look different.
+
 ### Next steps
 
+- Build the fake detector (liveness check): look for screen patterns, JPEG blockiness,
+  pasted seams, and colours that don't change between two angles
 - Add two-angle captures (angle A and angle B) to the synthetic dataset
-- Build a liveness check (colour shift between angles, screen and print artefacts) and a
-  full verification pipeline: enrol, capture, liveness check, pattern match, decision
-- Implement the attacks from the team's attack list in `src/spoof_tests/`, starting with
-  the Critical ones (A2 screen replay, A1 printed photo)
+- Build a full verification pipeline: enrol, capture, liveness check, pattern match, decision
 - Read data locations from `config.yaml` instead of fixed paths
 
 ## Repository layout
@@ -130,7 +183,8 @@ It saves every score to `results/synthetic_scores.csv` and a chart to
 | `src/matcher.py` | Baseline matcher |
 | `src/generate_synthetic.py` | Synthetic dataset generator |
 | `src/test_synthetic.py` | Matcher evaluation on the synthetic dataset |
-| `src/spoof_tests/` | Reusable digital attack tests (in progress) |
+| `src/spoof_tests/` | Attacks: one file per trick for making a fake |
+| `src/run_attacks.py` | Tests whether the fakes fool the matcher |
 | `data/sample/` | Public, open-license, or simulated images (record each image's source and licence) |
 | `data/controlled/` | Controlled Ammolite and texture images; ignored by git, never committed |
 | `data/synthetic/` | Generated synthetic dataset; ignored by git, recreate with the generator |
@@ -152,6 +206,7 @@ Run these from the repository folder with the environment active (`(venv)` shows
 ```bash
 python src/generate_synthetic.py    # creates the 120 synthetic images (about 10 seconds)
 python src/test_synthetic.py        # runs the 334 comparisons (about 30 seconds)
+python src/run_attacks.py           # makes the fakes and tests them (about 30 seconds)
 ```
 
 ## Team
