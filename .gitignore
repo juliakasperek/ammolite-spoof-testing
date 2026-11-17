@@ -221,6 +221,7 @@ __marimo__/
 
 # Project data and outputs: never commit images or results
 data/controlled/
+data/synthetic/
 results/*
 !results/.gitkeep
 config.yaml

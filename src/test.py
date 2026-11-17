@@ -1,5 +1,5 @@
-import cv2
-from pathlib import Path
+import cv2                 # OpenCV: opens, blurs and saves images
+from pathlib import Path   # makes working with folders and file paths easier
 
 """
 test.py - Setup check for the Ammolite spoof-testing project
@@ -25,6 +25,7 @@ Notes:
 
 # Get every image file in the ammolite folder.
 photos = sorted(Path("data/controlled/ammolite").glob("*"))
+# Keep only image files (ignore anything else in the folder)
 photos = [p for p in photos if p.suffix.lower() in [".jpg", ".jpeg", ".png"]]
 
 # If no images were found, print a warning instead of crashing.
@@ -34,8 +35,10 @@ else:
     # Pick the first image in the list.
     photo = photos[0]
     img = cv2.imread(str(photo))
-    # Blur the image and save it into the results folder.
+    # Make the results folder if it doesn't exist yet
     Path("results").mkdir(exist_ok=True)
+    # Blur the image and save it into the results folder.
+    # (15, 15) is the blur size: bigger numbers = blurrier
     blurred = cv2.GaussianBlur(img, (15, 15), 0)
     cv2.imwrite("results/test_blurred.jpg", blurred)
     print(f"It worked! Blurred {photo.name} - check the results folder.")
