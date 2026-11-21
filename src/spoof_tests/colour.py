@@ -14,8 +14,8 @@ What it changes:
 The crack pattern is not changed at all, only the colours.
 """
 
-import cv2           # OpenCV: image processing
-import numpy as np   # NumPy: maths on whole images at once
+import cv2
+import numpy as np
 
 
 def change_colours(img, strength):

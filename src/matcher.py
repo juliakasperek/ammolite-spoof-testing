@@ -20,9 +20,9 @@ How to run:
     python src/matcher.py path/to/photo1.jpg path/to/photo2.jpg
 """
 
-import sys           # reads the photo paths typed after the command
-import cv2           # OpenCV: image processing and feature matching
-import numpy as np   # NumPy: maths on lists of numbers (here, spot positions)
+import sys
+import cv2
+import numpy as np
 
 # Photos are shrunk so the longest side is at most this many pixels (faster)
 MAX_SIZE = 1000

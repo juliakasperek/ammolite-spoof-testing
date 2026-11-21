@@ -13,13 +13,13 @@ How it works:
        as generate_synthetic.py (so it looks like our other fake gems)
 """
 
-import cv2           # OpenCV: image processing
-import numpy as np   # NumPy: maths on whole images at once
+import cv2
+import numpy as np
 
 # Reuse the gem-drawing code from generate_synthetic.py
 from generate_synthetic import make_gem_params, render_gem
 
-# Fixed seed so the fake gem comes out the same every run (results can be repeated)
+# Fixed starting number for the random parts, so every run gives the same result
 SEED = 99
 
 

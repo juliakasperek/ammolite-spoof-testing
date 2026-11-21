@@ -10,8 +10,8 @@ The question is: how much of the real gem needs to be left
 for the matcher to still say "same gem"?
 """
 
-import cv2           # OpenCV: image processing
-import numpy as np   # NumPy: maths on whole images at once
+import cv2
+import numpy as np
 
 # How wide the soft edge between the two photos is, in pixels.
 # A soft edge hides the cut, so the seam is harder to see.

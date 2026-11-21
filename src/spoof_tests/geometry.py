@@ -8,7 +8,7 @@ The tricks:
 The pattern itself is not changed, only where it sits in the photo.
 """
 
-import cv2   # OpenCV: image processing
+import cv2
 
 
 def rotate(img, strength):

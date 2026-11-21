@@ -17,8 +17,8 @@ This file adds all five to a photo. The crack pattern stays,
 which is why this attack may fool a matcher that only looks at the pattern.
 """
 
-import cv2           # OpenCV: image processing
-import numpy as np   # NumPy: maths on whole images at once
+import cv2
+import numpy as np
 
 # Size of one screen pixel in our photo, in photo pixels
 SCREEN_PIXEL = 4

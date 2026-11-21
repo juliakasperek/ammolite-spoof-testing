@@ -8,7 +8,7 @@ The trick:
     some of the gem's detail.
 """
 
-import cv2   # OpenCV: image processing (and JPEG saving)
+import cv2
 
 
 def compress(img, strength):

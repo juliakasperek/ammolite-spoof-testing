@@ -32,11 +32,11 @@ from collections import defaultdict
 from itertools import combinations
 from pathlib import Path
 
-import matplotlib                # makes the chart
-matplotlib.use("Agg")            # save charts to files without opening a window
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from matcher import match         # our matcher from src/matcher.py
+from matcher import match
 
 # ---------------- Settings ----------------
 LABELS = Path("data/synthetic/labels.csv")   # made by generate_synthetic.py

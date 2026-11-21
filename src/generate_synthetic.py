@@ -26,14 +26,14 @@ Output:
     data/synthetic/gem_01/reference.png, lighting.png, angle.png, ...
     data/synthetic/labels.csv  (one row per image: path, gem ID, variation, look-alike partner)
 
-Everything is generated from a fixed seed, so running it again gives the same dataset.
+All the random parts start from a fixed number (MASTER_SEED), so running it again gives the same dataset.
 """
 
 import csv
 from pathlib import Path
 
-import cv2           # OpenCV: image processing (blur, warp, colour changes, saving)
-import numpy as np   # NumPy: maths on whole images at once (an image is a grid of numbers)
+import cv2
+import numpy as np
 
 # ---------------- Settings (change these if needed) ----------------
 OUTPUT_DIR = Path("data/synthetic")                    # where the images are saved
@@ -43,12 +43,6 @@ IMAGE_SIZE = 768                                       # pixels (square images)
 MASTER_SEED = 42                                       # change for a different dataset
 VARIATIONS = ["lighting", "angle", "rotation", "crop", "focus"]
 # -------------------------------------------------------------------
-#
-# A note on "seeds" and "rng":
-#   rng = random number generator. Giving it a fixed starting number (a "seed")
-#   means it produces the same "random" numbers every time. That's why the
-#   dataset comes out identical each run, so results can be repeated.
-
 
 def smooth_noise(rng, size, cells, octaves=3):
     """Soft random 'clouds' between 0 and 1, built by enlarging small random grids."""

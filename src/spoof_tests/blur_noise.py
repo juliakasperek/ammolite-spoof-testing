@@ -9,10 +9,10 @@ Both hide the fine details of the gem. The question is how much
 detail the matcher needs before it stops saying "same gem".
 """
 
-import cv2           # OpenCV: image processing
-import numpy as np   # NumPy: maths on whole images at once
+import cv2
+import numpy as np
 
-# Fixed seed so the grain comes out the same every run (results can be repeated)
+# Fixed starting number for the random parts, so every run gives the same result
 SEED = 7
 
 
