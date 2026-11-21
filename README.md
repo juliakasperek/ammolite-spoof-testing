@@ -1,7 +1,7 @@
 # Ammolite Spoof-Testing Framework
 
 Security and spoofing assessment framework for a proposed Ammolite-based optical
-authentication system. Riipen LevelUp project, 3-student team.
+authentication system. Riipen LevelUp project.
 
 > Private repository. Check with the employer before sharing code or results outside the team.
 
@@ -56,7 +56,7 @@ a labelled set of simulated gems instead:
   layout, but different gems
 - A `labels.csv` file listing every image's gem ID, variation, and look-alike partner
 
-The images are generated from a fixed seed, so every run produces the same dataset.
+The images are generated from a fixed input, so every run produces the same dataset.
 They are saved to `data/synthetic/`, which git ignores; run the script to recreate them.
 
 ### 6. Matcher evaluation on the synthetic dataset
@@ -226,11 +226,16 @@ False alarms: 0 of the 120 real photos were called fake.
 ### Next steps
 
 - Add two-angle captures (angle A and angle B) to the synthetic dataset, and a detector check
-  for colours that don't change between the two angles (real Ammolite does)
+  for colours that don't change between the two angles (real Ammolite does). This is meant
+  to catch spoofs that leave no screen, JPEG or seam clue, such as a high-quality print.
 - Test combined spoofs (for example a phone-screen photo that is also rotated and blurry)
-- Match the three groups (normal change, different gem, spoofing) to the threat model
-- Build a full verification pipeline: enrol, capture, liveness check, pattern match, decision
-- Read data locations from `config.yaml` instead of fixed paths
+- Run the photo changes and the detector on the real Ammolite photos in `data/controlled/`,
+  not only on the synthetic gems (results stay local, since the photos are controlled)
+- Match the three groups (normal change, different gem, spoofing) to the threat model, and
+  write up `docs/01-threat-model/` and `docs/02-attack-taxonomy/`
+- Put the matcher and detector together into one verify step (saved photo + new photo ->
+  accept or reject), so the scanner's decision lives in one place
+- Read data locations from `config.yaml` instead of fixed paths (low priority)
 
 ## Repository layout
 
