@@ -1,0 +1,8 @@
+truth_group,family,n,detector_alerts,detector_alert_rate,matcher_accepted,matcher_accept_rate,combined_accepted,combined_accept_rate
+genuine,legitimate_jpeg,32,24,0.75,32,1.0,8,0.25
+genuine,original_variations,48,0,0.0,48,1.0,48,1.0
+simulated_spoof,screen_plus_blur,24,4,0.1667,14,0.5833,10,0.4167
+simulated_spoof,screen_plus_jpeg,24,24,1.0,22,0.9167,0,0.0
+simulated_spoof,screen_simulation,24,24,1.0,21,0.875,0,0.0
+simulated_spoof,splice_plus_jpeg,16,16,1.0,15,0.9375,0,0.0
+simulated_spoof,splice_simulation,16,12,0.75,15,0.9375,4,0.25
