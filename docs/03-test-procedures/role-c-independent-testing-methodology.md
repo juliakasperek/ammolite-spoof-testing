@@ -96,7 +96,7 @@ The numbers above come from `holdout_scores.csv` and `holdout_summary.csv` gener
 
 ## What I noticed
 
-The detector flagged every basic screen simulation. But once I added blur, it only flagged 4 of the 24 images. Ten of the blurred cases also passed the matcher, so the combined system accepted them.
+The detector flagged every basic screen simulation. But once I added blur, it only flagged 4 of the 24 images. The matcher accepted 14 of the 24 blurred screen images. After the detector checked them, 10 were still accepted by the system.
 
 The detector also flagged 24 genuine images after JPEG compression. This is worth checking because real cameras and image uploads often use JPEG compression. In this test, a correctly labelled specimen could be rejected because its image had been compressed.
 
