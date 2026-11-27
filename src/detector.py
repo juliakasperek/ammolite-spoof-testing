@@ -17,10 +17,18 @@ The three checks:
 
 Each check gives a score. If a score is above its limit, the photo is called fake.
 
+Before those checks, there is a sharpness check:
+    Blur hides the clues above (for example, it smudges a screen's pixel grid),
+    and blurry photos are hard for the matcher too. So a photo that is too
+    blurry is not checked at all: the scanner asks for a retake instead.
+
 How the limits were chosen:
     Each check was run on all 120 real synthetic photos (reference + 5 variations
     for each gem). Each limit was set above the highest real score, so no real
     photo is flagged. (Highest real scores: screen 21, JPEG 1.03, seam 14.)
+    The sharpness limit sits between the sharp real photos (lowest 10) and the
+    blurred screen fakes (highest 6). The slightly blurry real photos ("focus",
+    1 to 10) mostly fall below it, so they are asked to retake too.
 
 How to run (checks one photo):
     source venv/bin/activate
@@ -35,6 +43,8 @@ import numpy as np
 SCREEN_LIMIT = 50
 JPEG_LIMIT = 1.10
 SEAM_LIMIT = 17
+# A sharpness score BELOW this limit = too blurry, ask for a retake
+SHARP_LIMIT = 7
 # --------------------------------------------------------------------------
 
 # Part of the photo to skip on each side (12%). Photos taken at an angle or
@@ -47,6 +57,24 @@ def middle_part(img):
     h, w = img.shape[:2]
     m = int(EDGE_SKIP * min(h, w))
     return img[m:h - m, m:w - m]
+
+
+def sharpness_score(img):
+    """How sharp the photo is. Sharp photos have lots of crisp edges (high score),
+    blurry photos have soft edges (low score)."""
+    grey = cv2.cvtColor(middle_part(img), cv2.COLOR_BGR2GRAY).astype(np.float32)
+    # Smooth away tiny speckles first. Otherwise someone could add grain to a
+    # blurry photo and it would look "sharp", because grain has lots of tiny edges.
+    grey = cv2.GaussianBlur(grey, (0, 0), 1.0)
+    # The Laplacian is big where brightness changes suddenly (a crisp edge)
+    # and close to 0 where it changes slowly. More variety = more crisp edges.
+    edges = cv2.Laplacian(grey, cv2.CV_32F)
+    return float(edges.var())
+
+
+def too_blurry(img):
+    """True if the photo is too blurry to check, so the scanner should ask for a retake."""
+    return sharpness_score(img) < SHARP_LIMIT
 
 
 def screen_score(img):
@@ -142,6 +170,11 @@ if __name__ == "__main__":
     if img is None:
         print(f"Could not open {sys.argv[1]}")
         sys.exit(1)
+    sharpness = sharpness_score(img)
+    print(f"Sharpness:    {sharpness:.1f}   (must be at least {SHARP_LIMIT})")
+    if sharpness < SHARP_LIMIT:
+        print("Result: TOO BLURRY - please retake the photo")
+        sys.exit(0)
     scores, caught_by = check(img)
     print(f"Screen score: {scores['screen']:.1f}   (limit {SCREEN_LIMIT})")
     print(f"JPEG score:   {scores['jpeg']:.2f}   (limit {JPEG_LIMIT})")

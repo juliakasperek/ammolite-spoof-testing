@@ -12,28 +12,33 @@ The changes are split into three groups, because each group has a different righ
        Right answer: ACCEPT. Rejecting a real gem is a mistake.
     2. Different gem: a gem that is not the real one (a brand-new fake pattern).
        Right answer: REJECT.
-    3. Spoofing: a copy of the real gem's photo (phone screen, low-quality JPEG copy,
-       cut-and-paste). The pattern is right, but it is not the real gem.
-       Right answer: REJECT.
+    3. Spoofing: a copy of the real gem's photo (phone screen, phone screen + blur,
+       low-quality JPEG copy, cut-and-paste). The pattern is right, but it is not
+       the real gem. Right answer: REJECT.
 
 We test two versions of the scanner:
     - Matcher only: accepts if the matcher score is at or above CUTOFF
-    - Matcher + detector: also needs the fake detector (detector.py) to say "looks real"
+    - Full scanner: first asks for a retake if the photo is too blurry, then needs
+      the matcher to say "same gem" AND the fake detector (detector.py) to say "looks real"
+
+So the full scanner can give three answers: accepted, asked to retake, or rejected.
+A retake is not a mistake for a real gem (the owner just takes the photo again),
+and it never lets a fake in.
 
 What it does:
     1. Reads data/synthetic/labels.csv (made by generate_synthetic.py)
     2. False alarm test: runs the detector on all 120 real photos, to check
-       it doesn't call real gems fake
+       it doesn't call real gems fake (and counts how many are asked to retake)
     3. For each of the 20 gems:
          - the saved photo is the gem's reference.png
          - the new photo is the gem's angle.png (a different photo of the same gem)
          - makes every change from the new photo, at 3 strengths
          - compares each changed photo with the saved photo using the matcher
-         - runs the detector on each changed photo
+         - runs the sharpness check and the detector on each changed photo
     4. Saves the changed photos to results/attacks/, every score to
        results/attack_scores.csv, and a chart to results/attack_scores.png
-    5. Prints a summary for each group: how often each version of the scanner
-       gave the right answer
+    5. Prints a summary for each group: how often the matcher alone gave the right
+       answer, and how often the full scanner accepted, asked to retake, or rejected
 
 How to run:
     source venv/bin/activate
@@ -51,7 +56,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from matcher import match
-from detector import check
+from detector import check, sharpness_score, SHARP_LIMIT
 from test_synthetic import load_labels
 from spoof_tests.colour import change_colours
 from spoof_tests.geometry import rotate, crop
@@ -70,14 +75,15 @@ STRENGTHS = {"weak": 0.2, "medium": 0.5, "strong": 1.0}
 # 10 means gem_01 uses gem_11, so it's never its look-alike twin.
 SPLICE_OFFSET = 10
 # Dot colours on the chart
-COLOURS = {"accepted": "#eb6834", "rejected by detector": "#2a78d6", "rejected by matcher": "#8a8a85"}
+COLOURS = {"accepted": "#eb6834", "asked to retake": "#d9a400",
+           "rejected by detector": "#2a78d6", "rejected by matcher": "#8a8a85"}
 # ------------------------------------------
 
 # The three groups, which changes belong to each, and the right answer for each
 GROUPS = {
     "normal change": ["no change", "colour", "rotate", "crop", "blur", "grain"],
     "different gem": ["fake pattern"],
-    "spoofing": ["screen", "compression", "splice"],
+    "spoofing": ["screen", "screen + blur", "compression", "splice"],
 }
 RIGHT_ANSWER = {"normal change": "accept", "different gem": "reject", "spoofing": "reject"}
 # Look up the group of each change, e.g. GROUP_OF["screen"] -> "spoofing"
@@ -102,6 +108,10 @@ def make_fakes(photo, other):
     for name, attack in SIMPLE_ATTACKS.items():
         for level, s in STRENGTHS.items():
             fakes.append((name, level, attack(photo, s)))
+    # Phone screen with a light blur on top (blur amount 1.7, like in Muddassir's test).
+    # Blur smudges the screen's pixel grid, so this is harder to catch.
+    for level, s in STRENGTHS.items():
+        fakes.append(("screen + blur", level, blur(screen_photo(photo, s), 0.1)))
     # Cut-and-paste needs a second gem's photo
     for level, s in STRENGTHS.items():
         fakes.append(("splice", level, splice(photo, other, s)))
@@ -111,7 +121,9 @@ def make_fakes(photo, other):
 
 
 def outcome(r):
-    """What the matcher + detector scanner did with one photo."""
+    """What the full scanner did with one photo."""
+    if r["too_blurry"]:
+        return "asked to retake"
     if not r["accepted_by_matcher"]:
         return "rejected by matcher"
     return "rejected by detector" if r["caught_by"] else "accepted"
@@ -125,41 +137,52 @@ def is_right(accepted, group):
 def false_alarm_test(gems):
     """Run the detector on every real photo. A real photo called fake is a false alarm."""
     real = [path for imgs in gems.values() for path in imgs.values()]
-    alarms = []
+    alarms, retakes = [], defaultdict(int)
     for path in real:
-        _, caught_by = check(cv2.imread(path))
+        img = cv2.imread(path)
+        # Count photos that would be asked to retake, by photo type (e.g. "focus")
+        if sharpness_score(img) < SHARP_LIMIT:
+            retakes[Path(path).stem] += 1
+        _, caught_by = check(img)
         if caught_by:
             alarms.append((path, caught_by))
     print(f"\n=== False alarms: real photos the detector called fake ===")
     print(f"{len(alarms)} of {len(real)} real photos ({len(alarms) / len(real):.0%})")
     for path, caught_by in alarms:
         print(f"  {path} (caught by {', '.join(caught_by)})")
+    print(f"\n=== Real photos that would be asked to retake (sharpness under {SHARP_LIMIT}) ===")
+    print(f"{sum(retakes.values())} of {len(real)} real photos: "
+          + (", ".join(f"{n} {kind}" for kind, n in retakes.items()) or "none"))
 
 
 def summarize(results):
-    """Print one table per group: how often each version of the scanner gave the right answer."""
+    """Print one table per group: how often the matcher alone gave the right answer,
+    and what the full scanner did (accepted, asked to retake, or rejected)."""
     rows_by_change = defaultdict(list)
     for r in results:
         rows_by_change[(r["attack"], r["strength"])].append(r)
 
-    print(f"\n=== How often the scanner gave the right answer (matcher cut-off {CUTOFF}) ===")
+    def line(name, level, rows):
+        """Print one row: matcher-only right answers, then what the full scanner did."""
+        matcher_only = sum(r["right_matcher_only"] for r in rows) / len(rows)
+        share = lambda result: sum(outcome(r) == result for r in rows) / len(rows)
+        rejected = share("rejected by matcher") + share("rejected by detector")
+        # Which detector checks said "fake" (only for photos that got that far)
+        checks = sorted({c for r in rows if outcome(r) == "rejected by detector" for c in r["caught_by"]})
+        print(f"{name:<15}{level:<9}{matcher_only:>13.0%}   {share('accepted'):>9.0%}{share('asked to retake'):>9.0%}"
+              f"{rejected:>10.0%}   {', '.join(checks) or '-'}")
+
+    print(f"\n=== Results (matcher cut-off {CUTOFF}, sharpness limit {SHARP_LIMIT}) ===")
+    print("Matcher only = how often the matcher alone gave the right answer")
+    print("Accepted / Retake / Rejected = what the full scanner did")
     for group in GROUPS:
         print(f"\n--- {group.upper()} (right answer: {RIGHT_ANSWER[group]}) ---")
-        print(f"{'Change':<14}{'Strength':<10}{'Matcher only':>14}{'Matcher + detector':>20}   Caught by")
+        print(f"{'Change':<15}{'Strength':<9}{'Matcher only':>13}   {'Accepted':>9}{'Retake':>9}{'Rejected':>10}   Caught by")
         for (attack, level), rows in rows_by_change.items():
-            if GROUP_OF[attack] != group:
-                continue
-            # Share of photos where each version of the scanner gave the right answer
-            matcher_only = sum(r["right_matcher_only"] for r in rows) / len(rows)
-            with_detector = sum(r["right_with_detector"] for r in rows) / len(rows)
-            # Which detector checks said "fake" (only for photos the matcher accepted)
-            checks = sorted({c for r in rows if r["accepted_by_matcher"] for c in r["caught_by"]})
-            print(f"{attack:<14}{level:<10}{matcher_only:>14.0%}{with_detector:>20.0%}   {', '.join(checks) or '-'}")
+            if GROUP_OF[attack] == group:
+                line(attack, level, rows)
         # One total line for the whole group
-        rows = [r for r in results if r["group"] == group]
-        matcher_only = sum(r["right_matcher_only"] for r in rows) / len(rows)
-        with_detector = sum(r["right_with_detector"] for r in rows) / len(rows)
-        print(f"{'ALL':<24}{matcher_only:>14.0%}{with_detector:>20.0%}")
+        line("ALL", "", [r for r in results if r["group"] == group])
 
     # Put the rows in group order for the chart
     return {key: rows_by_change[key] for group in GROUPS for key in rows_by_change
@@ -168,7 +191,7 @@ def summarize(results):
 
 def plot(rows_by_change, path):
     """One row of dots per change and strength, sorted into the three groups,
-    coloured by what the matcher + detector scanner did with each photo."""
+    coloured by what the full scanner did with each photo."""
     labels = list(rows_by_change)
     fig, ax = plt.subplots(figsize=(9, 0.32 * len(labels) + 1.6))
     for i, key in enumerate(labels):
@@ -201,7 +224,7 @@ def plot(rows_by_change, path):
     ax.set_yticklabels([a if l == "-" else f"{a} ({l})" for a, l in labels], fontsize=8)
     ax.invert_yaxis()
     ax.set_xlabel("Matcher score vs the saved photo (inliers, log scale)")
-    ax.set_title("What does the scanner (matcher + detector) do with each photo?", loc="left")
+    ax.set_title("What does the full scanner do with each photo?", loc="left")
     for side in ["top", "right", "left"]:
         ax.spines[side].set_visible(False)
     ax.grid(axis="x", color="#e1e0d9", linewidth=0.8)
@@ -230,39 +253,44 @@ def main():
         other_id = gem_ids[(i + SPLICE_OFFSET) % len(gem_ids)]
         other = cv2.imread(gems[other_id]["reference"])
 
-        # 3. Make every changed photo, save it, compare it with the saved photo, and run the detector
+        # 3. Make every changed photo, save it, compare it with the saved photo,
+        #    and run the sharpness check and the detector
         folder = FAKES_DIR / g
         folder.mkdir(exist_ok=True)
         for attack, level, fake in make_fakes(photo, other):
-            # File name like "screen_strong.png" (spaces become underscores)
-            name = attack.replace(" ", "_") + ("" if level == "-" else f"_{level}")
+            # File name like "screen_blur_strong.png" (spaces and "+" become underscores)
+            name = attack.replace(" + ", "_").replace(" ", "_") + ("" if level == "-" else f"_{level}")
             path = folder / f"{name}.png"
             cv2.imwrite(str(path), fake)
             score, _ = match(saved, str(path))
             checks, caught_by = check(fake)
+            sharpness = sharpness_score(fake)
             group = GROUP_OF[attack]
             accepted_by_matcher = score >= CUTOFF
-            accepted_with_detector = accepted_by_matcher and not caught_by
+            # The full scanner accepts only if the photo is sharp enough, the matcher
+            # says "same gem", and the detector says "looks real"
+            accepted_full = sharpness >= SHARP_LIMIT and accepted_by_matcher and not caught_by
             results.append({"gem": g, "group": group, "right_answer": RIGHT_ANSWER[group],
                             "attack": attack, "strength": level, "score": score,
                             "accepted_by_matcher": accepted_by_matcher,
+                            "sharpness": round(sharpness, 2),
+                            "too_blurry": sharpness < SHARP_LIMIT,
                             "screen_score": round(checks["screen"], 2),
                             "jpeg_score": round(checks["jpeg"], 3),
                             "seam_score": round(checks["seam"], 2),
                             "caught_by": caught_by,
-                            "accepted_with_detector": accepted_with_detector,
+                            "accepted_full_scanner": accepted_full,
                             "right_matcher_only": is_right(accepted_by_matcher, group),
-                            "right_with_detector": is_right(accepted_with_detector, group),
                             "fake_image": str(path)})
         print(f"  {g} done")
 
     # 4. Save every score to a spreadsheet file (CSV)
     out = RESULTS_DIR / "attack_scores.csv"
     with open(out, "w", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=results[0].keys())
+        writer = csv.DictWriter(f, fieldnames=list(results[0].keys()) + ["outcome"])
         writer.writeheader()
         for r in results:
-            writer.writerow({**r, "caught_by": " ".join(r["caught_by"])})
+            writer.writerow({**r, "caught_by": " ".join(r["caught_by"]), "outcome": outcome(r)})
     print(f"All scores saved to {out}")
     print(f"Changed photos saved to {FAKES_DIR}/")
 

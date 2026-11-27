@@ -129,7 +129,7 @@ different right answer for the scanner:
 |---|---|---|---|
 | **Normal change** | colour, rotate, crop, blur, grain | **Accept** | The real gem, photographed a bit differently (light, position, focus, camera). Rejecting it is a mistake (a false reject). |
 | **Different gem** | fake pattern | **Reject** | Not the real gem. Accepting it lets the wrong gem through (a false accept). |
-| **Spoofing** | phone screen, JPEG copy, cut-and-paste | **Reject** | A copy of the real gem's photo: the pattern is right, but no real gem is there. |
+| **Spoofing** | phone screen, phone screen + blur, JPEG copy, cut-and-paste | **Reject** | A copy of the real gem's photo: the pattern is right, but no real gem is there. |
 
 `src/run_attacks.py` tests them. For each of the 20 synthetic gems, the scanner's saved
 photo is `reference.png` and the new photo is `angle.png` (a different photo of the same gem).
@@ -139,74 +139,81 @@ records whether that was the right answer for its group. It saves the changed ph
 `results/attacks/`, the scores to `results/attack_scores.csv`, and a chart to
 `results/attack_scores.png`.
 
-### 8. Fake detector
+### 8. Fake detector and sharpness check
 
-`src/detector.py` looks at one photo and checks for three clues that it is a copy:
+`src/detector.py` first checks that the photo is sharp enough, then looks for three clues
+that it is a copy:
 
 | Check | What it looks for | Limit |
 |---|---|---|
+| Sharpness | How crisp the edges are. Tiny speckles are smoothed away first, so adding grain can't make a blurry photo look sharp. Too blurry = **ask for a retake** | at least 7 |
 | Screen | A tiny, perfectly regular repeating pattern (a screen's pixel grid), found by splitting the photo into repeating waves (Fourier transform) | 50 |
 | JPEG | Brightness jumps at the edges of 8x8 squares, compared with everywhere else | 1.10 |
 | Seam | A sudden colour change along a straight line across or down the photo | 17 |
 
-The limits were set above the highest score of any of the 120 real synthetic photos
-(highest real scores: screen 21, JPEG 1.03, seam 14). Check one photo with:
+The copy limits were set above the highest score of any of the 120 real synthetic photos
+(highest real scores: screen 21, JPEG 1.03, seam 14). The sharpness limit sits between the
+sharp real photos (lowest 10) and blurred phone-screen fakes (highest 6).
+
+Why a sharpness check: blur smudges the clues the other checks look for. A phone-screen
+fake with a little blur hides its pixel grid and gets past the screen check. Blurry photos
+also make the matcher unreliable (a blurry real gem scored 17, a blurry look-alike 14).
+So a blurry photo is never matched: the scanner asks for a retake. For a real owner that
+costs a few seconds; a blurred fake never gets in.
+
+Check one photo with:
 
 ```bash
 python src/detector.py path/to/photo.png
 ```
 
 `src/run_attacks.py` tests two versions of the scanner: the **matcher only**, and the
-**matcher + detector** (the matcher must say "same gem" *and* the detector must say "looks real").
+**full scanner** (sharp enough, *and* the matcher says "same gem", *and* the detector says
+"looks real"). The full scanner gives one of three answers: accepted, asked to retake, or rejected.
 
 ### 9. Results by group
 
-Share of the 20 gems where the scanner gave the **right answer**:
-
 **Normal change (should accept)**
 
-| Change | Weak | Medium | Strong |
+| Change | Strength | Matcher only: accepted | Full scanner: accepted / retake / rejected |
 |---|---|---|---|
-| No change | 100% | | |
-| Colour | 100% | 100% | 100% |
-| Rotate | 100% | 100% | 100% |
-| Crop | 100% | 100% | 70% |
-| Blur | 100% | 80% | 0% |
-| Grain | 100% | 100% | 100% |
-| **All normal changes** | | | **91%** |
-
-The detector made no difference here (same results with and without it): it never
-flagged a normally changed photo as fake.
+| No change, colour, rotate, grain | all | 100% | 100% / 0% / 0% |
+| Crop | weak | 100% | 100% / 0% / 0% |
+| Crop | medium | 100% | 95% / 5% / 0% |
+| Crop | strong (30% of the gem) | 70% | 0% / 100% / 0% |
+| Blur | weak / medium / strong | 100% / 80% / 0% | 0% / 100% / 0% |
+| **All normal changes** | | **91%** | **75% / 25% / 0%** |
 
 **Different gem (should reject)**
 
-| Change | Matcher only | Matcher + detector |
+| Change | Matcher only: rejected | Full scanner: rejected |
 |---|---|---|
 | Fake pattern | 100% | 100% |
 
 **Spoofing (should reject)**
 
-| Change | Strength | Matcher only | Matcher + detector | Caught by |
+| Change | Strength | Matcher only: rejected | Full scanner: got in | Stopped by |
 |---|---|---|---|---|
-| JPEG copy | weak / medium / strong | 0% / 0% / 0% | **100% / 100% / 100%** | JPEG |
-| Phone screen | weak / medium / strong | 0% / 0% / 50% | **100% / 100% / 100%** | screen |
-| Cut-and-paste | weak / medium / strong | 0% / 5% / 100% | **100% / 100% / 100%** | seam |
-| **All spoofing** | | **17%** | **100%** | |
+| JPEG copy | weak / medium / strong | 0% / 0% / 0% | **0% / 0% / 0%** | JPEG check |
+| Phone screen | weak / medium / strong | 0% / 0% / 50% | **0% / 0% / 0%** | screen check, or retake (too blurry) |
+| Phone screen + blur | weak / medium / strong | 0% / 15% / 70% | **0% / 0% / 0%** | retake (too blurry) |
+| Cut-and-paste | weak / medium / strong | 0% / 5% / 100% | **0% / 0% / 0%** | seam check |
+| **All spoofing** | | **20%** | **0%** (65% rejected, 35% asked to retake) | |
 
-False alarms: 0 of the 120 real photos were called fake.
+Real photos: 0 of 120 were called fake. 17 of 120 were asked to retake, all of them the
+slightly blurry "focus" photos.
 
 **Findings**
 
-- **Normal changes:** the scanner accepts the real gem in 91% of changed photos. It only
-  fails on extreme changes: strong blur (0%), medium blur (80%), and a crop to 30% of the
-  gem (70%). Lighting/colour, rotation and grain never cause a false reject.
+- **Normal changes:** the full scanner never wrongly rejects the real gem. It accepts 75% of
+  changed photos and asks for a retake on the other 25%: every blurry photo and the tightest crop.
+  Lighting/colour, rotation and grain never cause a problem.
 - **Different gem:** a brand-new fake pattern is always rejected (scores 4–7, cut-off 15).
-- **Spoofing:** the matcher on its own almost never catches a copy (17%). It only checks
-  *whether the pattern is the same*, not *whether a real gem is there*. Even with half the
-  photo replaced by another gem, 95% of cut-and-paste copies were accepted.
-- **Spoofing with the detector:** every spoofing photo was rejected. The screen check has a
-  very large margin (lowest screen fake 161, highest real photo 21). The JPEG and seam checks
-  have smaller margins (1.18 vs 1.03, and 19.6 vs 14.1).
+- **Spoofing, matcher only:** the matcher alone stops only 20% of copies. It only checks
+  *whether the pattern is the same*, not *whether a real gem is there*.
+- **Spoofing, full scanner:** no copy got in. Sharp copies are caught by the screen, JPEG or
+  seam check. Blurred copies, including phone screens with blur added, are sent back for a retake
+  before they can be matched.
 
 **Limitations**
 
@@ -214,27 +221,32 @@ False alarms: 0 of the 120 real photos were called fake.
   screen or print may look different.
 - The detector was built knowing exactly which spoofs it would face, and its limits were set
   on the same real photos it was tested on. Real spoofs would be harder to catch.
-- Each spoof was tested on its own. A real attacker could combine them (for example, a phone
-  screen photo that is also rotated and blurry).
-- Spoofs that keep the pattern but don't leave a screen, JPEG or seam clue (for example a
-  high-quality print) are not tested yet; the two-angle colour check is meant for those.
+- The sharpness limit is close to the sharpest "focus" photos (up to 10, limit 7), and the
+  synthetic photos get their fine detail partly from added camera noise. The limit will need
+  to be set again on real photos.
+- Spoofs that keep the pattern and are sharp but leave no screen, JPEG or seam clue (for
+  example a high-quality print) are not caught yet; the two-angle colour check is meant for those.
 - The seam check finds straight seams only; a cut-and-paste with a wavy cut could get through.
 - The JPEG check assumes the 8x8 squares line up with the photo's edges. A JPEG that is then
   cropped or resized would move the squares and could get through.
-- Real scanners may save their own photos as JPEG, which would need a different JPEG limit.
+- The JPEG check flags real gem photos saved as normal JPEGs (found in Muddassir's hold-out
+  test on the `role-c-testing` branch: 24 of 32 flagged at JPEG quality 85 and below). This
+  is only safe if the real scanner saves uncompressed photos.
 
 ### Next steps
 
+- Decide with the team and employer whether the real scanner saves JPEG or uncompressed
+  photos, and change or document the JPEG check to match
 - Add two-angle captures (angle A and angle B) to the synthetic dataset, and a detector check
   for colours that don't change between the two angles (real Ammolite does). This is meant
   to catch spoofs that leave no screen, JPEG or seam clue, such as a high-quality print.
-- Test combined spoofs (for example a phone-screen photo that is also rotated and blurry)
+- Test more combined spoofs (for example cut-and-paste + JPEG, or screen + rotate)
 - Run the photo changes and the detector on the real Ammolite photos in `data/controlled/`,
-  not only on the synthetic gems (results stay local, since the photos are controlled)
-- Match the three groups (normal change, different gem, spoofing) to the threat model, and
-  write up `docs/01-threat-model/` and `docs/02-attack-taxonomy/`
-- Put the matcher and detector together into one verify step (saved photo + new photo ->
-  accept or reject), so the scanner's decision lives in one place
+  not only on the synthetic gems (results stay local, since the photos are controlled), and
+  set the limits again on real photos
+- Finish `docs/01-threat-model/` (section 3 is cut off) and match the three groups to it
+- Put the sharpness check, matcher and detector together into one verify step (saved photo +
+  new photo -> accept, retake or reject), so the scanner's decision lives in one place
 - Read data locations from `config.yaml` instead of fixed paths (low priority)
 
 ## Repository layout
@@ -252,7 +264,7 @@ False alarms: 0 of the 120 real photos were called fake.
 | `src/generate_synthetic.py` | Synthetic dataset generator |
 | `src/test_synthetic.py` | Matcher evaluation on the synthetic dataset |
 | `src/spoof_tests/` | Photo changes: one file per change (normal changes, fake gem, and spoofs) |
-| `src/detector.py` | Fake detector (screen, JPEG and seam checks) |
+| `src/detector.py` | Sharpness check and fake detector (screen, JPEG and seam checks) |
 | `src/run_attacks.py` | Tests every photo change against the scanner, by group, with and without the detector |
 | `data/sample/` | Public, open-license, or simulated images (record each image's source and licence) |
 | `data/controlled/` | Controlled Ammolite and texture images; ignored by git, never committed |
