@@ -1,0 +1,8 @@
+truth_group,family,tests,old_accepted,old_rejected,new_accepted,new_retake,new_rejected,changed_to_retake
+genuine,legitimate_jpeg,32,8,24,8,0,24,0
+genuine,original_variations,48,48,0,41,7,0,7
+simulated_spoof,screen_plus_blur,24,9,15,0,24,0,24
+simulated_spoof,screen_plus_jpeg,24,0,24,0,12,12,12
+simulated_spoof,screen_simulation,24,0,24,0,12,12,12
+simulated_spoof,splice_plus_jpeg,16,0,16,0,0,16,0
+simulated_spoof,splice_simulation,16,4,12,4,0,12,0
