@@ -1,0 +1,12 @@
+{
+  "seed": 20261127,
+  "holdout_specimens": 8,
+  "resolution": 768,
+  "cutoff": 15,
+  "screen_limit": 50,
+  "jpeg_limit": 1.1,
+  "seam_limit": 17,
+  "opencv": "5.0.0",
+  "cases": 184,
+  "note": "Synthetic images from same generator but a seed not used by original repository. Detector limits preserved; no refitting. Labels reflect simulator intent, not validated physical attacks."
+}

@@ -1,0 +1,10 @@
+{
+  "tests": 184,
+  "old_accepted": 69,
+  "new_accepted": 53,
+  "new_retake": 55,
+  "new_rejected": 76,
+  "sharpness_limit": 7,
+  "opencv_version": "4.13.0",
+  "note": "Same synthetic images and prior match/detector decisions; new rule is sharpness-based retake. No physical attack measured."
+}
