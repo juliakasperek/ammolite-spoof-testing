@@ -1,4 +1,4 @@
-"""Checks for the real-photo test runner's basic image operations."""
+"""Checks for the real-photo test basic image operations."""
 
 import sys
 import unittest
