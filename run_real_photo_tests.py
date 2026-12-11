@@ -1,6 +1,4 @@
 """
-The photos do not have verified specimen IDs. We can test edits of known
-source images, but not how accurately the software identifies physical gems.
 The original photos are read from ZIP files and are never saved as outputs.
 """
 import argparse
