@@ -47,15 +47,15 @@ I also checked the existing detector limits against the 438 unique photographs:
 
 Those limits were chosen using synthetic images. This does not mean Caitlin's photos are fake. It means those limits would need more testing before being used with normal camera photographs.
 
-A few microscope photos had strong structural matches, including `Blue-5x.jpg` and `Blue-5x-2.jpg`, as well as some purple 10x/20x pairs. I saved these for manual review, not as confirmed photos of the same physical stone.
+A few microscope photos had strong structural matches, including `Blue-5x.jpg` and `Blue-5x-2.jpg`, as well as some purple 10x/20x pairs. I saved these pairs for the team to review.
 
 ## What this tells us
 
 The synthetic dataset stays our main authentication experiment, just as Caitlin requested. It has labelled specimens and multiple variations of each generated gem.
 
-The real-photo test answers a different question: can our software still match a photograph after it has been edited? It does not tell us whether a separately captured photo would correctly identify the same physical stone. That would need multiple captures with known specimen identities.
+The real-photo test checks whether the software can match an original photograph with an edited copy. It does not test matching two separate camera captures.
 
-I did not train an AI model, test physical counterfeits, or measure real-stone false acceptance and rejection rates.
+These were image-processing tests, not physical counterfeit tests or a new AI model.
 
 ## Files saved
 
@@ -70,4 +70,4 @@ The script `run_real_photo_tests.py` reads Caitlin's ZIP files. It does not chan
 
 ## Next step
 
-Use the labelled synthetic results as the main evidence for Caitlin. Use the real-photo results as extra evidence about image quality, colour changes, and structural matching on actual Ammolite textures. If more verified captures of real stones become available later, we can test real-stone identification separately.
+Use the labelled synthetic results to answer Caitlin’s specimen-recognition and look-alike questions. Use the real-photo results to show how the methods handle edits to actual Ammolite photographs.

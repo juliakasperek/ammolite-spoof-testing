@@ -134,8 +134,8 @@ The test saves three files under `results/role_c_holdout/`:
 - `holdout_summary.csv`: the totals for each test type
 - `holdout_run.json`: the settings and software version used
 
-## What I want to test next
+## Follow-up tests
 
-I want to repeat this with more specimens and other random seeds to check whether the results stay similar. I also want to test images of completely different specimens against each other's references.
+A later colour-versus-structure experiment used Caitlin’s requested 20 labelled synthetic specimens and included different-specimen and look-alike comparisons. Those results are documented in `colour-structure-testing.md`.
 
-After that, I want to try genuine JPEG photos from a camera and, if possible, real photos of a screen. This would help check whether the same issues happen outside the synthetic images.
+The separate real-photo experiment compared Caitlin’s photographs with edited copies. Physical screen-replay and counterfeit tests have not been performed.
