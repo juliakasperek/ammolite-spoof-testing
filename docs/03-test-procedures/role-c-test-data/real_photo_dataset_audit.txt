@@ -19,8 +19,6 @@ Exact duplicate files across the folders:
 - Ammolite Texture/Good 1.jpg = Texture/Good 1.jpg
 - Ammolite Texture/Mild-Pooling-Edge-2.jpg = Texture/Mild-Pooling-Edge-2.jpg
 
-The real-photo test compared edited photographs with their own source images. That test does not need labels for physical stone identities.
-
-A separate experiment to recognize the same real stone from a new camera capture would need multiple photographs tied to known specimens. We did not attempt to measure that here.
+The image-change test compared each photograph with six edited copies of itself (294 comparisons). It did not compare separate camera captures.
 
 The original photos are not included in the GitHub testing package. Keep them private unless Caitlin authorizes further sharing.

@@ -18,6 +18,6 @@
     "colour": 0.29,
     "sharpness": 7.0
   },
-  "critical_limitation": "No verified specimen identities. Do not calculate real-specimen FAR/FRR or assume candidate pairs show same piece.",
+  "test_scope": "Compares each photograph with digital edits of itself. Separate camera captures and the suggested photo pairs were not evaluated for identification.",
   "data_handling": "Input photos accessed from ZIP in memory; no original image bytes exported."
 }

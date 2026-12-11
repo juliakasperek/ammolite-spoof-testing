@@ -12,8 +12,8 @@ These are saved results from separate experiments. They should not be counted as
 
 - `real_photo_inventory.csv`, `real_photo_dataset_audit.txt`: image inventory and basic measurements.
 - `real_photo_variations.csv`, `real_photo_variation_summary.csv`, `real_photo_run.json`: an original real photograph compared with edited copies of that same photo.
-- `possible_photo_pairs_FOR_REVIEW.csv`: visually similar photographs for manual review, not verified same-stone pairs.
-- `microscope_labels_template.csv`: an optional template for future specimen information.
+- `possible_photo_pairs_FOR_REVIEW.csv`: visually similar photo pairs listed for optional team review.
+- `microscope_labels_template.csv`: an unused template supplied for optional follow-up work.
 
 Caitlin asked us to use the labelled synthetic dataset as the main authentication experiment. The real photographs were used as visual references and for extra image-processing tests.
 
