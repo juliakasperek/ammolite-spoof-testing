@@ -74,7 +74,9 @@ The test can be repeated using run_real_photo_tests.py in the main repository fo
 
 Keep Caitlin's original ZIP files in a separate folder called Ammolite-private, outside the GitHub repository. With Python, OpenCV, and NumPy installed, open a terminal in the repository folder and run:
 
+```powershell
 python run_real_photo_tests.py --ammolite-zip "..\Ammolite-private\Ammolite Texture -1-001.zip" --microscope-zip "..\Ammolite-private\Texture-1-001.zip" --out "results/real_photo"
+```
 
 This example assumes that Ammolite-private is located beside the repository folder. Adjust the file paths if the ZIP files are stored somewhere else.
 
