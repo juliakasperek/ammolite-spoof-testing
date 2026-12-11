@@ -280,7 +280,7 @@ def summarize_photo_edits(rows, output):
 
 
 def find_candidate_pairs(microscope_photos, general_sample, features, matcher, output):
-    """Suggest photo pairs for review without assigning specimen identities."""
+    """Rank visually similar photo pairs for optional manual review."""
     candidates = []
 
     for index, first in enumerate(microscope_photos):
@@ -296,7 +296,7 @@ def find_candidate_pairs(microscope_photos, general_sample, features, matcher, o
                 'structure_inliers': inliers, 'good_orb_matches': good_matches,
                 'colour_similarity': round(similarity, 5) if similarity is not None else '',
                 'phash_hamming': (hash_a ^ hash_b).bit_count(),
-                'identity_verified': 'no',
+                'review_status': 'not_reviewed',
             })
 
     # Only examine the 30 closest-looking pairs in the general-photo sample.
@@ -319,7 +319,7 @@ def find_candidate_pairs(microscope_photos, general_sample, features, matcher, o
             'collection': 'ammolite_sample', 'image_a': image_a, 'image_b': image_b,
             'structure_inliers': inliers, 'good_orb_matches': good_matches,
             'colour_similarity': round(similarity, 5) if similarity is not None else '',
-            'phash_hamming': distance, 'identity_verified': 'no',
+            'phash_hamming': distance, 'review_status': 'not_reviewed',
         })
 
     candidates.sort(key=lambda row: (
@@ -332,7 +332,7 @@ def find_candidate_pairs(microscope_photos, general_sample, features, matcher, o
     write_csv(output / 'possible_photo_pairs_FOR_REVIEW.csv', selected, [
         'collection', 'image_a', 'image_b', 'structure_inliers',
         'good_orb_matches', 'colour_similarity', 'phash_hamming',
-        'identity_verified',
+        'review_status',
     ])
     return selected
 
@@ -382,9 +382,9 @@ def run(args):
             'colour': COLOUR_CUTOFF_FROM_SYNTHETIC,
             'sharpness': SHARPNESS_CUTOFF_FROM_SYNTHETIC,
         },
-        'critical_limitation': (
-            'No verified specimen identities. Do not calculate real-specimen FAR/FRR '
-            'or assume candidate pairs show same piece.'
+        'test_scope': (
+            'Compares each photograph with digital edits of itself. '
+            'Separate camera captures and the suggested photo pairs were not evaluated for identification.'
         ),
         'data_handling': 'Input photos accessed from ZIP in memory; no original image bytes exported.',
     }
