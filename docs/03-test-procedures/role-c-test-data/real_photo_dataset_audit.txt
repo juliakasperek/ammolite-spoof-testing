@@ -1,17 +1,26 @@
-Ammolite real-image dataset inventory
+Caitlin's Ammolite photos - dataset notes
 
-Ammolite Texture album: 413 JPG photos.
-Texture microscope album: 29 JPG photos.
-Total: 442 images, with 4 exact cross-album duplicates (438 unique image files by SHA-256).
-All 442 files passed JPEG integrity verification.
-Most general close-up photos are 1280 x 720. Most microscope photos are 2048 x 1536.
-Some microscope file names contain 5x, 10x, or 20x magnification hints. These are not verified specimen IDs.
-No reliable per-specimen identity mapping was provided in either ZIP. The photos can support exploratory analysis, but not valid same-specimen vs different-specimen error-rate claims until identities are supplied.
-Duplicate files across albums:
- - Ammolite Texture/Mild-Pooling-Center-1.jpg = Texture/Mild-Pooling-Center-1.jpg
- - Ammolite Texture/Good 2.jpg = Texture/Good 2.jpg
- - Ammolite Texture/Good 1.jpg = Texture/Good 1.jpg
- - Ammolite Texture/Mild-Pooling-Edge-2.jpg = Texture/Mild-Pooling-Edge-2.jpg
+Caitlin asked us to test the labelled synthetic dataset first and use her real photos as visual references. We also used the real photos to check image quality and how the matching methods handled edited copies of photographs.
 
-Next step: have the photographer or host label which images show the same physical specimen, and where available record view angle, lighting, and magnification.
-Keep original photos private unless the host authorizes further sharing or repository upload.
+Ammolite Texture: 413 JPG files.
+Texture microscope: 29 JPG files.
+Total files: 442.
+Four files were exact duplicates between the two folders.
+Unique files: 438.
+
+All 442 image files passed the JPEG integrity check.
+Most general close-up photos are 1280 x 720 pixels.
+Most microscope photos are 2048 x 1536 pixels.
+Some microscope filenames indicate 5x, 10x, or 20x magnification.
+
+Exact duplicate files across the folders:
+- Ammolite Texture/Mild-Pooling-Center-1.jpg = Texture/Mild-Pooling-Center-1.jpg
+- Ammolite Texture/Good 2.jpg = Texture/Good 2.jpg
+- Ammolite Texture/Good 1.jpg = Texture/Good 1.jpg
+- Ammolite Texture/Mild-Pooling-Edge-2.jpg = Texture/Mild-Pooling-Edge-2.jpg
+
+The real-photo test compared edited photographs with their own source images. That test does not need labels for physical stone identities.
+
+A separate experiment to recognize the same real stone from a new camera capture would need multiple photographs tied to known specimens. We did not attempt to measure that here.
+
+The original photos are not included in the GitHub testing package. Keep them private unless Caitlin authorizes further sharing.
