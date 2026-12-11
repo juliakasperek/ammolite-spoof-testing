@@ -1,0 +1,13 @@
+﻿collection,variation,cases,median_structure_inliers,median_colour_similarity,structure_passing_synthetic_cutoff,colour_passing_synthetic_cutoff
+ammolite,blur_sigma_1_5,24,976.0,0.962,24,24
+ammolite,brightness_130pct,24,1210.0,0.96,24,24
+ammolite,brightness_70pct,24,1748.0,0.987,24,24
+ammolite,hue_shift_12,24,961.0,0.504,24,22
+ammolite,jpeg_quality_85,24,1797.0,0.984,24,24
+ammolite,rotation_8deg,24,1296.5,0.96,24,24
+microscope,blur_sigma_1_5,25,434,0.863,25,25
+microscope,brightness_130pct,25,1230,0.986,25,25
+microscope,brightness_70pct,25,1231,0.992,25,25
+microscope,hue_shift_12,25,680,0.282,24,11
+microscope,jpeg_quality_85,25,1570,0.929,25,25
+microscope,rotation_8deg,25,1082,0.965,25,25

@@ -1,0 +1,5 @@
+split,matcher,threshold,genuine,different,false_rejection_rate,false_acceptance_rate
+development,colour,0.29,50,67,0.04,0.4328
+development,structure,15,50,67,0.0,0.0
+test,colour,0.29,50,67,0.08,0.5522
+test,structure,15,50,67,0.02,0.0

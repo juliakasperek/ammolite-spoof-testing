@@ -1,0 +1,17 @@
+Ammolite real-image dataset inventory
+
+Ammolite Texture album: 413 JPG photos.
+Texture microscope album: 29 JPG photos.
+Total: 442 images, with 4 exact cross-album duplicates (438 unique image files by SHA-256).
+All 442 files passed JPEG integrity verification.
+Most general close-up photos are 1280 x 720. Most microscope photos are 2048 x 1536.
+Some microscope file names contain 5x, 10x, or 20x magnification hints. These are not verified specimen IDs.
+No reliable per-specimen identity mapping was provided in either ZIP. The photos can support exploratory analysis, but not valid same-specimen vs different-specimen error-rate claims until identities are supplied.
+Duplicate files across albums:
+ - Ammolite Texture/Mild-Pooling-Center-1.jpg = Texture/Mild-Pooling-Center-1.jpg
+ - Ammolite Texture/Good 2.jpg = Texture/Good 2.jpg
+ - Ammolite Texture/Good 1.jpg = Texture/Good 1.jpg
+ - Ammolite Texture/Mild-Pooling-Edge-2.jpg = Texture/Mild-Pooling-Edge-2.jpg
+
+Next step: have the photographer or host label which images show the same physical specimen, and where available record view angle, lighting, and magnification.
+Keep original photos private unless the host authorizes further sharing or repository upload.

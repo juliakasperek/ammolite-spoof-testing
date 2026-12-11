@@ -1,0 +1,23 @@
+{
+  "original_image_file_count": 442,
+  "unique_sha256_file_count": 438,
+  "exact_duplicate_count": 4,
+  "microscope_unique_count": 25,
+  "general_unique_count": 413,
+  "general_sample_count": 24,
+  "known_source_image_count": 49,
+  "known_source_variation_tests": 294,
+  "candidate_pair_rows": 30,
+  "random_seed": 20261211,
+  "opencv": "4.13.0",
+  "numpy": "2.3.5",
+  "matcher": "grayscale ORB ratio 0.75 + RANSAC reprojection 5, from team matcher.py",
+  "colour": "HSV hue+saturation histogram Bhattacharyya similarity, matching prior baseline",
+  "existing_synthetic_thresholds": {
+    "orb": 15,
+    "colour": 0.29,
+    "sharpness": 7.0
+  },
+  "critical_limitation": "No verified specimen identities. Do not calculate real-specimen FAR/FRR or assume candidate pairs show same piece.",
+  "data_handling": "Input photos accessed from ZIP in memory; no original image bytes exported."
+}
