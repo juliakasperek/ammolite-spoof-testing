@@ -70,14 +70,19 @@ The script `run_real_photo_tests.py` reads Caitlin's ZIP files. It does not chan
 
 ## How to repeat the test
 
-The test can be repeated using run_real_photo_tests.py, located in the main repository folder.
+The test can be repeated using run_real_photo_tests.py in the main repository folder.
 
-Place Caitlin's two original ZIP files in the same folder as the script. With Python, OpenCV, and NumPy installed, run:
-python run_real_photo_tests.py --ammolite-zip "Ammolite Texture -1-001.zip" --microscope-zip "Texture-1-001.zip" --out results/real_photo
+Keep Caitlin's original ZIP files in a separate folder called Ammolite-private, outside the GitHub repository. With Python, OpenCV, and NumPy installed, open a terminal in the repository folder and run:
 
-The default settings use random seed 20261211 and select 24 general close-up photos alongside the unique microscope photos. Keeping the original ZIP files and settings allows the same image selection to be repeated.
+python run_real_photo_tests.py --ammolite-zip "..\Ammolite-private\Ammolite Texture -1-001.zip" --microscope-zip "..\Ammolite-private\Texture-1-001.zip" --out "results/real_photo"
 
-The original photographs are not modified. Keep Caitlin's ZIP files outside the GitHub repository when sharing the code.
+This example assumes that Ammolite-private is located beside the repository folder. Adjust the file paths if the ZIP files are stored somewhere else.
+
+The script uses random seed 20261211 and selects 24 general close-up photos along with the unique microscope photos. Using the same ZIP files and settings allows the same image selection to be repeated.
+
+The results are saved in results/real_photo. The original photographs are read directly from the ZIP files and are not modified or exported.
+
+Do not upload Caitlin's original photographs or ZIP files to GitHub.
 
 ## Next step
 
