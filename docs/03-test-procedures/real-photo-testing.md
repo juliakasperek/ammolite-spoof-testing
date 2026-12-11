@@ -68,6 +68,17 @@ These were image-processing tests, not physical counterfeit tests or a new AI mo
 
 The script `run_real_photo_tests.py` reads Caitlin's ZIP files. It does not change or upload her original photographs.
 
+## How to repeat the test
+
+The test can be repeated using run_real_photo_tests.py, located in the main repository folder.
+
+Place Caitlin's two original ZIP files in the same folder as the script. With Python, OpenCV, and NumPy installed, run:
+python run_real_photo_tests.py --ammolite-zip "Ammolite Texture -1-001.zip" --microscope-zip "Texture-1-001.zip" --out results/real_photo
+
+The default settings use random seed 20261211 and select 24 general close-up photos alongside the unique microscope photos. Keeping the original ZIP files and settings allows the same image selection to be repeated.
+
+The original photographs are not modified. Keep Caitlin's ZIP files outside the GitHub repository when sharing the code.
+
 ## Next step
 
 Use the labelled synthetic results to answer Caitlin’s specimen-recognition and look-alike questions. Use the real-photo results to show how the methods handle edits to actual Ammolite photographs.
