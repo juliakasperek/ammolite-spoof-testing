@@ -1,66 +1,73 @@
-# Role C: Testing the real Ammolite photographs
+# Role C: Testing Caitlin's real Ammolite photos
 
-## What I tested
+## Why I did this test
 
-I used the two ZIP folders Caitlin provided. I wanted to see how the team's image comparison methods behave on real Ammolite photographs instead of only the generated ones.
+Caitlin asked us to test the labelled synthetic dataset first and use the real Ammolite photographs as visual references. The synthetic images are our main way of checking whether a matcher recognizes the same generated gem and tells different gems apart.
 
-The photos do not have confirmed specimen IDs. I did not treat two different files as either the same or different physical gem unless that was actually known.
+I used Caitlin's photos for a separate check. I wanted to see how the colour and structural matching methods handled ordinary changes to a real Ammolite photograph.
 
-## Images used
+## Photos used
 
-There were 442 image files across the two folders. Four were exact duplicate files, leaving 438 unique photographs.
+Caitlin shared 413 close-up photos in Ammolite Texture and 29 microscope photos in Texture. Four files appeared in both folders, leaving 438 unique photos.
 
-The main Ammolite folder had 413 unique images. The microscope folder contributed 25 other unique images. Four microscope photos were already present in the main folder.
+I checked the image size, feature counts, sharpness, and JPEG-related scores for all 438. I then selected 49 photos for the editing test: 25 unique microscope photos and 24 general close-ups. The script used random seed `20261211` for the selection.
 
-I checked the dimensions, feature counts, sharpness, and JPEG artifact scores for all 438 unique photos.
+## How I tested the photos
 
-For the image-change test I used all 25 unique microscope photos and 24 randomly selected general close-ups. The random seed was 20261211, so the same selection can be made again with the same files.
-
-## How the comparison worked
-
-For each of the 49 selected photographs, I made six edited versions in memory:
+For each of the 49 selected photos, I made six edited versions:
 
 1. Reduced brightness to 70%.
 2. Increased brightness to 130%.
-3. Shifted the colour hue by 12 OpenCV hue units.
-4. Rotated the photograph by 8 degrees.
-5. Compressed and decoded it at JPEG quality 85.
+3. Shifted colour hue by 12 OpenCV units.
+4. Rotated the image by 8 degrees.
+5. Applied JPEG compression at quality 85 and decoded it.
 6. Added Gaussian blur with sigma 1.5.
 
-That produced 294 comparisons. The original photograph was compared with its own edited copy each time. We know these copies came from the same source photo, but this is not the same as comparing two separate captures of one physical gem.
+That gave 294 comparisons. Each edited photo was compared with its original. Since the script made the edits, we know which original photo each edited version came from.
 
-I compared the pairs using a colour histogram and the same grayscale ORB matching method as the team. I kept the old cutoffs of 0.29 for colour and 15 for ORB, only so they could be compared with earlier synthetic experiments. Those cutoffs were not selected or validated on this real dataset.
+I used the colour histogram matcher and the team's grayscale ORB structural matcher. I kept the earlier synthetic cutoffs of 0.29 for colour and 15 for ORB to compare the outcomes. I did not tune those numbers on the real photos.
 
-I also compared the microscope photographs with one another to identify a few pairs that might be useful to ask Caitlin about. No specimen identity was assigned by the script.
+I also checked some microscope photos against one another to find visually similar pairs for the team to look at. Those pairs were not used to measure identification accuracy.
 
-## What I found
+## Results
 
-The structural matcher accepted almost all edited copies at the existing synthetic cutoff. It accepted 293 of the 294 edits. This only shows that the algorithm recognizes transformed versions of the same photograph; it does not establish specimen authentication accuracy.
+The structural matcher accepted 293 out of 294 edited-photo comparisons. It usually recognized the edited copy of the original photo under the conditions tested.
 
-The biggest difference was when the colours were shifted. The structural matcher accepted 24 of 25 modified microscope photographs, while the colour-only matcher accepted 11 of 25 at its old synthetic cutoff.
+For the 25 microscope photos with changed colours:
 
-The team detector's sharpness limit of 7 would flag 91 of the 438 unique real photographs as below the limit. The JPEG artifact limit of 1.10 was exceeded in 436 of the 438 real photographs. These limits came from synthetic images, so they should not be treated as evidence that the actual photographs are fake or unsuitable.
+- Structural matcher: 24 of 25 accepted.
+- Colour matcher: 11 of 25 accepted.
 
-The microscope comparison produced some pairs worth checking. For example, Blue-5x.jpg and Blue-5x-2.jpg had a high structural matching score, as did the purple blue 10x/20x and purple 10x/20x pairs. This suggests visual overlap in the photographs, but it does not prove whether they show the same physical specimen.
+This suggests that the structural matcher handled colour changes better than this simple colour method in our test.
 
-## What this does not prove
+I also checked the existing detector limits against the 438 unique photographs:
 
-I did not calculate real-specimen false acceptance or false rejection rates because the photo folders do not have confirmed gem IDs.
+- 91 photos scored below the sharpness limit of 7.
+- 436 photos scored above the JPEG-artifact limit of 1.10.
 
-I did not train an AI model, test physical counterfeits, or claim that the surface patterns are unique or impossible to copy.
+Those limits were chosen using synthetic images. This does not mean Caitlin's photos are fake. It means those limits would need more testing before being used with normal camera photographs.
 
-The synthetic cutoffs are probably not appropriate for real JPEG photographs as they are. They need a proper development dataset, real labels, and separate testing before use.
+A few microscope photos had strong structural matches, including `Blue-5x.jpg` and `Blue-5x-2.jpg`, as well as some purple 10x/20x pairs. I saved these for manual review, not as confirmed photos of the same physical stone.
 
-## Files created
+## What this tells us
 
-- real_photo_inventory.csv: all supplied photos, duplicates, basic image measurements and preliminary detector scores.
-- real_photo_variations.csv: each of the 294 known-source edited-image comparisons.
-- real_photo_variation_summary.csv: a shorter summary grouped by image source and type of edit.
-- possible_photo_pairs_FOR_REVIEW.csv: visually related pairs for manual checking, NOT confirmed same-specimen pairs.
-- real_photo_run.json: the parameters and software versions used.
+The synthetic dataset stays our main authentication experiment, just as Caitlin requested. It has labelled specimens and multiple variations of each generated gem.
 
-The script reads directly from the two ZIP files. It does not overwrite them or save copies of Caitlin's photographs.
+The real-photo test answers a different question: can our software still match a photograph after it has been edited? It does not tell us whether a separately captured photo would correctly identify the same physical stone. That would need multiple captures with known specimen identities.
+
+I did not train an AI model, test physical counterfeits, or measure real-stone false acceptance and rejection rates.
+
+## Files saved
+
+- `real_photo_inventory.csv`: photo inventory and basic image measurements.
+- `real_photo_variations.csv`: results from all 294 edited-photo comparisons.
+- `real_photo_variation_summary.csv`: results grouped by photo type and edit.
+- `possible_photo_pairs_FOR_REVIEW.csv`: visually similar microscope photos to review manually.
+- `real_photo_run.json`: test settings and software versions.
+- `real_photo_dataset_audit.txt`: basic photo inventory notes.
+
+The script `run_real_photo_tests.py` reads Caitlin's ZIP files. It does not change or upload her original photographs.
 
 ## Next step
 
-Ask Caitlin which microscope photos came from the same piece, particularly the highly similar 5x, 10x, and 20x groups. Even a small labelled set would let us try a genuine-vs-different-specimen evaluation later.
+Use the labelled synthetic results as the main evidence for Caitlin. Use the real-photo results as extra evidence about image quality, colour changes, and structural matching on actual Ammolite textures. If more verified captures of real stones become available later, we can test real-stone identification separately.

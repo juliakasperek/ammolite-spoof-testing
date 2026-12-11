@@ -1,42 +1,61 @@
-# Colour versus structure matching
+# Role C: Colour versus structure matching
 
 ## What I tested
 
-I used the team's synthetic image generator to compare two ways of matching Ammolite images. One looks at colour distributions. The other looks at structural features using the team's ORB matcher.
+Caitlin asked us to see whether surface patterns and fractures might help recognize Ammolite pieces better than colour alone. She asked for 20 labelled synthetic gems, with one reference and five variations for each, including some look-alike pairs.
 
-The test used 20 generated specimens. Ten specimen identities were used to choose a cutoff for the colour method. The other ten were kept separate for testing. Similar-looking specimen pairs were kept together so one partner did not end up in the development group and the other in testing.
+I compared two basic matching methods using the generated images. The colour method compares colour histograms. The structural method uses the team's ORB feature matcher.
+
+The goal was to check whether each method recognizes changed views of the same generated gem and rejects images of different gems.
 
 ## Code used
 
-- `src/colour_matcher.py` measures colour similarity with an HSV histogram.
-- `src/compare_colour_structure.py` runs both matching methods on the same labelled image pairs.
-- `tests/test_colour_comparison.py` checks the basic calculations and matching setup.
+- `src/generate_synthetic.py` makes the team's labelled synthetic gems.
+- `src/colour_matcher.py` compares colour distributions.
+- `src/compare_colour_structure.py` runs both methods on the same image pairs.
+- `tests/test_colour_comparison.py` checks the comparison calculations.
 
-The existing `src/matcher.py` was not changed. The structural comparison script caches image features to avoid calculating the same features over and over.
+The team's original `src/matcher.py` was not changed. The new comparison script reuses image features so it doesn't have to calculate them again for every pair.
 
-## How the results were calculated
+## How the test worked
 
-Pairs from the same generated specimen were treated as genuine comparisons. Pairs from different generated specimens were treated as impostor comparisons. The colour cutoff was selected using the development set only. The held-out specimen identities were used to report the final results.
+I used 20 generated gem identities. Ten were used to select a colour cutoff, and ten were kept for testing. Look-alike pairs stayed together in the same group.
 
-The original structural cutoff was 15 matching features (ORB inliers). The colour cutoff selected on the development set was 0.29.
+For genuine comparisons, the reference image was matched with another variation of the same generated gem. For different-gem comparisons, the reference was matched with an image from a different generated gem. This included Caitlin's requested look-alike cases.
 
-## Results from the saved synthetic run
+The colour cutoff selected on the development group was 0.29. I kept the team's earlier structural cutoff of 15 ORB matching features.
 
-- 50 same-specimen comparisons and 67 different-specimen comparisons were tested on the held-out identities.
-- Structural matching: 1 of 50 genuine comparisons was rejected, and 0 of 67 different-specimen comparisons were accepted.
-- Colour matching: 4 of 50 genuine comparisons were rejected, and 37 of 67 different-specimen comparisons were accepted.
+The structural cutoff had already been chosen using the team's original synthetic dataset, so this isn't a completely independent threshold validation for the structural matcher.
 
-The numbers came from a separate Python testing environment. They should not be described as results I personally ran on my laptop unless I repeat the tests there.
+## Results from the saved run
+
+The test group had 50 same-gem comparisons and 67 different-gem comparisons.
+
+Structural matcher:
+- Rejected 1 of 50 same-gem comparisons.
+- Incorrectly accepted 0 of 67 different-gem comparisons.
+
+Colour matcher:
+- Rejected 4 of 50 same-gem comparisons.
+- Incorrectly accepted 37 of 67 different-gem comparisons.
+
+I checked the 24 look-alike comparisons separately because Caitlin specifically asked about them:
+- Colour matcher incorrectly accepted 23 of 24.
+- Structural matcher incorrectly accepted 0 of 24.
+
+Those 24 comparisons include different views and both directions for the look-alike pairs. They are not 24 separate real specimens.
 
 ## What this means
 
-The structural matcher worked better than this simple colour method on the team's synthetic specimens. The generator creates controlled patterns, so this result may not carry over to real Ammolite photos.
+On this synthetic dataset, the structural matcher was much better at telling different generated gems apart, including similar-looking ones. The basic colour method was more likely to confuse different gems with similar colours.
 
-The colour method is only a baseline. It is not an authentication system or a trained AI model. These tests do not show whether someone can bypass a real camera or scanner.
+This does not prove that real Ammolite specimens have unique or impossible-to-copy patterns. The images were generated by software, and the colour method is just a simple baseline, not a trained AI model.
 
-## How to run the test
+The saved run was made in a separate Python environment. It should not be described as a test I personally ran on my laptop unless I reproduce it there.
 
-From the project root, with Python, NumPy and OpenCV installed:
+## How to repeat the test
+
+Run these commands from the repository folder after installing Python and the project dependencies:
 
 ```powershell
 python src/generate_synthetic.py
@@ -44,4 +63,4 @@ python src/compare_colour_structure.py --labels data/synthetic/labels.csv
 python -m unittest discover -s tests -v
 ```
 
-The new output goes to `results/colour_structure/`. The saved example output is in `docs/03-test-procedures/role-c-test-data/`, with the prefix `colour_comparison_`.
+New results are written to `results/colour_structure/`. Copies of the recorded results are in `docs/03-test-procedures/role-c-test-data/` under filenames beginning with `colour_comparison_`.
