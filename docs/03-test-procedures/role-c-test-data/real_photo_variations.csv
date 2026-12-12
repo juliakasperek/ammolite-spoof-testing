@@ -1,295 +1,295 @@
-﻿collection,image_key,variation,same_source_image,structure_inliers,good_orb_matches,colour_score,structure_pass_synthetic_cutoff,colour_pass_synthetic_cutoff
-microscope,microscope:Texture/20x green.jpg,brightness_70pct,1,58,60,0.98314,1,1
-microscope,microscope:Texture/20x green.jpg,brightness_130pct,1,286,287,0.99132,1,1
-microscope,microscope:Texture/20x green.jpg,hue_shift_12,1,126,127,0.55647,1,1
-microscope,microscope:Texture/20x green.jpg,rotation_8deg,1,143,143,0.97666,1,1
-microscope,microscope:Texture/20x green.jpg,jpeg_quality_85,1,219,221,0.94188,1,1
-microscope,microscope:Texture/20x green.jpg,blur_sigma_1_5,1,28,30,0.91828,1,1
-microscope,microscope:Texture/20x red and green - 2.jpg,brightness_70pct,1,274,281,0.99007,1,1
-microscope,microscope:Texture/20x red and green - 2.jpg,brightness_130pct,1,1115,1115,0.99048,1,1
-microscope,microscope:Texture/20x red and green - 2.jpg,hue_shift_12,1,408,412,0.56787,1,1
-microscope,microscope:Texture/20x red and green - 2.jpg,rotation_8deg,1,734,736,0.9614,1,1
-microscope,microscope:Texture/20x red and green - 2.jpg,jpeg_quality_85,1,1047,1047,0.94186,1,1
-microscope,microscope:Texture/20x red and green - 2.jpg,blur_sigma_1_5,1,78,91,0.90677,1,1
-microscope,microscope:Texture/20x red and green - 3.jpg,brightness_70pct,1,166,177,0.99201,1,1
-microscope,microscope:Texture/20x red and green - 3.jpg,brightness_130pct,1,867,872,0.99044,1,1
-microscope,microscope:Texture/20x red and green - 3.jpg,hue_shift_12,1,290,294,0.48979,1,1
-microscope,microscope:Texture/20x red and green - 3.jpg,rotation_8deg,1,517,523,0.9712,1,1
-microscope,microscope:Texture/20x red and green - 3.jpg,jpeg_quality_85,1,838,842,0.95265,1,1
-microscope,microscope:Texture/20x red and green - 3.jpg,blur_sigma_1_5,1,34,46,0.91862,1,1
-microscope,microscope:Texture/20x red and green.jpg,brightness_70pct,1,216,222,0.99298,1,1
-microscope,microscope:Texture/20x red and green.jpg,brightness_130pct,1,1002,1002,0.9813,1,1
-microscope,microscope:Texture/20x red and green.jpg,hue_shift_12,1,183,187,0.29712,1,1
-microscope,microscope:Texture/20x red and green.jpg,rotation_8deg,1,586,589,0.96233,1,1
-microscope,microscope:Texture/20x red and green.jpg,jpeg_quality_85,1,965,966,0.96464,1,1
-microscope,microscope:Texture/20x red and green.jpg,blur_sigma_1_5,1,97,101,0.92897,1,1
-microscope,microscope:Texture/20x red rainbow reflections.jpg,brightness_70pct,1,1776,1777,0.99412,1,1
-microscope,microscope:Texture/20x red rainbow reflections.jpg,brightness_130pct,1,1758,1759,0.98706,1,1
-microscope,microscope:Texture/20x red rainbow reflections.jpg,hue_shift_12,1,564,568,0.10511,1,0
-microscope,microscope:Texture/20x red rainbow reflections.jpg,rotation_8deg,1,1297,1298,0.97258,1,1
-microscope,microscope:Texture/20x red rainbow reflections.jpg,jpeg_quality_85,1,1799,1800,0.94374,1,1
-microscope,microscope:Texture/20x red rainbow reflections.jpg,blur_sigma_1_5,1,1245,1245,0.83455,1,1
-microscope,microscope:Texture/20x red.jpg,brightness_70pct,1,500,538,0.99345,1,1
-microscope,microscope:Texture/20x red.jpg,brightness_130pct,1,1415,1416,0.99093,1,1
-microscope,microscope:Texture/20x red.jpg,hue_shift_12,1,646,662,0.03274,1,0
-microscope,microscope:Texture/20x red.jpg,rotation_8deg,1,858,873,0.97461,1,1
-microscope,microscope:Texture/20x red.jpg,jpeg_quality_85,1,1407,1411,0.93845,1,1
-microscope,microscope:Texture/20x red.jpg,blur_sigma_1_5,1,129,185,0.86939,1,1
-microscope,microscope:Texture/5x red - 2.jpg,brightness_70pct,1,1564,1569,0.98658,1,1
-microscope,microscope:Texture/5x red - 2.jpg,brightness_130pct,1,1754,1756,0.98743,1,1
-microscope,microscope:Texture/5x red - 2.jpg,hue_shift_12,1,983,984,0.11336,1,0
-microscope,microscope:Texture/5x red - 2.jpg,rotation_8deg,1,1025,1036,0.96242,1,1
-microscope,microscope:Texture/5x red - 2.jpg,jpeg_quality_85,1,1652,1657,0.87101,1,1
-microscope,microscope:Texture/5x red - 2.jpg,blur_sigma_1_5,1,718,735,0.77215,1,1
-microscope,microscope:Texture/5x red.jpg,brightness_70pct,1,1217,1220,0.98803,1,1
-microscope,microscope:Texture/5x red.jpg,brightness_130pct,1,1702,1704,0.99003,1,1
-microscope,microscope:Texture/5x red.jpg,hue_shift_12,1,904,907,0.12894,1,0
-microscope,microscope:Texture/5x red.jpg,rotation_8deg,1,1015,1019,0.96467,1,1
-microscope,microscope:Texture/5x red.jpg,jpeg_quality_85,1,1548,1553,0.85734,1,1
-microscope,microscope:Texture/5x red.jpg,blur_sigma_1_5,1,337,356,0.75272,1,1
-microscope,microscope:Texture/Blue Green-5x.jpg,brightness_70pct,1,937,940,0.98509,1,1
-microscope,microscope:Texture/Blue Green-5x.jpg,brightness_130pct,1,1134,1138,0.98616,1,1
-microscope,microscope:Texture/Blue Green-5x.jpg,hue_shift_12,1,956,959,0.64912,1,1
-microscope,microscope:Texture/Blue Green-5x.jpg,rotation_8deg,1,972,977,0.97663,1,1
-microscope,microscope:Texture/Blue Green-5x.jpg,jpeg_quality_85,1,1396,1397,0.92681,1,1
-microscope,microscope:Texture/Blue Green-5x.jpg,blur_sigma_1_5,1,225,238,0.90069,1,1
-microscope,microscope:Texture/Blue-5x-2.jpg,brightness_70pct,1,1312,1317,0.99355,1,1
-microscope,microscope:Texture/Blue-5x-2.jpg,brightness_130pct,1,1183,1188,0.96922,1,1
-microscope,microscope:Texture/Blue-5x-2.jpg,hue_shift_12,1,683,690,0.47772,1,1
-microscope,microscope:Texture/Blue-5x-2.jpg,rotation_8deg,1,1092,1097,0.95999,1,1
-microscope,microscope:Texture/Blue-5x-2.jpg,jpeg_quality_85,1,1541,1541,0.92348,1,1
-microscope,microscope:Texture/Blue-5x-2.jpg,blur_sigma_1_5,1,420,426,0.81876,1,1
-microscope,microscope:Texture/Blue-5x.jpg,brightness_70pct,1,1381,1387,0.99389,1,1
-microscope,microscope:Texture/Blue-5x.jpg,brightness_130pct,1,1298,1300,0.96829,1,1
-microscope,microscope:Texture/Blue-5x.jpg,hue_shift_12,1,680,684,0.48795,1,1
-microscope,microscope:Texture/Blue-5x.jpg,rotation_8deg,1,1086,1092,0.95816,1,1
-microscope,microscope:Texture/Blue-5x.jpg,jpeg_quality_85,1,1583,1585,0.92431,1,1
-microscope,microscope:Texture/Blue-5x.jpg,blur_sigma_1_5,1,458,466,0.82429,1,1
-microscope,microscope:Texture/Good 2~2.jpg,brightness_70pct,1,590,591,0.993,1,1
-microscope,microscope:Texture/Good 2~2.jpg,brightness_130pct,1,1065,1065,0.91645,1,1
-microscope,microscope:Texture/Good 2~2.jpg,hue_shift_12,1,24,27,0.00026,1,0
-microscope,microscope:Texture/Good 2~2.jpg,rotation_8deg,1,720,723,0.99431,1,1
-microscope,microscope:Texture/Good 2~2.jpg,jpeg_quality_85,1,945,946,0.9882,1,1
-microscope,microscope:Texture/Good 2~2.jpg,blur_sigma_1_5,1,114,121,0.98332,1,1
-microscope,microscope:Texture/Mild-Pooling-Center-1~2.jpg,brightness_70pct,1,271,274,0.98483,1,1
-microscope,microscope:Texture/Mild-Pooling-Center-1~2.jpg,brightness_130pct,1,626,626,0.97365,1,1
-microscope,microscope:Texture/Mild-Pooling-Center-1~2.jpg,hue_shift_12,1,6,11,0.00633,0,0
-microscope,microscope:Texture/Mild-Pooling-Center-1~2.jpg,rotation_8deg,1,401,402,0.98734,1,1
-microscope,microscope:Texture/Mild-Pooling-Center-1~2.jpg,jpeg_quality_85,1,511,512,0.98739,1,1
-microscope,microscope:Texture/Mild-Pooling-Center-1~2.jpg,blur_sigma_1_5,1,101,106,0.95734,1,1
-microscope,microscope:Texture/green artifact - 5x.jpg,brightness_70pct,1,541,553,0.71641,1,1
-microscope,microscope:Texture/green artifact - 5x.jpg,brightness_130pct,1,1029,1035,0.89044,1,1
-microscope,microscope:Texture/green artifact - 5x.jpg,hue_shift_12,1,1059,1061,0.39087,1,1
-microscope,microscope:Texture/green artifact - 5x.jpg,rotation_8deg,1,722,728,0.94812,1,1
-microscope,microscope:Texture/green artifact - 5x.jpg,jpeg_quality_85,1,1011,1016,0.92997,1,1
-microscope,microscope:Texture/green artifact - 5x.jpg,blur_sigma_1_5,1,478,497,0.91038,1,1
-microscope,microscope:Texture/green artifact 2 - 5x.jpg,brightness_70pct,1,1229,1236,0.99207,1,1
-microscope,microscope:Texture/green artifact 2 - 5x.jpg,brightness_130pct,1,1702,1702,0.98737,1,1
-microscope,microscope:Texture/green artifact 2 - 5x.jpg,hue_shift_12,1,344,348,0.28198,1,0
-microscope,microscope:Texture/green artifact 2 - 5x.jpg,rotation_8deg,1,1158,1166,0.97007,1,1
-microscope,microscope:Texture/green artifact 2 - 5x.jpg,jpeg_quality_85,1,1591,1591,0.90823,1,1
-microscope,microscope:Texture/green artifact 2 - 5x.jpg,blur_sigma_1_5,1,434,445,0.86319,1,1
-microscope,microscope:Texture/purple blue-10x-2.jpg,brightness_70pct,1,1231,1238,0.99433,1,1
-microscope,microscope:Texture/purple blue-10x-2.jpg,brightness_130pct,1,1416,1419,0.86884,1,1
-microscope,microscope:Texture/purple blue-10x-2.jpg,hue_shift_12,1,399,408,0.1896,1,0
-microscope,microscope:Texture/purple blue-10x-2.jpg,rotation_8deg,1,1082,1088,0.96449,1,1
-microscope,microscope:Texture/purple blue-10x-2.jpg,jpeg_quality_85,1,1570,1571,0.89532,1,1
-microscope,microscope:Texture/purple blue-10x-2.jpg,blur_sigma_1_5,1,424,439,0.82682,1,1
-microscope,microscope:Texture/purple blue-10x.jpg,brightness_70pct,1,1532,1533,0.99358,1,1
-microscope,microscope:Texture/purple blue-10x.jpg,brightness_130pct,1,1230,1232,0.8711,1,1
-microscope,microscope:Texture/purple blue-10x.jpg,hue_shift_12,1,409,411,0.27804,1,0
-microscope,microscope:Texture/purple blue-10x.jpg,rotation_8deg,1,1126,1132,0.95219,1,1
-microscope,microscope:Texture/purple blue-10x.jpg,jpeg_quality_85,1,1698,1698,0.89187,1,1
-microscope,microscope:Texture/purple blue-10x.jpg,blur_sigma_1_5,1,697,700,0.79793,1,1
-microscope,microscope:Texture/purple blue-20x.jpg,brightness_70pct,1,1529,1530,0.99361,1,1
-microscope,microscope:Texture/purple blue-20x.jpg,brightness_130pct,1,1683,1684,0.98153,1,1
-microscope,microscope:Texture/purple blue-20x.jpg,hue_shift_12,1,384,387,0.18911,1,0
-microscope,microscope:Texture/purple blue-20x.jpg,rotation_8deg,1,1105,1105,0.96446,1,1
-microscope,microscope:Texture/purple blue-20x.jpg,jpeg_quality_85,1,1702,1702,0.89425,1,1
-microscope,microscope:Texture/purple blue-20x.jpg,blur_sigma_1_5,1,736,737,0.811,1,1
-microscope,microscope:Texture/purple-10x.jpg,brightness_70pct,1,1634,1636,0.98949,1,1
-microscope,microscope:Texture/purple-10x.jpg,brightness_130pct,1,1586,1587,0.98804,1,1
-microscope,microscope:Texture/purple-10x.jpg,hue_shift_12,1,841,848,0.41951,1,1
-microscope,microscope:Texture/purple-10x.jpg,rotation_8deg,1,1121,1124,0.9465,1,1
-microscope,microscope:Texture/purple-10x.jpg,jpeg_quality_85,1,1773,1774,0.80237,1,1
-microscope,microscope:Texture/purple-10x.jpg,blur_sigma_1_5,1,807,810,0.71382,1,1
-microscope,microscope:Texture/purple-20x.jpg,brightness_70pct,1,1596,1596,0.98733,1,1
-microscope,microscope:Texture/purple-20x.jpg,brightness_130pct,1,1782,1783,0.99309,1,1
-microscope,microscope:Texture/purple-20x.jpg,hue_shift_12,1,788,788,0.44565,1,1
-microscope,microscope:Texture/purple-20x.jpg,rotation_8deg,1,1211,1212,0.95696,1,1
-microscope,microscope:Texture/purple-20x.jpg,jpeg_quality_85,1,1724,1724,0.82542,1,1
-microscope,microscope:Texture/purple-20x.jpg,blur_sigma_1_5,1,822,824,0.74034,1,1
-microscope,microscope:Texture/purple-5x.jpg,brightness_70pct,1,972,976,0.97335,1,1
-microscope,microscope:Texture/purple-5x.jpg,brightness_130pct,1,1547,1547,0.9916,1,1
-microscope,microscope:Texture/purple-5x.jpg,hue_shift_12,1,966,968,0.67625,1,1
-microscope,microscope:Texture/purple-5x.jpg,rotation_8deg,1,994,996,0.95963,1,1
-microscope,microscope:Texture/purple-5x.jpg,jpeg_quality_85,1,1450,1450,0.78409,1,1
-microscope,microscope:Texture/purple-5x.jpg,blur_sigma_1_5,1,143,151,0.73298,1,1
-microscope,microscope:Texture/red artifact 2-5x.jpg,brightness_70pct,1,1530,1534,0.98548,1,1
-microscope,microscope:Texture/red artifact 2-5x.jpg,brightness_130pct,1,1665,1669,0.98787,1,1
-microscope,microscope:Texture/red artifact 2-5x.jpg,hue_shift_12,1,1343,1350,0.12782,1,0
-microscope,microscope:Texture/red artifact 2-5x.jpg,rotation_8deg,1,1297,1301,0.96894,1,1
-microscope,microscope:Texture/red artifact 2-5x.jpg,jpeg_quality_85,1,1668,1670,0.92898,1,1
-microscope,microscope:Texture/red artifact 2-5x.jpg,blur_sigma_1_5,1,779,786,0.86455,1,1
-microscope,microscope:Texture/red artifact-10x.jpg,brightness_70pct,1,1827,1830,0.99545,1,1
-microscope,microscope:Texture/red artifact-10x.jpg,brightness_130pct,1,1122,1127,0.87313,1,1
-microscope,microscope:Texture/red artifact-10x.jpg,hue_shift_12,1,870,885,0.22199,1,0
-microscope,microscope:Texture/red artifact-10x.jpg,rotation_8deg,1,1319,1324,0.97326,1,1
-microscope,microscope:Texture/red artifact-10x.jpg,jpeg_quality_85,1,1733,1736,0.95197,1,1
-microscope,microscope:Texture/red artifact-10x.jpg,blur_sigma_1_5,1,995,1004,0.90106,1,1
-microscope,microscope:Texture/red artifact-5x.jpg,brightness_70pct,1,1903,1903,0.99388,1,1
-microscope,microscope:Texture/red artifact-5x.jpg,brightness_130pct,1,1101,1105,0.95503,1,1
-microscope,microscope:Texture/red artifact-5x.jpg,hue_shift_12,1,887,895,0.28535,1,0
-microscope,microscope:Texture/red artifact-5x.jpg,rotation_8deg,1,1427,1433,0.97522,1,1
-microscope,microscope:Texture/red artifact-5x.jpg,jpeg_quality_85,1,1798,1798,0.94638,1,1
-microscope,microscope:Texture/red artifact-5x.jpg,blur_sigma_1_5,1,1107,1117,0.88357,1,1
-microscope,microscope:Texture/red-5x.jpg,brightness_70pct,1,1843,1843,0.99517,1,1
-microscope,microscope:Texture/red-5x.jpg,brightness_130pct,1,1159,1163,0.9312,1,1
-microscope,microscope:Texture/red-5x.jpg,hue_shift_12,1,1102,1110,0.0751,1,0
-microscope,microscope:Texture/red-5x.jpg,rotation_8deg,1,1253,1257,0.96924,1,1
-microscope,microscope:Texture/red-5x.jpg,jpeg_quality_85,1,1694,1697,0.95111,1,1
-microscope,microscope:Texture/red-5x.jpg,blur_sigma_1_5,1,1009,1015,0.85741,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-164231030.jpg,brightness_70pct,1,1875,1879,0.95498,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-164231030.jpg,brightness_130pct,1,1447,1450,0.96705,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-164231030.jpg,hue_shift_12,1,1470,1474,0.60999,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-164231030.jpg,rotation_8deg,1,1343,1350,0.9603,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-164231030.jpg,jpeg_quality_85,1,1843,1845,0.9826,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-164231030.jpg,blur_sigma_1_5,1,1098,1109,0.95024,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-164357984.jpg,brightness_70pct,1,1874,1879,0.98778,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-164357984.jpg,brightness_130pct,1,1203,1209,0.96984,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-164357984.jpg,hue_shift_12,1,989,996,0.50172,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-164357984.jpg,rotation_8deg,1,1189,1198,0.96701,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-164357984.jpg,jpeg_quality_85,1,1830,1832,0.98402,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-164357984.jpg,blur_sigma_1_5,1,1151,1157,0.96203,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-165115541.jpg,brightness_70pct,1,1582,1596,0.99144,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-165115541.jpg,brightness_130pct,1,729,743,0.9123,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-165115541.jpg,hue_shift_12,1,152,159,0.59737,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-165115541.jpg,rotation_8deg,1,1352,1372,0.92019,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-165115541.jpg,jpeg_quality_85,1,1761,1763,0.98098,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-165115541.jpg,blur_sigma_1_5,1,796,823,0.96823,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-165125638.jpg,brightness_70pct,1,1810,1818,0.98887,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-165125638.jpg,brightness_130pct,1,1092,1096,0.85701,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-165125638.jpg,hue_shift_12,1,565,568,0.55802,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-165125638.jpg,rotation_8deg,1,1332,1338,0.9221,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-165125638.jpg,jpeg_quality_85,1,1768,1769,0.97979,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-165125638.jpg,blur_sigma_1_5,1,1099,1106,0.9316,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-165235816.jpg,brightness_70pct,1,1710,1713,0.99103,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-165235816.jpg,brightness_130pct,1,1304,1311,0.91194,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-165235816.jpg,hue_shift_12,1,1060,1072,0.63414,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-165235816.jpg,rotation_8deg,1,1307,1315,0.9701,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-165235816.jpg,jpeg_quality_85,1,1777,1779,0.986,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-165235816.jpg,blur_sigma_1_5,1,1129,1145,0.97315,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-170246875.jpg,brightness_70pct,1,410,414,0.99381,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-170246875.jpg,brightness_130pct,1,1035,1037,0.99267,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-170246875.jpg,hue_shift_12,1,290,296,0.5206,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-170246875.jpg,rotation_8deg,1,949,949,0.97154,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-170246875.jpg,jpeg_quality_85,1,1230,1232,0.99066,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-170246875.jpg,blur_sigma_1_5,1,317,325,0.98297,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-170341259.jpg,brightness_70pct,1,1608,1614,0.99623,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-170341259.jpg,brightness_130pct,1,818,825,0.977,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-170341259.jpg,hue_shift_12,1,808,812,0.36701,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-170341259.jpg,rotation_8deg,1,1309,1316,0.98008,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-170341259.jpg,jpeg_quality_85,1,1776,1776,0.9837,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-170341259.jpg,blur_sigma_1_5,1,891,903,0.96939,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-170356996.jpg,brightness_70pct,1,1004,1010,0.99393,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-170356996.jpg,brightness_130pct,1,1661,1662,0.9333,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-170356996.jpg,hue_shift_12,1,482,489,0.53035,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-170356996.jpg,rotation_8deg,1,1359,1366,0.96824,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-170356996.jpg,jpeg_quality_85,1,1714,1716,0.9863,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-12-170356996.jpg,blur_sigma_1_5,1,620,640,0.97155,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-16-192559231.jpg,brightness_70pct,1,1746,1749,0.9938,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-16-192559231.jpg,brightness_130pct,1,1116,1121,0.8141,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-16-192559231.jpg,hue_shift_12,1,804,814,0.16152,1,0
-ammolite,ammolite:Ammolite Texture /2024-12-16-192559231.jpg,rotation_8deg,1,1263,1265,0.93053,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-16-192559231.jpg,jpeg_quality_85,1,1789,1790,0.98761,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-16-192559231.jpg,blur_sigma_1_5,1,1047,1053,0.96767,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-16-192612768.jpg,brightness_70pct,1,1843,1844,0.97422,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-16-192612768.jpg,brightness_130pct,1,1374,1377,0.87745,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-16-192612768.jpg,hue_shift_12,1,933,938,0.44572,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-16-192612768.jpg,rotation_8deg,1,1350,1355,0.95963,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-16-192612768.jpg,jpeg_quality_85,1,1765,1767,0.97274,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-16-192612768.jpg,blur_sigma_1_5,1,1101,1109,0.9609,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-16-193025879.jpg,brightness_70pct,1,1861,1863,0.98694,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-16-193025879.jpg,brightness_130pct,1,1289,1290,0.96323,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-16-193025879.jpg,hue_shift_12,1,856,861,0.38897,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-16-193025879.jpg,rotation_8deg,1,1100,1105,0.96584,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-16-193025879.jpg,jpeg_quality_85,1,1808,1809,0.98456,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-16-193025879.jpg,blur_sigma_1_5,1,860,864,0.92187,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-16-193143293.jpg,brightness_70pct,1,1750,1753,0.98661,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-16-193143293.jpg,brightness_130pct,1,705,708,0.96371,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-16-193143293.jpg,hue_shift_12,1,910,912,0.66073,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-16-193143293.jpg,rotation_8deg,1,1038,1045,0.95092,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-16-193143293.jpg,jpeg_quality_85,1,1806,1808,0.98345,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-16-193143293.jpg,blur_sigma_1_5,1,754,758,0.93947,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-16-193627642.jpg,brightness_70pct,1,1736,1741,0.97474,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-16-193627642.jpg,brightness_130pct,1,1571,1572,0.96982,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-16-193627642.jpg,hue_shift_12,1,1544,1546,0.50589,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-16-193627642.jpg,rotation_8deg,1,1228,1234,0.96625,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-16-193627642.jpg,jpeg_quality_85,1,1805,1807,0.98837,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-16-193627642.jpg,blur_sigma_1_5,1,960,966,0.9515,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-16-193727570.jpg,brightness_70pct,1,1911,1911,0.98982,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-16-193727570.jpg,brightness_130pct,1,1025,1027,0.96148,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-16-193727570.jpg,hue_shift_12,1,1720,1721,0.62246,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-16-193727570.jpg,rotation_8deg,1,1333,1339,0.95727,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-16-193727570.jpg,jpeg_quality_85,1,1856,1856,0.9844,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-16-193727570.jpg,blur_sigma_1_5,1,1077,1080,0.96454,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-16-193925652.jpg,brightness_70pct,1,1879,1881,0.98788,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-16-193925652.jpg,brightness_130pct,1,971,977,0.97748,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-16-193925652.jpg,hue_shift_12,1,1204,1210,0.65998,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-16-193925652.jpg,rotation_8deg,1,1256,1263,0.95322,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-16-193925652.jpg,jpeg_quality_85,1,1843,1843,0.98325,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-16-193925652.jpg,blur_sigma_1_5,1,1010,1014,0.95458,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-17-102935870.jpg,brightness_70pct,1,1525,1535,0.98381,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-17-102935870.jpg,brightness_130pct,1,797,809,0.88341,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-17-102935870.jpg,hue_shift_12,1,460,469,0.5718,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-17-102935870.jpg,rotation_8deg,1,1348,1356,0.94245,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-17-102935870.jpg,jpeg_quality_85,1,1738,1740,0.98083,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-17-102935870.jpg,blur_sigma_1_5,1,703,724,0.96621,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-17-103340847.jpg,brightness_70pct,1,438,444,0.97422,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-17-103340847.jpg,brightness_130pct,1,998,998,0.98104,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-17-103340847.jpg,hue_shift_12,1,536,539,0.33681,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-17-103340847.jpg,rotation_8deg,1,703,706,0.96355,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-17-103340847.jpg,jpeg_quality_85,1,900,900,0.9851,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-17-103340847.jpg,blur_sigma_1_5,1,191,201,0.97128,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-17-110036025.jpg,brightness_70pct,1,924,933,0.99213,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-17-110036025.jpg,brightness_130pct,1,1636,1636,0.98549,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-17-110036025.jpg,hue_shift_12,1,1113,1114,0.17776,1,0
-ammolite,ammolite:Ammolite Texture /2024-12-17-110036025.jpg,rotation_8deg,1,1169,1170,0.95845,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-17-110036025.jpg,jpeg_quality_85,1,1607,1608,0.99215,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-17-110036025.jpg,blur_sigma_1_5,1,449,455,0.95569,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-17-110521124.jpg,brightness_70pct,1,1914,1915,0.96822,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-17-110521124.jpg,brightness_130pct,1,1217,1222,0.89561,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-17-110521124.jpg,hue_shift_12,1,1548,1548,0.42541,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-17-110521124.jpg,rotation_8deg,1,1352,1355,0.96188,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-17-110521124.jpg,jpeg_quality_85,1,1865,1865,0.98468,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-17-110521124.jpg,blur_sigma_1_5,1,1324,1327,0.96436,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-17-110837310.jpg,brightness_70pct,1,996,1008,0.9942,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-17-110837310.jpg,brightness_130pct,1,1136,1143,0.95795,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-17-110837310.jpg,hue_shift_12,1,481,487,0.42299,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-17-110837310.jpg,rotation_8deg,1,1176,1181,0.96043,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-17-110837310.jpg,jpeg_quality_85,1,1653,1656,0.98992,1,1
-ammolite,ammolite:Ammolite Texture /2024-12-17-110837310.jpg,blur_sigma_1_5,1,568,582,0.97665,1,1
-ammolite,ammolite:Ammolite Texture /20241218_110216.jpg,brightness_70pct,1,1699,1707,0.96905,1,1
-ammolite,ammolite:Ammolite Texture /20241218_110216.jpg,brightness_130pct,1,1333,1352,0.98032,1,1
-ammolite,ammolite:Ammolite Texture /20241218_110216.jpg,hue_shift_12,1,1062,1070,0.70274,1,1
-ammolite,ammolite:Ammolite Texture /20241218_110216.jpg,rotation_8deg,1,1245,1257,0.95326,1,1
-ammolite,ammolite:Ammolite Texture /20241218_110216.jpg,jpeg_quality_85,1,1806,1812,0.96884,1,1
-ammolite,ammolite:Ammolite Texture /20241218_110216.jpg,blur_sigma_1_5,1,833,857,0.96173,1,1
-ammolite,ammolite:Ammolite Texture /20241218_124328.jpg,brightness_70pct,1,1936,1936,0.98455,1,1
-ammolite,ammolite:Ammolite Texture /20241218_124328.jpg,brightness_130pct,1,1280,1293,0.89823,1,1
-ammolite,ammolite:Ammolite Texture /20241218_124328.jpg,hue_shift_12,1,1465,1469,0.47266,1,1
-ammolite,ammolite:Ammolite Texture /20241218_124328.jpg,rotation_8deg,1,1298,1311,0.94529,1,1
-ammolite,ammolite:Ammolite Texture /20241218_124328.jpg,jpeg_quality_85,1,1819,1820,0.97755,1,1
-ammolite,ammolite:Ammolite Texture /20241218_124328.jpg,blur_sigma_1_5,1,1037,1039,0.9443,1,1
-ammolite,ammolite:Ammolite Texture /20241218_124330.jpg,brightness_70pct,1,1917,1918,0.95695,1,1
-ammolite,ammolite:Ammolite Texture /20241218_124330.jpg,brightness_130pct,1,1581,1587,0.84594,1,1
-ammolite,ammolite:Ammolite Texture /20241218_124330.jpg,hue_shift_12,1,1723,1725,0.49362,1,1
-ammolite,ammolite:Ammolite Texture /20241218_124330.jpg,rotation_8deg,1,1335,1343,0.9619,1,1
-ammolite,ammolite:Ammolite Texture /20241218_124330.jpg,jpeg_quality_85,1,1838,1838,0.97372,1,1
-ammolite,ammolite:Ammolite Texture /20241218_124330.jpg,blur_sigma_1_5,1,1023,1027,0.92221,1,1
-ammolite,ammolite:Ammolite Texture /20241218_124335.jpg,brightness_70pct,1,1919,1920,0.98363,1,1
-ammolite,ammolite:Ammolite Texture /20241218_124335.jpg,brightness_130pct,1,1616,1620,0.95846,1,1
-ammolite,ammolite:Ammolite Texture /20241218_124335.jpg,hue_shift_12,1,1440,1440,0.4509,1,1
-ammolite,ammolite:Ammolite Texture /20241218_124335.jpg,rotation_8deg,1,1295,1307,0.95509,1,1
-ammolite,ammolite:Ammolite Texture /20241218_124335.jpg,jpeg_quality_85,1,1813,1813,0.97655,1,1
-ammolite,ammolite:Ammolite Texture /20241218_124335.jpg,blur_sigma_1_5,1,992,1001,0.92977,1,1
+﻿collection,photo_id,variation,same_source_image,structure_inliers,good_orb_matches,colour_score,structure_pass_synthetic_cutoff,colour_pass_synthetic_cutoff
+microscope,P-2AE011FCB90A,brightness_70pct,1,58,60,0.98314,1,1
+microscope,P-2AE011FCB90A,brightness_130pct,1,286,287,0.99132,1,1
+microscope,P-2AE011FCB90A,hue_shift_12,1,126,127,0.55647,1,1
+microscope,P-2AE011FCB90A,rotation_8deg,1,143,143,0.97666,1,1
+microscope,P-2AE011FCB90A,jpeg_quality_85,1,219,221,0.94188,1,1
+microscope,P-2AE011FCB90A,blur_sigma_1_5,1,28,30,0.91828,1,1
+microscope,P-89DBA636858C,brightness_70pct,1,274,281,0.99007,1,1
+microscope,P-89DBA636858C,brightness_130pct,1,1115,1115,0.99048,1,1
+microscope,P-89DBA636858C,hue_shift_12,1,408,412,0.56787,1,1
+microscope,P-89DBA636858C,rotation_8deg,1,734,736,0.9614,1,1
+microscope,P-89DBA636858C,jpeg_quality_85,1,1047,1047,0.94186,1,1
+microscope,P-89DBA636858C,blur_sigma_1_5,1,78,91,0.90677,1,1
+microscope,P-7F9B9F8D5279,brightness_70pct,1,166,177,0.99201,1,1
+microscope,P-7F9B9F8D5279,brightness_130pct,1,867,872,0.99044,1,1
+microscope,P-7F9B9F8D5279,hue_shift_12,1,290,294,0.48979,1,1
+microscope,P-7F9B9F8D5279,rotation_8deg,1,517,523,0.9712,1,1
+microscope,P-7F9B9F8D5279,jpeg_quality_85,1,838,842,0.95265,1,1
+microscope,P-7F9B9F8D5279,blur_sigma_1_5,1,34,46,0.91862,1,1
+microscope,P-DB290EAEB718,brightness_70pct,1,216,222,0.99298,1,1
+microscope,P-DB290EAEB718,brightness_130pct,1,1002,1002,0.9813,1,1
+microscope,P-DB290EAEB718,hue_shift_12,1,183,187,0.29712,1,1
+microscope,P-DB290EAEB718,rotation_8deg,1,586,589,0.96233,1,1
+microscope,P-DB290EAEB718,jpeg_quality_85,1,965,966,0.96464,1,1
+microscope,P-DB290EAEB718,blur_sigma_1_5,1,97,101,0.92897,1,1
+microscope,P-F145B44CE5CA,brightness_70pct,1,1776,1777,0.99412,1,1
+microscope,P-F145B44CE5CA,brightness_130pct,1,1758,1759,0.98706,1,1
+microscope,P-F145B44CE5CA,hue_shift_12,1,564,568,0.10511,1,0
+microscope,P-F145B44CE5CA,rotation_8deg,1,1297,1298,0.97258,1,1
+microscope,P-F145B44CE5CA,jpeg_quality_85,1,1799,1800,0.94374,1,1
+microscope,P-F145B44CE5CA,blur_sigma_1_5,1,1245,1245,0.83455,1,1
+microscope,P-5203B38E5362,brightness_70pct,1,500,538,0.99345,1,1
+microscope,P-5203B38E5362,brightness_130pct,1,1415,1416,0.99093,1,1
+microscope,P-5203B38E5362,hue_shift_12,1,646,662,0.03274,1,0
+microscope,P-5203B38E5362,rotation_8deg,1,858,873,0.97461,1,1
+microscope,P-5203B38E5362,jpeg_quality_85,1,1407,1411,0.93845,1,1
+microscope,P-5203B38E5362,blur_sigma_1_5,1,129,185,0.86939,1,1
+microscope,P-CA8CB5A12E6A,brightness_70pct,1,1564,1569,0.98658,1,1
+microscope,P-CA8CB5A12E6A,brightness_130pct,1,1754,1756,0.98743,1,1
+microscope,P-CA8CB5A12E6A,hue_shift_12,1,983,984,0.11336,1,0
+microscope,P-CA8CB5A12E6A,rotation_8deg,1,1025,1036,0.96242,1,1
+microscope,P-CA8CB5A12E6A,jpeg_quality_85,1,1652,1657,0.87101,1,1
+microscope,P-CA8CB5A12E6A,blur_sigma_1_5,1,718,735,0.77215,1,1
+microscope,P-A621508329A8,brightness_70pct,1,1217,1220,0.98803,1,1
+microscope,P-A621508329A8,brightness_130pct,1,1702,1704,0.99003,1,1
+microscope,P-A621508329A8,hue_shift_12,1,904,907,0.12894,1,0
+microscope,P-A621508329A8,rotation_8deg,1,1015,1019,0.96467,1,1
+microscope,P-A621508329A8,jpeg_quality_85,1,1548,1553,0.85734,1,1
+microscope,P-A621508329A8,blur_sigma_1_5,1,337,356,0.75272,1,1
+microscope,P-FE721060AA23,brightness_70pct,1,937,940,0.98509,1,1
+microscope,P-FE721060AA23,brightness_130pct,1,1134,1138,0.98616,1,1
+microscope,P-FE721060AA23,hue_shift_12,1,956,959,0.64912,1,1
+microscope,P-FE721060AA23,rotation_8deg,1,972,977,0.97663,1,1
+microscope,P-FE721060AA23,jpeg_quality_85,1,1396,1397,0.92681,1,1
+microscope,P-FE721060AA23,blur_sigma_1_5,1,225,238,0.90069,1,1
+microscope,P-AFFBE1BECBD2,brightness_70pct,1,1312,1317,0.99355,1,1
+microscope,P-AFFBE1BECBD2,brightness_130pct,1,1183,1188,0.96922,1,1
+microscope,P-AFFBE1BECBD2,hue_shift_12,1,683,690,0.47772,1,1
+microscope,P-AFFBE1BECBD2,rotation_8deg,1,1092,1097,0.95999,1,1
+microscope,P-AFFBE1BECBD2,jpeg_quality_85,1,1541,1541,0.92348,1,1
+microscope,P-AFFBE1BECBD2,blur_sigma_1_5,1,420,426,0.81876,1,1
+microscope,P-E89C55FFADFF,brightness_70pct,1,1381,1387,0.99389,1,1
+microscope,P-E89C55FFADFF,brightness_130pct,1,1298,1300,0.96829,1,1
+microscope,P-E89C55FFADFF,hue_shift_12,1,680,684,0.48795,1,1
+microscope,P-E89C55FFADFF,rotation_8deg,1,1086,1092,0.95816,1,1
+microscope,P-E89C55FFADFF,jpeg_quality_85,1,1583,1585,0.92431,1,1
+microscope,P-E89C55FFADFF,blur_sigma_1_5,1,458,466,0.82429,1,1
+microscope,P-19673E603169,brightness_70pct,1,590,591,0.993,1,1
+microscope,P-19673E603169,brightness_130pct,1,1065,1065,0.91645,1,1
+microscope,P-19673E603169,hue_shift_12,1,24,27,0.00026,1,0
+microscope,P-19673E603169,rotation_8deg,1,720,723,0.99431,1,1
+microscope,P-19673E603169,jpeg_quality_85,1,945,946,0.9882,1,1
+microscope,P-19673E603169,blur_sigma_1_5,1,114,121,0.98332,1,1
+microscope,P-9AB711A24F11,brightness_70pct,1,271,274,0.98483,1,1
+microscope,P-9AB711A24F11,brightness_130pct,1,626,626,0.97365,1,1
+microscope,P-9AB711A24F11,hue_shift_12,1,6,11,0.00633,0,0
+microscope,P-9AB711A24F11,rotation_8deg,1,401,402,0.98734,1,1
+microscope,P-9AB711A24F11,jpeg_quality_85,1,511,512,0.98739,1,1
+microscope,P-9AB711A24F11,blur_sigma_1_5,1,101,106,0.95734,1,1
+microscope,P-C43E34AA8EB9,brightness_70pct,1,541,553,0.71641,1,1
+microscope,P-C43E34AA8EB9,brightness_130pct,1,1029,1035,0.89044,1,1
+microscope,P-C43E34AA8EB9,hue_shift_12,1,1059,1061,0.39087,1,1
+microscope,P-C43E34AA8EB9,rotation_8deg,1,722,728,0.94812,1,1
+microscope,P-C43E34AA8EB9,jpeg_quality_85,1,1011,1016,0.92997,1,1
+microscope,P-C43E34AA8EB9,blur_sigma_1_5,1,478,497,0.91038,1,1
+microscope,P-C747E5683C59,brightness_70pct,1,1229,1236,0.99207,1,1
+microscope,P-C747E5683C59,brightness_130pct,1,1702,1702,0.98737,1,1
+microscope,P-C747E5683C59,hue_shift_12,1,344,348,0.28198,1,0
+microscope,P-C747E5683C59,rotation_8deg,1,1158,1166,0.97007,1,1
+microscope,P-C747E5683C59,jpeg_quality_85,1,1591,1591,0.90823,1,1
+microscope,P-C747E5683C59,blur_sigma_1_5,1,434,445,0.86319,1,1
+microscope,P-FBA079FC9A93,brightness_70pct,1,1231,1238,0.99433,1,1
+microscope,P-FBA079FC9A93,brightness_130pct,1,1416,1419,0.86884,1,1
+microscope,P-FBA079FC9A93,hue_shift_12,1,399,408,0.1896,1,0
+microscope,P-FBA079FC9A93,rotation_8deg,1,1082,1088,0.96449,1,1
+microscope,P-FBA079FC9A93,jpeg_quality_85,1,1570,1571,0.89532,1,1
+microscope,P-FBA079FC9A93,blur_sigma_1_5,1,424,439,0.82682,1,1
+microscope,P-A662EA09A923,brightness_70pct,1,1532,1533,0.99358,1,1
+microscope,P-A662EA09A923,brightness_130pct,1,1230,1232,0.8711,1,1
+microscope,P-A662EA09A923,hue_shift_12,1,409,411,0.27804,1,0
+microscope,P-A662EA09A923,rotation_8deg,1,1126,1132,0.95219,1,1
+microscope,P-A662EA09A923,jpeg_quality_85,1,1698,1698,0.89187,1,1
+microscope,P-A662EA09A923,blur_sigma_1_5,1,697,700,0.79793,1,1
+microscope,P-E18C58257E59,brightness_70pct,1,1529,1530,0.99361,1,1
+microscope,P-E18C58257E59,brightness_130pct,1,1683,1684,0.98153,1,1
+microscope,P-E18C58257E59,hue_shift_12,1,384,387,0.18911,1,0
+microscope,P-E18C58257E59,rotation_8deg,1,1105,1105,0.96446,1,1
+microscope,P-E18C58257E59,jpeg_quality_85,1,1702,1702,0.89425,1,1
+microscope,P-E18C58257E59,blur_sigma_1_5,1,736,737,0.811,1,1
+microscope,P-01C9258D70D7,brightness_70pct,1,1634,1636,0.98949,1,1
+microscope,P-01C9258D70D7,brightness_130pct,1,1586,1587,0.98804,1,1
+microscope,P-01C9258D70D7,hue_shift_12,1,841,848,0.41951,1,1
+microscope,P-01C9258D70D7,rotation_8deg,1,1121,1124,0.9465,1,1
+microscope,P-01C9258D70D7,jpeg_quality_85,1,1773,1774,0.80237,1,1
+microscope,P-01C9258D70D7,blur_sigma_1_5,1,807,810,0.71382,1,1
+microscope,P-DBF0D8016D17,brightness_70pct,1,1596,1596,0.98733,1,1
+microscope,P-DBF0D8016D17,brightness_130pct,1,1782,1783,0.99309,1,1
+microscope,P-DBF0D8016D17,hue_shift_12,1,788,788,0.44565,1,1
+microscope,P-DBF0D8016D17,rotation_8deg,1,1211,1212,0.95696,1,1
+microscope,P-DBF0D8016D17,jpeg_quality_85,1,1724,1724,0.82542,1,1
+microscope,P-DBF0D8016D17,blur_sigma_1_5,1,822,824,0.74034,1,1
+microscope,P-9264D7C1FDF1,brightness_70pct,1,972,976,0.97335,1,1
+microscope,P-9264D7C1FDF1,brightness_130pct,1,1547,1547,0.9916,1,1
+microscope,P-9264D7C1FDF1,hue_shift_12,1,966,968,0.67625,1,1
+microscope,P-9264D7C1FDF1,rotation_8deg,1,994,996,0.95963,1,1
+microscope,P-9264D7C1FDF1,jpeg_quality_85,1,1450,1450,0.78409,1,1
+microscope,P-9264D7C1FDF1,blur_sigma_1_5,1,143,151,0.73298,1,1
+microscope,P-39B9C49AA565,brightness_70pct,1,1530,1534,0.98548,1,1
+microscope,P-39B9C49AA565,brightness_130pct,1,1665,1669,0.98787,1,1
+microscope,P-39B9C49AA565,hue_shift_12,1,1343,1350,0.12782,1,0
+microscope,P-39B9C49AA565,rotation_8deg,1,1297,1301,0.96894,1,1
+microscope,P-39B9C49AA565,jpeg_quality_85,1,1668,1670,0.92898,1,1
+microscope,P-39B9C49AA565,blur_sigma_1_5,1,779,786,0.86455,1,1
+microscope,P-609A4A5D9E56,brightness_70pct,1,1827,1830,0.99545,1,1
+microscope,P-609A4A5D9E56,brightness_130pct,1,1122,1127,0.87313,1,1
+microscope,P-609A4A5D9E56,hue_shift_12,1,870,885,0.22199,1,0
+microscope,P-609A4A5D9E56,rotation_8deg,1,1319,1324,0.97326,1,1
+microscope,P-609A4A5D9E56,jpeg_quality_85,1,1733,1736,0.95197,1,1
+microscope,P-609A4A5D9E56,blur_sigma_1_5,1,995,1004,0.90106,1,1
+microscope,P-0809C52ED418,brightness_70pct,1,1903,1903,0.99388,1,1
+microscope,P-0809C52ED418,brightness_130pct,1,1101,1105,0.95503,1,1
+microscope,P-0809C52ED418,hue_shift_12,1,887,895,0.28535,1,0
+microscope,P-0809C52ED418,rotation_8deg,1,1427,1433,0.97522,1,1
+microscope,P-0809C52ED418,jpeg_quality_85,1,1798,1798,0.94638,1,1
+microscope,P-0809C52ED418,blur_sigma_1_5,1,1107,1117,0.88357,1,1
+microscope,P-4649F907D401,brightness_70pct,1,1843,1843,0.99517,1,1
+microscope,P-4649F907D401,brightness_130pct,1,1159,1163,0.9312,1,1
+microscope,P-4649F907D401,hue_shift_12,1,1102,1110,0.0751,1,0
+microscope,P-4649F907D401,rotation_8deg,1,1253,1257,0.96924,1,1
+microscope,P-4649F907D401,jpeg_quality_85,1,1694,1697,0.95111,1,1
+microscope,P-4649F907D401,blur_sigma_1_5,1,1009,1015,0.85741,1,1
+ammolite,P-45799DA7F9D7,brightness_70pct,1,1875,1879,0.95498,1,1
+ammolite,P-45799DA7F9D7,brightness_130pct,1,1447,1450,0.96705,1,1
+ammolite,P-45799DA7F9D7,hue_shift_12,1,1470,1474,0.60999,1,1
+ammolite,P-45799DA7F9D7,rotation_8deg,1,1343,1350,0.9603,1,1
+ammolite,P-45799DA7F9D7,jpeg_quality_85,1,1843,1845,0.9826,1,1
+ammolite,P-45799DA7F9D7,blur_sigma_1_5,1,1098,1109,0.95024,1,1
+ammolite,P-DE01689F77E3,brightness_70pct,1,1874,1879,0.98778,1,1
+ammolite,P-DE01689F77E3,brightness_130pct,1,1203,1209,0.96984,1,1
+ammolite,P-DE01689F77E3,hue_shift_12,1,989,996,0.50172,1,1
+ammolite,P-DE01689F77E3,rotation_8deg,1,1189,1198,0.96701,1,1
+ammolite,P-DE01689F77E3,jpeg_quality_85,1,1830,1832,0.98402,1,1
+ammolite,P-DE01689F77E3,blur_sigma_1_5,1,1151,1157,0.96203,1,1
+ammolite,P-47C60C0E3AA1,brightness_70pct,1,1582,1596,0.99144,1,1
+ammolite,P-47C60C0E3AA1,brightness_130pct,1,729,743,0.9123,1,1
+ammolite,P-47C60C0E3AA1,hue_shift_12,1,152,159,0.59737,1,1
+ammolite,P-47C60C0E3AA1,rotation_8deg,1,1352,1372,0.92019,1,1
+ammolite,P-47C60C0E3AA1,jpeg_quality_85,1,1761,1763,0.98098,1,1
+ammolite,P-47C60C0E3AA1,blur_sigma_1_5,1,796,823,0.96823,1,1
+ammolite,P-F18ECF8ECADB,brightness_70pct,1,1810,1818,0.98887,1,1
+ammolite,P-F18ECF8ECADB,brightness_130pct,1,1092,1096,0.85701,1,1
+ammolite,P-F18ECF8ECADB,hue_shift_12,1,565,568,0.55802,1,1
+ammolite,P-F18ECF8ECADB,rotation_8deg,1,1332,1338,0.9221,1,1
+ammolite,P-F18ECF8ECADB,jpeg_quality_85,1,1768,1769,0.97979,1,1
+ammolite,P-F18ECF8ECADB,blur_sigma_1_5,1,1099,1106,0.9316,1,1
+ammolite,P-491EFE1B064F,brightness_70pct,1,1710,1713,0.99103,1,1
+ammolite,P-491EFE1B064F,brightness_130pct,1,1304,1311,0.91194,1,1
+ammolite,P-491EFE1B064F,hue_shift_12,1,1060,1072,0.63414,1,1
+ammolite,P-491EFE1B064F,rotation_8deg,1,1307,1315,0.9701,1,1
+ammolite,P-491EFE1B064F,jpeg_quality_85,1,1777,1779,0.986,1,1
+ammolite,P-491EFE1B064F,blur_sigma_1_5,1,1129,1145,0.97315,1,1
+ammolite,P-02A6C82A6F54,brightness_70pct,1,410,414,0.99381,1,1
+ammolite,P-02A6C82A6F54,brightness_130pct,1,1035,1037,0.99267,1,1
+ammolite,P-02A6C82A6F54,hue_shift_12,1,290,296,0.5206,1,1
+ammolite,P-02A6C82A6F54,rotation_8deg,1,949,949,0.97154,1,1
+ammolite,P-02A6C82A6F54,jpeg_quality_85,1,1230,1232,0.99066,1,1
+ammolite,P-02A6C82A6F54,blur_sigma_1_5,1,317,325,0.98297,1,1
+ammolite,P-EB6D22B891FB,brightness_70pct,1,1608,1614,0.99623,1,1
+ammolite,P-EB6D22B891FB,brightness_130pct,1,818,825,0.977,1,1
+ammolite,P-EB6D22B891FB,hue_shift_12,1,808,812,0.36701,1,1
+ammolite,P-EB6D22B891FB,rotation_8deg,1,1309,1316,0.98008,1,1
+ammolite,P-EB6D22B891FB,jpeg_quality_85,1,1776,1776,0.9837,1,1
+ammolite,P-EB6D22B891FB,blur_sigma_1_5,1,891,903,0.96939,1,1
+ammolite,P-C35ACC4A957D,brightness_70pct,1,1004,1010,0.99393,1,1
+ammolite,P-C35ACC4A957D,brightness_130pct,1,1661,1662,0.9333,1,1
+ammolite,P-C35ACC4A957D,hue_shift_12,1,482,489,0.53035,1,1
+ammolite,P-C35ACC4A957D,rotation_8deg,1,1359,1366,0.96824,1,1
+ammolite,P-C35ACC4A957D,jpeg_quality_85,1,1714,1716,0.9863,1,1
+ammolite,P-C35ACC4A957D,blur_sigma_1_5,1,620,640,0.97155,1,1
+ammolite,P-F46A3470170B,brightness_70pct,1,1746,1749,0.9938,1,1
+ammolite,P-F46A3470170B,brightness_130pct,1,1116,1121,0.8141,1,1
+ammolite,P-F46A3470170B,hue_shift_12,1,804,814,0.16152,1,0
+ammolite,P-F46A3470170B,rotation_8deg,1,1263,1265,0.93053,1,1
+ammolite,P-F46A3470170B,jpeg_quality_85,1,1789,1790,0.98761,1,1
+ammolite,P-F46A3470170B,blur_sigma_1_5,1,1047,1053,0.96767,1,1
+ammolite,P-2BFB6448FC8B,brightness_70pct,1,1843,1844,0.97422,1,1
+ammolite,P-2BFB6448FC8B,brightness_130pct,1,1374,1377,0.87745,1,1
+ammolite,P-2BFB6448FC8B,hue_shift_12,1,933,938,0.44572,1,1
+ammolite,P-2BFB6448FC8B,rotation_8deg,1,1350,1355,0.95963,1,1
+ammolite,P-2BFB6448FC8B,jpeg_quality_85,1,1765,1767,0.97274,1,1
+ammolite,P-2BFB6448FC8B,blur_sigma_1_5,1,1101,1109,0.9609,1,1
+ammolite,P-A589681DC297,brightness_70pct,1,1861,1863,0.98694,1,1
+ammolite,P-A589681DC297,brightness_130pct,1,1289,1290,0.96323,1,1
+ammolite,P-A589681DC297,hue_shift_12,1,856,861,0.38897,1,1
+ammolite,P-A589681DC297,rotation_8deg,1,1100,1105,0.96584,1,1
+ammolite,P-A589681DC297,jpeg_quality_85,1,1808,1809,0.98456,1,1
+ammolite,P-A589681DC297,blur_sigma_1_5,1,860,864,0.92187,1,1
+ammolite,P-877AF011FA92,brightness_70pct,1,1750,1753,0.98661,1,1
+ammolite,P-877AF011FA92,brightness_130pct,1,705,708,0.96371,1,1
+ammolite,P-877AF011FA92,hue_shift_12,1,910,912,0.66073,1,1
+ammolite,P-877AF011FA92,rotation_8deg,1,1038,1045,0.95092,1,1
+ammolite,P-877AF011FA92,jpeg_quality_85,1,1806,1808,0.98345,1,1
+ammolite,P-877AF011FA92,blur_sigma_1_5,1,754,758,0.93947,1,1
+ammolite,P-7AE2390385C3,brightness_70pct,1,1736,1741,0.97474,1,1
+ammolite,P-7AE2390385C3,brightness_130pct,1,1571,1572,0.96982,1,1
+ammolite,P-7AE2390385C3,hue_shift_12,1,1544,1546,0.50589,1,1
+ammolite,P-7AE2390385C3,rotation_8deg,1,1228,1234,0.96625,1,1
+ammolite,P-7AE2390385C3,jpeg_quality_85,1,1805,1807,0.98837,1,1
+ammolite,P-7AE2390385C3,blur_sigma_1_5,1,960,966,0.9515,1,1
+ammolite,P-5BD595432600,brightness_70pct,1,1911,1911,0.98982,1,1
+ammolite,P-5BD595432600,brightness_130pct,1,1025,1027,0.96148,1,1
+ammolite,P-5BD595432600,hue_shift_12,1,1720,1721,0.62246,1,1
+ammolite,P-5BD595432600,rotation_8deg,1,1333,1339,0.95727,1,1
+ammolite,P-5BD595432600,jpeg_quality_85,1,1856,1856,0.9844,1,1
+ammolite,P-5BD595432600,blur_sigma_1_5,1,1077,1080,0.96454,1,1
+ammolite,P-F4639D738564,brightness_70pct,1,1879,1881,0.98788,1,1
+ammolite,P-F4639D738564,brightness_130pct,1,971,977,0.97748,1,1
+ammolite,P-F4639D738564,hue_shift_12,1,1204,1210,0.65998,1,1
+ammolite,P-F4639D738564,rotation_8deg,1,1256,1263,0.95322,1,1
+ammolite,P-F4639D738564,jpeg_quality_85,1,1843,1843,0.98325,1,1
+ammolite,P-F4639D738564,blur_sigma_1_5,1,1010,1014,0.95458,1,1
+ammolite,P-C04818358141,brightness_70pct,1,1525,1535,0.98381,1,1
+ammolite,P-C04818358141,brightness_130pct,1,797,809,0.88341,1,1
+ammolite,P-C04818358141,hue_shift_12,1,460,469,0.5718,1,1
+ammolite,P-C04818358141,rotation_8deg,1,1348,1356,0.94245,1,1
+ammolite,P-C04818358141,jpeg_quality_85,1,1738,1740,0.98083,1,1
+ammolite,P-C04818358141,blur_sigma_1_5,1,703,724,0.96621,1,1
+ammolite,P-7D6E4F897023,brightness_70pct,1,438,444,0.97422,1,1
+ammolite,P-7D6E4F897023,brightness_130pct,1,998,998,0.98104,1,1
+ammolite,P-7D6E4F897023,hue_shift_12,1,536,539,0.33681,1,1
+ammolite,P-7D6E4F897023,rotation_8deg,1,703,706,0.96355,1,1
+ammolite,P-7D6E4F897023,jpeg_quality_85,1,900,900,0.9851,1,1
+ammolite,P-7D6E4F897023,blur_sigma_1_5,1,191,201,0.97128,1,1
+ammolite,P-CF488B3F1033,brightness_70pct,1,924,933,0.99213,1,1
+ammolite,P-CF488B3F1033,brightness_130pct,1,1636,1636,0.98549,1,1
+ammolite,P-CF488B3F1033,hue_shift_12,1,1113,1114,0.17776,1,0
+ammolite,P-CF488B3F1033,rotation_8deg,1,1169,1170,0.95845,1,1
+ammolite,P-CF488B3F1033,jpeg_quality_85,1,1607,1608,0.99215,1,1
+ammolite,P-CF488B3F1033,blur_sigma_1_5,1,449,455,0.95569,1,1
+ammolite,P-96901F55CC88,brightness_70pct,1,1914,1915,0.96822,1,1
+ammolite,P-96901F55CC88,brightness_130pct,1,1217,1222,0.89561,1,1
+ammolite,P-96901F55CC88,hue_shift_12,1,1548,1548,0.42541,1,1
+ammolite,P-96901F55CC88,rotation_8deg,1,1352,1355,0.96188,1,1
+ammolite,P-96901F55CC88,jpeg_quality_85,1,1865,1865,0.98468,1,1
+ammolite,P-96901F55CC88,blur_sigma_1_5,1,1324,1327,0.96436,1,1
+ammolite,P-7C998F67FA18,brightness_70pct,1,996,1008,0.9942,1,1
+ammolite,P-7C998F67FA18,brightness_130pct,1,1136,1143,0.95795,1,1
+ammolite,P-7C998F67FA18,hue_shift_12,1,481,487,0.42299,1,1
+ammolite,P-7C998F67FA18,rotation_8deg,1,1176,1181,0.96043,1,1
+ammolite,P-7C998F67FA18,jpeg_quality_85,1,1653,1656,0.98992,1,1
+ammolite,P-7C998F67FA18,blur_sigma_1_5,1,568,582,0.97665,1,1
+ammolite,P-7FC41833473B,brightness_70pct,1,1699,1707,0.96905,1,1
+ammolite,P-7FC41833473B,brightness_130pct,1,1333,1352,0.98032,1,1
+ammolite,P-7FC41833473B,hue_shift_12,1,1062,1070,0.70274,1,1
+ammolite,P-7FC41833473B,rotation_8deg,1,1245,1257,0.95326,1,1
+ammolite,P-7FC41833473B,jpeg_quality_85,1,1806,1812,0.96884,1,1
+ammolite,P-7FC41833473B,blur_sigma_1_5,1,833,857,0.96173,1,1
+ammolite,P-2945D4BD1297,brightness_70pct,1,1936,1936,0.98455,1,1
+ammolite,P-2945D4BD1297,brightness_130pct,1,1280,1293,0.89823,1,1
+ammolite,P-2945D4BD1297,hue_shift_12,1,1465,1469,0.47266,1,1
+ammolite,P-2945D4BD1297,rotation_8deg,1,1298,1311,0.94529,1,1
+ammolite,P-2945D4BD1297,jpeg_quality_85,1,1819,1820,0.97755,1,1
+ammolite,P-2945D4BD1297,blur_sigma_1_5,1,1037,1039,0.9443,1,1
+ammolite,P-AF8A68136479,brightness_70pct,1,1917,1918,0.95695,1,1
+ammolite,P-AF8A68136479,brightness_130pct,1,1581,1587,0.84594,1,1
+ammolite,P-AF8A68136479,hue_shift_12,1,1723,1725,0.49362,1,1
+ammolite,P-AF8A68136479,rotation_8deg,1,1335,1343,0.9619,1,1
+ammolite,P-AF8A68136479,jpeg_quality_85,1,1838,1838,0.97372,1,1
+ammolite,P-AF8A68136479,blur_sigma_1_5,1,1023,1027,0.92221,1,1
+ammolite,P-7C6AE2772205,brightness_70pct,1,1919,1920,0.98363,1,1
+ammolite,P-7C6AE2772205,brightness_130pct,1,1616,1620,0.95846,1,1
+ammolite,P-7C6AE2772205,hue_shift_12,1,1440,1440,0.4509,1,1
+ammolite,P-7C6AE2772205,rotation_8deg,1,1295,1307,0.95509,1,1
+ammolite,P-7C6AE2772205,jpeg_quality_85,1,1813,1813,0.97655,1,1
+ammolite,P-7C6AE2772205,blur_sigma_1_5,1,992,1001,0.92977,1,1

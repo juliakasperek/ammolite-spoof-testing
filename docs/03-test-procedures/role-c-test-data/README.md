@@ -20,3 +20,11 @@ Caitlin asked us to use the labelled synthetic dataset as the main authenticatio
 The CSV and JSON files are records of the original runs, so their results should not be edited just because the software changes later.
 
 Caitlin's original photo files are not stored in this folder.
+
+## Photo IDs and private lookup
+
+Files from the real-photo experiment use random IDs such as `P-XXXXXXXXXXXX` instead of the original photo names. The same ID is used across the inventory, edited-image results and review pairs. Exact duplicate files share an ID.
+
+The separate `photo_lookup_PRIVATE.csv` file identifies which ZIP entry belongs to each ID and records its SHA-256 checksum. This lookup is confidential and must be stored outside GitHub. The team needs it, along with Caitlin's original ZIPs, to reproduce the real-photo results with the current runner.
+
+These are coded *references*, not invented specimen labels or encrypted photographs. Older Git commits still contain the original filenames until the repository owner handles that history.

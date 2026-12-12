@@ -19,5 +19,6 @@
     "sharpness": 7.0
   },
   "test_scope": "Compares each photograph with digital edits of itself. Separate camera captures and the suggested photo pairs were not evaluated for identification.",
-  "data_handling": "Input photos accessed from ZIP in memory; no original image bytes exported."
+  "data_handling": "Input photos accessed from ZIP in memory; no original image bytes exported.",
+  "photo_references": "Random P-IDs; filenames and SHA-256 hashes are held separately in a private lookup CSV."
 }

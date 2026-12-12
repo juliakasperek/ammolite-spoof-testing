@@ -13,11 +13,10 @@ Most general close-up photos are 1280 x 720 pixels.
 Most microscope photos are 2048 x 1536 pixels.
 Some microscope filenames indicate 5x, 10x, or 20x magnification.
 
-Exact duplicate files across the folders:
-- Ammolite Texture/Mild-Pooling-Center-1.jpg = Texture/Mild-Pooling-Center-1.jpg
-- Ammolite Texture/Good 2.jpg = Texture/Good 2.jpg
-- Ammolite Texture/Good 1.jpg = Texture/Good 1.jpg
-- Ammolite Texture/Mild-Pooling-Edge-2.jpg = Texture/Mild-Pooling-Edge-2.jpg
+The four exact duplicates share the same photo ID in both collection entries.
+
+All shared results identify photos by randomly assigned IDs. The private lookup,
+which is not part of this repository, connects IDs to the original ZIP filenames.
 
 The image-change test compared each photograph with six edited copies of itself (294 comparisons). It did not compare separate camera captures.
 

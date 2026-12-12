@@ -1,31 +1,31 @@
-﻿collection,image_a,image_b,structure_inliers,good_orb_matches,colour_similarity,phash_hamming,review_status
-microscope,microscope:Texture/Blue-5x-2.jpg,microscope:Texture/Blue-5x.jpg,864,868,0.94235,28,not_reviewed
-microscope,microscope:Texture/purple blue-10x.jpg,microscope:Texture/purple blue-20x.jpg,77,80,0.8493,32,not_reviewed
-microscope,microscope:Texture/purple-10x.jpg,microscope:Texture/purple-20x.jpg,69,73,0.92458,28,not_reviewed
-microscope,microscope:Texture/red artifact-10x.jpg,microscope:Texture/red artifact-5x.jpg,41,45,0.52566,32,not_reviewed
-microscope,microscope:Texture/green artifact 2 - 5x.jpg,microscope:Texture/purple-5x.jpg,6,11,0.01619,28,not_reviewed
-microscope,microscope:Texture/Blue Green-5x.jpg,microscope:Texture/purple blue-10x-2.jpg,6,14,0.0063,32,not_reviewed
-microscope,microscope:Texture/Good 2~2.jpg,microscope:Texture/red-5x.jpg,6,11,0.0,32,not_reviewed
-microscope,microscope:Texture/Blue Green-5x.jpg,microscope:Texture/Blue-5x.jpg,6,12,0.20432,36,not_reviewed
-microscope,microscope:Texture/green artifact - 5x.jpg,microscope:Texture/purple blue-10x-2.jpg,6,22,0.01997,36,not_reviewed
-microscope,microscope:Texture/20x red.jpg,microscope:Texture/red artifact-10x.jpg,5,9,0.30663,22,not_reviewed
-microscope,microscope:Texture/red artifact-10x.jpg,microscope:Texture/red-5x.jpg,5,13,0.62315,22,not_reviewed
-microscope,microscope:Texture/green artifact 2 - 5x.jpg,microscope:Texture/red artifact 2-5x.jpg,5,10,0.06944,28,not_reviewed
-microscope,microscope:Texture/Blue-5x-2.jpg,microscope:Texture/red artifact-5x.jpg,5,11,0.0057,30,not_reviewed
-microscope,microscope:Texture/green artifact - 5x.jpg,microscope:Texture/purple-5x.jpg,5,9,0.14772,30,not_reviewed
-microscope,microscope:Texture/green artifact 2 - 5x.jpg,microscope:Texture/purple blue-10x.jpg,5,8,0.00539,30,not_reviewed
-ammolite_sample,ammolite:Ammolite Texture /2024-12-12-164357984.jpg,ammolite:Ammolite Texture /2024-12-16-192559231.jpg,7,13,0.31246,26,not_reviewed
-ammolite_sample,ammolite:Ammolite Texture /2024-12-12-165235816.jpg,ammolite:Ammolite Texture /2024-12-17-110036025.jpg,7,15,0.01483,26,not_reviewed
-ammolite_sample,ammolite:Ammolite Texture /2024-12-12-165235816.jpg,ammolite:Ammolite Texture /2024-12-17-102935870.jpg,6,25,0.45322,24,not_reviewed
-ammolite_sample,ammolite:Ammolite Texture /2024-12-12-164357984.jpg,ammolite:Ammolite Texture /2024-12-12-170356996.jpg,5,9,0.25359,24,not_reviewed
-ammolite_sample,ammolite:Ammolite Texture /2024-12-12-165235816.jpg,ammolite:Ammolite Texture /2024-12-17-103340847.jpg,5,11,0.06365,24,not_reviewed
-ammolite_sample,ammolite:Ammolite Texture /2024-12-12-165235816.jpg,ammolite:Ammolite Texture /20241218_124330.jpg,5,9,0.24422,24,not_reviewed
-ammolite_sample,ammolite:Ammolite Texture /2024-12-12-165125638.jpg,ammolite:Ammolite Texture /2024-12-12-170341259.jpg,5,16,0.18089,26,not_reviewed
-ammolite_sample,ammolite:Ammolite Texture /2024-12-12-165235816.jpg,ammolite:Ammolite Texture /2024-12-16-192559231.jpg,5,12,0.06706,26,not_reviewed
-ammolite_sample,ammolite:Ammolite Texture /2024-12-12-165235816.jpg,ammolite:Ammolite Texture /2024-12-16-192612768.jpg,5,10,0.19458,26,not_reviewed
-ammolite_sample,ammolite:Ammolite Texture /2024-12-12-164231030.jpg,ammolite:Ammolite Texture /2024-12-12-170356996.jpg,4,9,0.30322,24,not_reviewed
-ammolite_sample,ammolite:Ammolite Texture /2024-12-12-164357984.jpg,ammolite:Ammolite Texture /2024-12-12-165115541.jpg,4,10,0.65612,24,not_reviewed
-ammolite_sample,ammolite:Ammolite Texture /2024-12-12-164357984.jpg,ammolite:Ammolite Texture /2024-12-16-193727570.jpg,4,9,0.23384,24,not_reviewed
-ammolite_sample,ammolite:Ammolite Texture /2024-12-12-165115541.jpg,ammolite:Ammolite Texture /2024-12-17-110521124.jpg,4,10,0.18936,24,not_reviewed
-ammolite_sample,ammolite:Ammolite Texture /2024-12-12-165115541.jpg,ammolite:Ammolite Texture /20241218_110216.jpg,4,5,0.34687,24,not_reviewed
-ammolite_sample,ammolite:Ammolite Texture /2024-12-12-165125638.jpg,ammolite:Ammolite Texture /2024-12-17-102935870.jpg,4,12,0.43971,24,not_reviewed
+﻿collection,photo_id_a,photo_id_b,structure_inliers,good_orb_matches,colour_similarity,phash_hamming,review_status
+microscope,P-AFFBE1BECBD2,P-E89C55FFADFF,864,868,0.94235,28,not_reviewed
+microscope,P-A662EA09A923,P-E18C58257E59,77,80,0.8493,32,not_reviewed
+microscope,P-01C9258D70D7,P-DBF0D8016D17,69,73,0.92458,28,not_reviewed
+microscope,P-609A4A5D9E56,P-0809C52ED418,41,45,0.52566,32,not_reviewed
+microscope,P-C747E5683C59,P-9264D7C1FDF1,6,11,0.01619,28,not_reviewed
+microscope,P-FE721060AA23,P-FBA079FC9A93,6,14,0.0063,32,not_reviewed
+microscope,P-19673E603169,P-4649F907D401,6,11,0.0,32,not_reviewed
+microscope,P-FE721060AA23,P-E89C55FFADFF,6,12,0.20432,36,not_reviewed
+microscope,P-C43E34AA8EB9,P-FBA079FC9A93,6,22,0.01997,36,not_reviewed
+microscope,P-5203B38E5362,P-609A4A5D9E56,5,9,0.30663,22,not_reviewed
+microscope,P-609A4A5D9E56,P-4649F907D401,5,13,0.62315,22,not_reviewed
+microscope,P-C747E5683C59,P-39B9C49AA565,5,10,0.06944,28,not_reviewed
+microscope,P-AFFBE1BECBD2,P-0809C52ED418,5,11,0.0057,30,not_reviewed
+microscope,P-C43E34AA8EB9,P-9264D7C1FDF1,5,9,0.14772,30,not_reviewed
+microscope,P-C747E5683C59,P-A662EA09A923,5,8,0.00539,30,not_reviewed
+ammolite_sample,P-DE01689F77E3,P-F46A3470170B,7,13,0.31246,26,not_reviewed
+ammolite_sample,P-491EFE1B064F,P-CF488B3F1033,7,15,0.01483,26,not_reviewed
+ammolite_sample,P-491EFE1B064F,P-C04818358141,6,25,0.45322,24,not_reviewed
+ammolite_sample,P-DE01689F77E3,P-C35ACC4A957D,5,9,0.25359,24,not_reviewed
+ammolite_sample,P-491EFE1B064F,P-7D6E4F897023,5,11,0.06365,24,not_reviewed
+ammolite_sample,P-491EFE1B064F,P-AF8A68136479,5,9,0.24422,24,not_reviewed
+ammolite_sample,P-F18ECF8ECADB,P-EB6D22B891FB,5,16,0.18089,26,not_reviewed
+ammolite_sample,P-491EFE1B064F,P-F46A3470170B,5,12,0.06706,26,not_reviewed
+ammolite_sample,P-491EFE1B064F,P-2BFB6448FC8B,5,10,0.19458,26,not_reviewed
+ammolite_sample,P-45799DA7F9D7,P-C35ACC4A957D,4,9,0.30322,24,not_reviewed
+ammolite_sample,P-DE01689F77E3,P-47C60C0E3AA1,4,10,0.65612,24,not_reviewed
+ammolite_sample,P-DE01689F77E3,P-5BD595432600,4,9,0.23384,24,not_reviewed
+ammolite_sample,P-47C60C0E3AA1,P-96901F55CC88,4,10,0.18936,24,not_reviewed
+ammolite_sample,P-47C60C0E3AA1,P-7FC41833473B,4,5,0.34687,24,not_reviewed
+ammolite_sample,P-F18ECF8ECADB,P-C04818358141,4,12,0.43971,24,not_reviewed
