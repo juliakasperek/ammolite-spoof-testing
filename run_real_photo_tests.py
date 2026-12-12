@@ -6,6 +6,7 @@ import csv
 import hashlib
 import json
 import random
+import re
 import statistics
 import zipfile
 from collections import defaultdict
@@ -26,6 +27,47 @@ def write_csv(path, rows, columns):
         writer.writeheader()
         writer.writerows(rows)
 
+
+
+def load_photo_map(path):
+    """Read the private mapping without copying original names into outputs."""
+    if not path.is_file():
+        raise ValueError(f'Photo lookup file not found: {path}')
+    mapping = {}
+    digest_ids = {}
+    id_digests = {}
+    with path.open(newline='', encoding='utf-8-sig') as file:
+        reader = csv.DictReader(file)
+        if not {'photo_id', 'original_image_key', 'original_sha256'}.issubset(reader.fieldnames or []):
+            raise ValueError('Private photo lookup is missing required columns.')
+        for row in reader:
+            key = row['original_image_key']
+            digest = row['original_sha256']
+            photo_id = row['photo_id']
+            if not re.fullmatch(r'P-[0-9A-F]{12}', photo_id):
+                raise ValueError('Invalid photo ID format in private lookup.')
+            if key in mapping:
+                raise ValueError('Duplicate image entry in private lookup.')
+            if digest in digest_ids and digest_ids[digest] != photo_id:
+                raise ValueError('Exact duplicate image has two different photo IDs.')
+            if photo_id in id_digests and id_digests[photo_id] != digest:
+                raise ValueError('Photo ID is reused for different images.')
+            mapping[key] = (photo_id, digest)
+            digest_ids[digest] = photo_id
+            id_digests[photo_id] = digest
+    return mapping
+
+
+def validate_photo_mapping(inventory, photo_map):
+    """Ensure every source photo has the expected private ID and checksum."""
+    for row in inventory:
+        found = photo_map.get(row['image_key'])
+        if found is None:
+            raise ValueError('A source photograph is missing from the private lookup.')
+        photo_id, expected_sha = found
+        if expected_sha != row['sha256']:
+            raise ValueError('A photograph differs from the one in the private lookup.')
+    return {key: photo_id for key, (photo_id, _) in photo_map.items()}
 
 def scale_image(img, max_side=1000):
     h, w = img.shape[:2]
@@ -170,7 +212,7 @@ def load_archives(zip_inputs):
     return all_rows, blobs
 
 
-def record_image_inventory(inventory, blobs, matcher, output):
+def record_image_inventory(inventory, blobs, matcher, output, photo_ids):
     """Measure each unique photo and copy its measurements to duplicates."""
     unique = [row for row in inventory if not row['duplicate_of']]
 
@@ -202,14 +244,21 @@ def record_image_inventory(inventory, blobs, matcher, output):
             original = measured[row['duplicate_of']]
             row.update({field: original[field] for field in measurement_fields})
 
-    write_csv(output / 'real_photo_inventory.csv', inventory, [
-        'image_key', 'collection', 'filename', 'sha256', 'duplicate_of',
-        'file_bytes', *measurement_fields,
+    # Keep source paths and content hashes out of GitHub-bound CSV files.
+    public_rows = [{
+        'photo_id': photo_ids[row['image_key']],
+        'collection': row['collection'],
+        'exact_duplicate_entry': int(bool(row['duplicate_of'])),
+        'file_bytes': row['file_bytes'],
+        **{field: row[field] for field in measurement_fields},
+    } for row in inventory]
+    write_csv(output / 'real_photo_inventory.csv', public_rows, [
+        'photo_id', 'collection', 'exact_duplicate_entry', 'file_bytes', *measurement_fields,
     ])
     return unique
 
 
-def compare_photo_edits(sample, blobs, matcher, output):
+def compare_photo_edits(sample, blobs, matcher, output, photo_ids):
     """Compare each photo with six edits made from that same source image."""
     rows = []
     original_features = {}
@@ -228,7 +277,7 @@ def compare_photo_edits(sample, blobs, matcher, output):
             similarity = colour_score(colour_features, colour_hist(edited_photo))
             rows.append({
                 'collection': row['collection'],
-                'image_key': image_key,
+                'photo_id': photo_ids[image_key],
                 'variation': edit_name,
                 'same_source_image': 1,
                 'structure_inliers': inliers,
@@ -244,7 +293,7 @@ def compare_photo_edits(sample, blobs, matcher, output):
             print(f'Known-source variations checked {index}/{len(sample)}', flush=True)
 
     write_csv(output / 'real_photo_variations.csv', rows, [
-        'collection', 'image_key', 'variation', 'same_source_image',
+        'collection', 'photo_id', 'variation', 'same_source_image',
         'structure_inliers', 'good_orb_matches', 'colour_score',
         'structure_pass_synthetic_cutoff', 'colour_pass_synthetic_cutoff',
     ])
@@ -279,7 +328,7 @@ def summarize_photo_edits(rows, output):
     ])
 
 
-def find_candidate_pairs(microscope_photos, general_sample, features, matcher, output):
+def find_candidate_pairs(microscope_photos, general_sample, features, matcher, output, photo_ids):
     """Rank visually similar photo pairs for optional manual review."""
     candidates = []
 
@@ -292,7 +341,8 @@ def find_candidate_pairs(microscope_photos, general_sample, features, matcher, o
             inliers, good_matches = matcher.compare(orb_a, orb_b)
             similarity = colour_score(colour_a, colour_b)
             candidates.append({
-                'collection': 'microscope', 'image_a': image_a, 'image_b': image_b,
+                'collection': 'microscope', 'photo_id_a': photo_ids[image_a],
+                'photo_id_b': photo_ids[image_b],
                 'structure_inliers': inliers, 'good_orb_matches': good_matches,
                 'colour_similarity': round(similarity, 5) if similarity is not None else '',
                 'phash_hamming': (hash_a ^ hash_b).bit_count(),
@@ -316,7 +366,8 @@ def find_candidate_pairs(microscope_photos, general_sample, features, matcher, o
         inliers, good_matches = matcher.compare(orb_a, orb_b)
         similarity = colour_score(colour_a, colour_b)
         candidates.append({
-            'collection': 'ammolite_sample', 'image_a': image_a, 'image_b': image_b,
+            'collection': 'ammolite_sample', 'photo_id_a': photo_ids[image_a],
+            'photo_id_b': photo_ids[image_b],
             'structure_inliers': inliers, 'good_orb_matches': good_matches,
             'colour_similarity': round(similarity, 5) if similarity is not None else '',
             'phash_hamming': distance, 'review_status': 'not_reviewed',
@@ -330,7 +381,7 @@ def find_candidate_pairs(microscope_photos, general_sample, features, matcher, o
         selected.extend([row for row in candidates if row['collection'] == collection][:15])
 
     write_csv(output / 'possible_photo_pairs_FOR_REVIEW.csv', selected, [
-        'collection', 'image_a', 'image_b', 'structure_inliers',
+        'collection', 'photo_id_a', 'photo_id_b', 'structure_inliers',
         'good_orb_matches', 'colour_similarity', 'phash_hamming',
         'review_status',
     ])
@@ -344,8 +395,10 @@ def run(args):
         ('ammolite', args.ammolite_zip),
         ('microscope', args.microscope_zip),
     ])
+    # Validate the private mapping before writing any result files.
+    photo_ids = validate_photo_mapping(inventory, load_photo_map(args.photo_map))
     matcher = StructureMatcher()
-    unique = record_image_inventory(inventory, blobs, matcher, output)
+    unique = record_image_inventory(inventory, blobs, matcher, output, photo_ids)
 
     microscope_photos = [row for row in unique if row['collection'] == 'microscope']
     general_photos = [row for row in unique if row['collection'] == 'ammolite']
@@ -356,10 +409,10 @@ def run(args):
     )
     sample = sorted(microscope_photos, key=lambda row: row['image_key']) + general_sample
 
-    edited_rows, features = compare_photo_edits(sample, blobs, matcher, output)
+    edited_rows, features = compare_photo_edits(sample, blobs, matcher, output, photo_ids)
     summarize_photo_edits(edited_rows, output)
     candidate_pairs = find_candidate_pairs(
-        microscope_photos, general_sample, features, matcher, output
+        microscope_photos, general_sample, features, matcher, output, photo_ids
     )
 
     settings = {
@@ -387,6 +440,7 @@ def run(args):
             'Separate camera captures and the suggested photo pairs were not evaluated for identification.'
         ),
         'data_handling': 'Input photos accessed from ZIP in memory; no original image bytes exported.',
+        'photo_references': 'Random P-IDs; filenames and SHA-256 hashes are held separately in a private lookup CSV.',
     }
     (output / 'real_photo_run.json').write_text(
         json.dumps(settings, indent=2), encoding='utf-8'
@@ -404,6 +458,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--ammolite-zip', required=True, type=Path)
     p.add_argument('--microscope-zip', required=True, type=Path)
+    p.add_argument('--photo-map', required=True, type=Path,
+                   help='Private CSV mapping source photos to stable anonymous IDs')
     p.add_argument('--out', default=Path('results/real_photo'), type=Path)
     p.add_argument('--seed', default=20261211, type=int)
     p.add_argument('--general-sample', default=24, type=int)
