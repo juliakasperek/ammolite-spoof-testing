@@ -1,6 +1,8 @@
 """Checks for the real-photo test basic image operations."""
 
 import sys
+import csv
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -13,6 +15,8 @@ from run_real_photo_tests import (
     colour_hist,
     colour_score,
     phash,
+    load_photo_map,
+    validate_photo_mapping,
     variations,
 )
 
@@ -41,6 +45,34 @@ class RealPhotoTests(unittest.TestCase):
 
     def test_perceptual_hash_is_stable(self):
         self.assertEqual(phash(self.image), phash(self.image.copy()))
+
+    def test_private_photo_lookup(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / 'lookup.csv'
+            with path.open('w', newline='', encoding='utf-8') as file:
+                writer = csv.DictWriter(file, fieldnames=[
+                    'photo_id', 'original_image_key', 'original_sha256'
+                ])
+                writer.writeheader()
+                writer.writerow({
+                    'photo_id': 'P-123456ABCDEF',
+                    'original_image_key': 'microscope:demo.jpg',
+                    'original_sha256': 'abc123',
+                })
+            mapping = load_photo_map(path)
+            inventory = [{'image_key': 'microscope:demo.jpg', 'sha256': 'abc123'}]
+            self.assertEqual(
+                validate_photo_mapping(inventory, mapping)['microscope:demo.jpg'],
+                'P-123456ABCDEF',
+            )
+            with self.assertRaises(ValueError):
+                validate_photo_mapping(
+                    [{'image_key': 'microscope:demo.jpg', 'sha256': 'wrong'}], mapping
+                )
+            with self.assertRaises(ValueError):
+                validate_photo_mapping(
+                    [{'image_key': 'microscope:missing.jpg', 'sha256': 'abc123'}], mapping
+                )
 
 
 if __name__ == "__main__":
