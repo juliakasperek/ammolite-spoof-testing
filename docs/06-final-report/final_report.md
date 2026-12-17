@@ -10,11 +10,11 @@
 ## 1. Executive Summary
 This report presents the design, threat modeling, attack taxonomy, testing procedures, baseline evaluation, and mitigation roadmap for the **Ammolite optical authentication and spoof-testing framework**. Leveraging Optical Physically Unclonable Function (O-PUF) principles, the system evaluates a **two-gate defense pipeline** combining pre-match image quality and artifact screening (`src/detector.py`) with greyscale structural keypoint matching (`src/matcher.py`).
 
-Across controlled synthetic benchmarks (**120 images**, **334 baseline pairwise comparisons**) and real-photo robustness checks (**49 anonymized specimens**, **294 comparisons**), pairing Gate 1 (`detector.py`) with Gate 2 (`matcher.py`) achieves:
-* **91%** genuine acceptance across normal capture variations (with remaining blurry/aggressive-crop cases routed safely to `Retake`).
-* **100%** impostor rejection across distinct and look-alike synthetic specimens.
-* **100%** rejection of single-axis digital spoofing attacks (screen replay, low-quality JPEG copies, and cut-and-paste splices).
-* **99.7%** (`293 / 294`) real-photo consistency acceptance under normal perturbations.
+Across controlled synthetic benchmarks (**120 images**, **334 baseline pairwise comparisons**) and real-photo robustness checks (**49 photographs**, **294 comparisons**), pairing Gate 1 (`detector.py`) with Gate 2 (`matcher.py`) achieves:
+- **91%** genuine acceptance across normal capture variations (with remaining blurry/aggressive-crop cases routed safely to `Retake`).
+- **100%** impostor rejection across distinct and look-alike synthetic specimens.
+- **100%** rejection of single-axis digital spoofing attacks (screen replay, low-quality JPEG copies, and cut-and-paste splices).
+- **99.7%** (`293 / 294`) real-photo consistency acceptance under normal perturbations.
 
 This report also defines three priority engineering mitigations (**M-1**, **M-2**, **M-3**) and a **physical hardware validation protocol** to close remaining Phase 2 gaps—most notably high-resolution flat 2D prints and real camera JPEG calibration.
 
@@ -23,9 +23,9 @@ This report also defines three priority engineering mitigations (**M-1**, **M-2*
 ## 2. System Architecture & Threat Model (`docs/01-threat-model/`)
 ### 2.1 Security Objectives & Trust Boundaries
 Anchored in O-PUF principles, the framework targets three core objectives: **authenticity** (verifying unique specimen identity), **anti-spoofing** (blocking presentation attacks), and **low false rejection** (usability for genuine captures). Three trust boundaries govern the pipeline:
-* **`TB-1` (Physical-to-Digital):** Capture of the physical Ammolite stone by a camera sensor.
-* **`TB-2` (Ingestion-to-Processing):** Transfer and preprocessing into the authentication pipeline.
-* **`TB-3` (Reference Database):** Enrolled specimen records and comparison thresholds.
+- **`TB-1` (Physical-to-Digital):** Capture of the physical Ammolite stone by a camera sensor.
+- **`TB-2` (Ingestion-to-Processing):** Transfer and preprocessing into the authentication pipeline.
+- **`TB-3` (Reference Database):** Enrolled specimen records and comparison thresholds.
 
 ### 2.2 Two-Gate Defense Pipeline
 All incoming probe images pass through two sequential gates aligned with ISO/IEC 30107-3 outcomes:
@@ -48,12 +48,12 @@ Capture events are evaluated across three groups:
 
 ## 3. Attack Taxonomy (`docs/02-attack-taxonomy/`)
 A prioritized **12-vector attack matrix (`AV-01` to `AV-12`)** categorizes physical, optical, and digital threats under ISO/IEC 30107 PAD standards, mapping directly to `src/spoof_tests/` modules:
-* **Screen & Display Replays (`screen.py`):** Smartphone, tablet, and monitor displays (including dimmed, tilted, and slightly defocused replays).
-* **Lossy Compression & Copy Attacks (`compression.py`):** Re-saved low-quality JPEG copies and resized/cropped grid-shifted replays.
-* **Image Splicing & Composites (`splice.py`):** Cut-and-paste tampering mixing genuine fracture patterns with altered regions.
-* **Impostor & Look-Alike Substitution (`fake_pattern.py`):** Visually similar gems sharing dominant colour palettes but distinct crack geometry.
-* **Environmental & Defocus Degradation (`blur_noise.py`, `geometry.py`, `colour.py`):** Stress-testing genuine capture boundaries.
-* **Residual High-Risk Gap:** Sharp, high-resolution **2D physical prints** that preserve genuine fracture networks without leaving screen moiré, JPEG block artifacts, or splice seams.
+- **Screen & Display Replays (`screen.py`):** Smartphone, tablet, and monitor displays (including dimmed, tilted, and slightly defocused replays).
+- **Lossy Compression & Copy Attacks (`compression.py`):** Re-saved low-quality JPEG copies and resized/cropped grid-shifted replays.
+- **Image Splicing & Composites (`splice.py`):** Cut-and-paste tampering mixing genuine fracture patterns with altered regions.
+- **Impostor & Look-Alike Substitution (`fake_pattern.py`):** Visually similar gems sharing dominant colour palettes but distinct crack geometry.
+- **Environmental & Defocus Degradation (`blur_noise.py`, `geometry.py`, `colour.py`):** Stress-testing genuine capture boundaries.
+- **Residual High-Risk Gap:** Sharp, high-resolution **2D physical prints** that preserve genuine fracture networks without leaving screen moiré, JPEG block artifacts, or splice seams.
 
 ---
 
@@ -63,26 +63,26 @@ All tests run in a reproducible Python virtual environment (`requirements.txt`, 
 | Dataset | Location | Size | Purpose |
 | :--- | :--- | :--- | :--- |
 | **Synthetic Labelled Dataset** | `data/synthetic/` (`src/generate_synthetic.py`) | 120 images (20 gems × 6 variants, 4 look-alike pairs) | Controlled benchmark for matching, look-alike separation, and spoof injection. |
-| **Controlled Real Ammolite Dataset** | `data/controlled/ammolite/` (`.gitignore`) | 413 real captures (49 sampled) | Real-world consistency checks and threshold calibration using anonymized IDs. |
-| **Controlled Texture Dataset** | `data/controlled/texture/` (`.gitignore`) | 29 non-gem textures | Negative background baseline validation. |
+| **Controlled Real Ammolite Dataset** | `data/controlled/ammolite/` (`.gitignore`) | 413 captures (49 photographs sampled) | Real-world consistency checks and threshold calibration using anonymized IDs. |
+| **Controlled Texture Dataset** | `data/controlled/texture/` (`.gitignore`) | 29 microscope photographs | Additional reference microscope captures (Caitlin's Texture folder). |
 
-* **Baseline Matcher Evaluation (`src/test_synthetic.py`):** 334 pairwise greyscale keypoint comparisons (100 genuine, 48 look-alike impostor, 186 unrelated impostor), establishing the `score ≥ 15` cut-off between the highest look-alike score (`14`) and lowest genuine score (`17`).
-* **Perturbation & Spoof Testing (`src/run_attacks.py`):** Evaluated across `strength ∈ {0.2, 0.5, 1.0}` comparing Matcher-Only vs. the Two-Gate Scanner (`detector.py` + `matcher.py`).
-* **Real-Photo Robustness Check:** 49 anonymized real Ammolite photos × 6 normal perturbations = **294 probe-vs-original comparisons**.
+- **Baseline Matcher Evaluation (`src/test_synthetic.py`):** 334 pairwise greyscale keypoint comparisons (100 genuine, 48 look-alike impostor, 186 unrelated impostor), establishing the `score ≥ 15` cut-off between the highest look-alike score (`14`) and lowest genuine score (`17`).
+- **Perturbation & Spoof Testing (`src/run_attacks.py`):** Evaluated across `strength ∈ {0.2, 0.5, 1.0}` comparing Matcher-Only vs. the Two-Gate Scanner (`detector.py` + `matcher.py`).
+- **Real-Photo Robustness Check:** 49 photographs (not 49 confirmed individual gemstones) × 6 normal perturbations = **294 probe-vs-original comparisons**.
 
 ---
 
 ## 5. Measurements & Key Mitigations (`docs/04-measurements-mitigations/`)
 ### 5.1 Baseline Performance Summary (ISO/IEC 30107-3)
-* **Genuine Acceptance (Synthetic Group 1):** `91%` accepted (`0%` false rejects; remaining aggressive blur/crop probes safely routed to `Retake`).
-* **Impostor Rejection (Synthetic Group 2):** `100%` rejected.
-* **Single-Axis Spoof Rejection (Synthetic Group 3):** `100%` blocked (`IAPMR` / `APCER = 0%`).
-* **Real-Photo Consistency:** `293 / 294` (`99.7%`) accepted under normal capture perturbations.
+- **Genuine Acceptance (Synthetic Group 1):** `91%` accepted (`0%` false rejects; remaining aggressive blur/crop probes safely routed to `Retake`).
+- **Impostor Rejection (Synthetic Group 2):** `100%` rejected.
+- **Single-Axis Spoof Rejection (Synthetic Group 3):** `100%` blocked (`IAPMR` / `APCER = 0%`).
+- **Real-Photo Consistency:** `293 / 294` (`99.7%`) accepted under normal capture perturbations.
 
 ### 5.2 Priority Engineering Mitigations
-* **M-1 — Pre-Match Focus & Framing Gating:** Enforce Laplacian variance sharpness gating (`≥ 7.0`) and ROI framing checks prior to keypoint matching to eliminate blur/crop false rejects and prevent defocused spoofs from bypassing artifact checks.
-* **M-2 — Two-Angle Iridescence Liveness Check:** Capture genuine subsurface aragonite platelet colour shifts across two viewing angles (**Angle A** / **Angle B**) to detect flat, high-resolution 2D prints that defeat single-frame static matchers.
-* **M-3 — Artifact Hardening for Compound Attacks:** Strengthen detection against resized/cropped (grid-shifted) JPEG replays, feathered/curved image splices, and compound multi-transform spoofs.
+- **M-1 — Pre-Match Focus & Framing Gating:** Enforce Laplacian variance sharpness gating (`≥ 7.0`) and ROI framing checks prior to keypoint matching to eliminate blur/crop false rejects and prevent defocused spoofs from bypassing artifact checks.
+- **M-2 — Two-Angle Iridescence Liveness Check:** Capture genuine subsurface aragonite platelet colour shifts across two viewing angles (**Angle A** / **Angle B**) to detect flat, high-resolution 2D prints that defeat single-frame static matchers.
+- **M-3 — Artifact Hardening for Compound Attacks:** Strengthen detection against resized/cropped (grid-shifted) JPEG replays, feathered/curved image splices, and compound multi-transform spoofs.
 
 ---
 
@@ -96,9 +96,9 @@ To transition from synthetic benchmarks to production deployment, Phase 2 physic
 ---
 
 ## 7. Supporting Documentation & Repository Map
-* `docs/01-threat-model/threat_model.md` — Security objectives, trust boundaries, Section 3 test-group mapping, and two-gate thresholds.
-* `docs/02-attack-taxonomy/attack_taxonomy.md` — Prioritized 12-vector ISO/IEC 30107 PAD attack matrix.
-* `docs/03-test-procedures/test_procedures.md` — Repeatable environment, synthetic, and real-photo evaluation procedures.
-* `docs/04-measurements-mitigations/mitigations.md` — Baseline benchmarks and **M-1 / M-2 / M-3** mitigation roadmap.
-* `docs/05-physical-validation/physical_validation.md` — Hardware validation protocol and privacy rules.
-* `research/literature_notes.md` — Optical PUF, aragonite platelet interference, and ISO/IEC 30107 reference notes.
+- `docs/01-threat-model/threat_model.md` — Security objectives, trust boundaries, Section 3 test-group mapping, and two-gate thresholds.
+- `docs/02-attack-taxonomy/attack_taxonomy.md` — Prioritized 12-vector ISO/IEC 30107 PAD attack matrix.
+- `docs/03-test-procedures/test_procedures.md` — Repeatable environment, synthetic, and real-photo evaluation procedures.
+- `docs/04-measurements-mitigations/mitigations.md` — Baseline benchmarks and **M-1 / M-2 / M-3** mitigation roadmap.
+- `docs/05-physical-validation/physical_validation.md` — Hardware validation protocol and privacy rules.
+- `research/literature_notes.md` — Optical PUF, aragonite platelet interference, and ISO/IEC 30107 reference notes.
