@@ -25,3 +25,30 @@ The proposed system authenticates physical Ammolite gemstones as **Optical Physi
 
 ## 3. Two-Gated Verification Architecture & Test Mapping
 To prevent single-point failures, verification enforces a **two-gated decision pipeline** (both gates must pass):
+
+## 3. Threat Scenarios & Test Group Mapping
+
+To evaluate the authentication pipeline systematically, potential capture events are divided into three operational evaluation groups. Each group maps directly to specific trust boundaries (`TB-1` to `TB-3`) and ISO/IEC 30107-3 Presentation Attack Detection (PAD) outcomes (Bona Fide vs. Presentation Attack / Zero-Effort Impostor).
+
+### 3.1 Evaluation Group Definitions
+
+| Evaluation Group | Representative Perturbations (`src/spoof_tests/`) | Primary Trust Boundary | Expected Scanner Decision | Risk if Misclassified |
+| :--- | :--- | :--- | :--- | :--- |
+| **Group 1: Normal Variations (Bona Fide)** | `colour.py` (lighting/glare), `geometry.py` (angle, rotation, crop), `blur_noise.py` (mild defocus, sensor grain) | `TB-1` (Physical-to-Digital Capture) | **Accept** (or **Retake** if focus/ROI falls below quality gate) | **False Reject (`BPCER` / FRR):** Genuine owner is inconvenienced or locked out due to environmental capture variance. |
+| **Group 2: Different / Look-Alike Gems (Zero-Effort Impostor)** | `fake_pattern.py` (synthetic look-alike crack networks, distinct Ammolite specimens) | `TB-1` & `TB-3` (Enrolled Reference Comparison) | **Reject** | **False Accept (`FAR`):** An unauthorized stone with superficially similar colour/fracture density passes as the enrolled gem. |
+| **Group 3: Spoofing / Presentation Attacks (PAI)** | `screen.py` (moiré/pixel grid), `screen.py` + `blur_noise.py`, `compression.py` (JPEG copy), `splice.py` (cut-and-paste composite), high-res 2D prints | `TB-1` & `TB-2` (Capture & Ingestion Pipeline) | **Reject** (or **Retake** prior to matching if blurred) | **Attack Presentation Accept (`APCER` / `IAPMR`):** A non-live copy or digital replay of an enrolled gem's crack pattern bypasses verification. |
+
+### 3.2 Two-Gate Defense Mapping Across Threat Scenarios
+
+1. **Gate 1 — Pre-Match Quality & Passive PAD (`src/detector.py`):**
+   * **Sharpness Check (`≥ 7.0`):** Filters out out-of-focus captures before feature matching occurs. This prevents **Group 1** severely blurred genuine stones from colliding with **Group 2** blurry look-alikes and stops **Group 3** blurred screen-replay attacks from masking pixel-grid artifacts via defocus.
+   * **Passive Artifact Checks (`screen ≤ 50`, `JPEG ≤ 1.10`, `seam ≤ 17`):** Targets **Group 3** digital and physical-replay artifacts at `TB-1` and `TB-2` (FFT periodic pixel peaks, `8×8` DCT block discontinuities, and linear splice seams) before the greyscale matcher evaluates structural keypoints.
+2. **Gate 2 — Structural Crack-Pattern Verification (`src/matcher.py`):**
+   * Evaluates greyscale local keypoint correspondences against the enrolled reference (`TB-3`) with an acceptance threshold of **`≥ 15`**.
+   * Because `matcher.py` operates in greyscale to remain invariant to **Group 1** lighting and colour shifts, it reliably separates **Group 1** genuine gems from **Group 2** look-alikes, but relies entirely on Gate 1 (and future two-angle iridescence verification) to block **Group 3** pattern-preserving spoofs.
+
+### 3.3 Residual Threat Gaps Addressed in Phase 2
+
+* **Sharp Physical Replicas (No Digital Artifacts):** High-resolution 2D prints or optical transfers that preserve sharp fracture lines without introducing FFT screen grids, JPEG block boundaries, or splice seams bypass single-frame static checks and require multi-angle iridescence verification.
+* **JPEG Pipeline Ambiguity:** Production scanners that output standard lossy JPEG images can trigger the `8×8` block detector (`JPEG > 1.10`), requiring either uncompressed raw capture at `TB-2` or recalibrated compression thresholds.
+* **Compound & Non-Linear Spoofs:** Rotated/cropped JPEG replays (shifting `8×8` block alignment) and feathered or curved cut-and-paste boundaries require expanded Phase 2 stress testing.
