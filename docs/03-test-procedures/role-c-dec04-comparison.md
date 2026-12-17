@@ -74,7 +74,7 @@ A retake is different from catching a fake. The new check mainly stops the syste
 
 This was tested with synthetic images, not real Ammolite specimens or real photos of a phone screen.
 
-The 184 images do not include a separate test of a different specimen trying to match another specimen's reference.
+This 184-case comparison did not test different-specimen matching. That was checked separately in the later colour-versus-structure experiment.
 
 The results also depend on the OpenCV version. More images and real camera examples would be useful before choosing new limits.
 

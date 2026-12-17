@@ -1,0 +1,33 @@
+{
+  "seed": 20261210,
+  "labels": "data/synthetic/labels.csv",
+  "structure_cutoff": 15,
+  "colour_cutoff_from_development": 0.29,
+  "identities": {
+    "development": [
+      "gem_01",
+      "gem_02",
+      "gem_07",
+      "gem_08",
+      "gem_09",
+      "gem_10",
+      "gem_14",
+      "gem_16",
+      "gem_17",
+      "gem_20"
+    ],
+    "test": [
+      "gem_03",
+      "gem_04",
+      "gem_05",
+      "gem_06",
+      "gem_11",
+      "gem_12",
+      "gem_13",
+      "gem_15",
+      "gem_18",
+      "gem_19"
+    ]
+  },
+  "note": "Synthetic-only baseline; not physical Ammolite security evidence."
+}
