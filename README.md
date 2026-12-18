@@ -274,22 +274,88 @@ So the scanner takes **two photos**, at angle A and angle B, and checks that the
   each time, so a pre-recorded video won't match. Not built yet.
 - The printout is simulated in software. A real print, under real light, may look different.
 
+### 11. Detector on the real Ammolite photos
+
+Until now every limit was set on synthetic gems. `src/run_real_photos.py` runs the same
+single-photo checks (sharpness, screen, JPEG, seam) on all 413 real photos in
+`data/controlled/ammolite/`, and on fakes made from 40 of them (phone screen, JPEG copy,
+cut-and-paste, printout). The matcher isn't used, since there is only one photo per stone.
+Only scores are saved (`results/real_photo_detector.csv`, ignored by git); photos are
+numbered, so no file names or images leave the computer.
+
+**Real photos (should all be accepted)**
+
+| | Accepted | Asked to retake | Flagged as fake |
+|---|---|---|---|
+| All checks on | 0% | 20% | 79% (JPEG check on 411 of 413) |
+| JPEG check off | **77%** | 20% | 3% (seam or screen on 14 of 330 sharp photos) |
+
+**Fakes made from real photos, JPEG check off** (the real photos are already JPEGs, so the
+JPEG check fires on everything and can't tell real from fake here)
+
+| Fake (medium strength) | Accepted | Retake | Caught |
+|---|---|---|---|
+| Phone screen | 0% | 45% | 55% (screen check) |
+| Cut-and-paste (half and half) | 28% | 8% | 65% (mostly seam check) |
+| JPEG copy | 72% | 18% | 10% |
+| Printout | 68% | 28% | 5% |
+
+(At strong strength the "cut-and-paste" replaces the whole photo, so there is no seam left;
+it is just a different gem, which the matcher would reject.)
+
+**Findings**
+
+- The JPEG check can't be used on JPEG photos: it flagged 411 of 413 real gems. This
+  confirms Muddassir's hold-out finding on the full real dataset. The scanner must save
+  uncompressed (PNG/RAW) photos, or the JPEG check has to go.
+- The sharpness limit (7) is too strict for real photos: 1 in 5 real photos was asked to
+  retake (83 of 413). Large 3000-5000 pixel photos were asked to retake more often, but most
+  retakes (60) were normal 1280x720 photos that are soft or slightly out of focus. The limit
+  should be set again on photos from the real scanner, with the photo size fixed.
+- The screen check still works on real photos: no phone-screen fake was accepted.
+- The seam check catches 65% of half-and-half cut-and-paste fakes, but also gave 14 false
+  alarms on real stones (real Ammolite can have sharp colour edges). Its limit needs tuning on real photos.
+- A printout of a real photo gets past the single-photo checks 68% of the time. This matches
+  the synthetic result: only the two-angle check stops printouts. It can't be tested on these
+  photos yet, because there is only one angle per stone.
+
+### 12. Using your own Ammolite photos
+
+All folder locations are in `config.yaml` (copy it from `config.example.yaml`). The scripts
+read it through `src/config.py`, so nothing in the code needs to change:
+
+| Setting | Used by | Default |
+|---|---|---|
+| `synthetic_dir` | `generate_synthetic.py`, `test_synthetic.py`, `run_attacks.py`, `generate_two_angle.py`, `run_two_angle.py` | `data/synthetic` |
+| `two_angle_dir` | `generate_two_angle.py`, `run_two_angle.py` | `data/two_angle` |
+| `real_photos_dir` | `run_real_photos.py` | `data/controlled/ammolite` |
+| `results_dir` | all test scripts | `results` |
+
+To test a new set of real Ammolite photos:
+
+1. Put the photos in a folder git ignores (anything under `data/controlled/` is safe).
+2. Set `real_photos_dir` in `config.yaml` to that folder.
+3. Run `python src/run_real_photos.py` and read the summary.
+4. If real photos are being flagged or asked to retake, set the limits at the top of
+   `src/detector.py` again (each limit should sit just above the highest real score).
+5. For the matcher and two-angle check, the photos need the same layout as the synthetic set:
+   one folder per stone with `reference.png` plus new photos (see `generate_synthetic.py` and
+   `labels.csv`), and `angle_a.png` / `angle_b.png` for the two-angle check. Point
+   `synthetic_dir` and `two_angle_dir` at those folders.
+
 ### Next steps
 
-- Decide with the team and employer whether the real scanner saves JPEG or uncompressed
-  photos, and change or document the JPEG check to match
+- Decide with the employer whether the real scanner saves JPEG or uncompressed photos. The
+  real-photo test shows the JPEG check flags 411 of 413 real JPEG photos, so it only works
+  with uncompressed photos
+- Set the sharpness and seam limits again on photos from the real scanner (section 11)
 - Measure how much real Ammolite changes colour between two angles, and set the two-angle
   limit again on real stones
-- Add challenge-response (the scanner picks the angle or light direction at random) so a
-  video of the gem being tilted can't fool the two-angle check
+- Build challenge-response (the scanner picks the light direction at random) so a video of
+  the gem being tilted can't fool the two-angle check (plan in `docs/04-measurements-mitigations/`, M-4)
 - Test more combined spoofs (for example cut-and-paste + JPEG, or screen + rotate)
-- Run the photo changes and the detector on the real Ammolite photos in `data/controlled/`,
-  not only on the synthetic gems (results stay local, since the photos are controlled), and
-  set the limits again on real photos
-- Finish `docs/01-threat-model/` (section 3 is cut off) and match the three groups to it
 - Put the sharpness check, matcher, detector and two-angle check together into one verify step
   (saved photo + two new photos -> accept, retake or reject), so the scanner's decision lives in one place
-- Read data locations from `config.yaml` instead of fixed paths (low priority)
 
 ## Repository layout
 
@@ -310,6 +376,8 @@ So the scanner takes **two photos**, at angle A and angle B, and checks that the
 | `src/run_attacks.py` | Tests every photo change against the scanner, by group, with and without the detector |
 | `src/generate_two_angle.py` | Makes angle A and angle B photos of the synthetic gems |
 | `src/run_two_angle.py` | Tests the two-angle colour check against printouts and phone screens |
+| `src/run_real_photos.py` | Runs the single-photo checks on the real Ammolite photos and fakes made from them |
+| `src/config.py` | Reads the folder locations from `config.yaml` |
 | `data/sample/` | Public, open-license, or simulated images (record each image's source and licence) |
 | `data/controlled/` | Controlled Ammolite and texture images; ignored by git, never committed |
 | `data/synthetic/` | Generated synthetic dataset; ignored by git, recreate with the generator |
@@ -335,6 +403,7 @@ python src/test_synthetic.py        # runs the 334 comparisons (about 30 seconds
 python src/run_attacks.py           # makes the fakes and tests them (about 40 seconds)
 python src/generate_two_angle.py    # makes the angle A and angle B photos (a few seconds)
 python src/run_two_angle.py         # tests printouts and screens with the two-angle check (about 30 seconds)
+python src/run_real_photos.py       # checks the real photos and fakes made from them (about 30 seconds)
 ```
 
 ## Team
