@@ -34,10 +34,11 @@ import cv2
 import numpy as np
 
 from generate_synthetic import smooth_noise, add_sensor_noise
+from config import folder
 
 # ---------------- Settings ----------------
-GEMS_DIR = Path("data/synthetic")       # where the gems from generate_synthetic.py are
-OUTPUT_DIR = Path("data/two_angle")     # where the two-angle photos are saved
+GEMS_DIR = folder("synthetic_dir")      # where the gems from generate_synthetic.py are
+OUTPUT_DIR = folder("two_angle_dir")    # where the two-angle photos are saved
 MIN_SHIFT = 10                          # smallest colour change when tilted (colour wheel steps, 0-180)
 MAX_SHIFT = 35                          # biggest colour change when tilted
 SEED = 2026                             # fixed starting number, so every run gives the same photos

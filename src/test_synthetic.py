@@ -37,10 +37,11 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from matcher import match
+from config import folder
 
 # ---------------- Settings ----------------
-LABELS = Path("data/synthetic/labels.csv")   # made by generate_synthetic.py
-RESULTS_DIR = Path("results")                 # where scores and the chart are saved
+LABELS = folder("synthetic_dir") / "labels.csv"   # made by generate_synthetic.py
+RESULTS_DIR = folder("results_dir")           # where scores and the chart are saved
 CUTOFFS = [10, 15, 20, 30, 50, 100]          # cut-offs to report error rates for
 # Dot colours on the chart for each group
 COLOURS = {"genuine": "#2a78d6", "look-alike": "#eb6834", "impostor": "#1baf7a"}

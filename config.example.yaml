@@ -1,4 +1,16 @@
-# Copy to config.yaml and point these at your own data.
-# Swap in the controlled Ammolite dataset here once it's available.
-data_dir: data/sample
-output_dir: results
+# Folder locations for all the scripts in src/.
+# Copy this file to config.yaml and change the folders there (config.yaml is not committed).
+# Folders are relative to the project folder, or you can give a full path.
+
+# Synthetic gems (made by: python src/generate_synthetic.py)
+synthetic_dir: data/synthetic
+
+# Angle A / angle B photos for the two-angle check (made by: python src/generate_two_angle.py)
+two_angle_dir: data/two_angle
+
+# Real Ammolite photos. Point this at the controlled dataset when it is available.
+# Never put real photos in a folder that git tracks.
+real_photos_dir: data/controlled/ammolite
+
+# Where scores, charts and tested photos are saved
+results_dir: results

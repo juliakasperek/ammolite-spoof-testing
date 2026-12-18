@@ -65,9 +65,10 @@ from spoof_tests.compression import compress
 from spoof_tests.screen import screen_photo
 from spoof_tests.splice import splice
 from spoof_tests.fake_pattern import fake_gem
+from config import folder
 
 # ---------------- Settings ----------------
-RESULTS_DIR = Path("results")
+RESULTS_DIR = folder("results_dir")          # set in config.yaml
 FAKES_DIR = RESULTS_DIR / "attacks"          # where the changed photos are saved
 CUTOFF = 15                                   # score needed to say "same gem" (from test_synthetic.py)
 STRENGTHS = {"weak": 0.2, "medium": 0.5, "strong": 1.0}

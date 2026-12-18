@@ -34,9 +34,10 @@ from pathlib import Path
 
 import cv2
 import numpy as np
+from config import folder
 
 # ---------------- Settings (change these if needed) ----------------
-OUTPUT_DIR = Path("data/synthetic")                    # where the images are saved
+OUTPUT_DIR = folder("synthetic_dir")                   # where the images are saved (set in config.yaml)
 NUM_GEMS = 20                                          # how many fake gems to make
 LOOKALIKE_PAIRS = [(1, 2), (3, 4), (5, 6), (7, 8)]   # gem numbers that look alike
 IMAGE_SIZE = 768                                       # pixels (square images)

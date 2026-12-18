@@ -36,11 +36,12 @@ from matcher import match
 from detector import check, sharpness_score, colour_shift_score, SHARP_LIMIT, COLOUR_SHIFT_LIMIT
 from spoof_tests.print_copy import print_copy, tilt_flat
 from spoof_tests.screen import screen_photo
+from config import folder
 
 # ---------------- Settings ----------------
-GEMS_DIR = Path("data/synthetic")       # the scanner's saved photo of each gem (reference.png)
-TWO_ANGLE_DIR = Path("data/two_angle")  # the angle A and angle B photos
-RESULTS_DIR = Path("results")
+GEMS_DIR = folder("synthetic_dir")      # the scanner's saved photo of each gem (reference.png)
+TWO_ANGLE_DIR = folder("two_angle_dir") # the angle A and angle B photos
+RESULTS_DIR = folder("results_dir")
 PHOTOS_DIR = RESULTS_DIR / "two_angle"  # where the tested photos are saved
 CUTOFF = 15                             # matcher score needed to say "same gem"
 STRENGTHS = {"weak": 0.2, "medium": 0.5, "strong": 1.0}
