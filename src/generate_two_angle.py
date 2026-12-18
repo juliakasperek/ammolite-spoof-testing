@@ -74,6 +74,7 @@ def tilt_colours(img, rng):
 
 
 def main():
+    """Make an angle A and an angle B photo for every synthetic gem."""
     # Only folders named exactly like gem_01 ... gem_20 (skips copies like "gem_14 2")
     gems = sorted(p for p in GEMS_DIR.glob("gem_[0-9][0-9]") if p.is_dir())
     if not gems:

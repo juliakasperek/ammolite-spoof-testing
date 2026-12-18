@@ -63,6 +63,8 @@ def attempts(angle_a, angle_b, seed):
 
 
 def main():
+    """Try a real gem, a printout and a phone screen for every gem, with the old
+    scanner (photo A only) and the new one (with the colour check), and save the scores."""
     gem_ids = sorted(p.name for p in TWO_ANGLE_DIR.glob("gem_[0-9][0-9]"))
     if not gem_ids:
         print(f"No photos in {TWO_ANGLE_DIR}/. Run python src/generate_two_angle.py first.")

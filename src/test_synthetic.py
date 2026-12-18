@@ -149,6 +149,7 @@ def plot(by_group, path):
 
 
 def main():
+    """Compare every pair of synthetic photos and report how well the matcher does."""
     # 1. Read the labels and work out which images to compare
     gems, partner = load_labels()
     comps = build_comparisons(gems, partner)

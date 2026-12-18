@@ -234,6 +234,7 @@ def add_sensor_noise(img, rng):
 
 
 def main():
+    """Make all the synthetic gems, save their photos, and write labels.csv."""
     rng = np.random.default_rng(MASTER_SEED)
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 

@@ -59,6 +59,7 @@ def outcome(img):
 
 
 def row(kind, attack, strength, photo_number, img):
+    """Run the checks on one photo and return one line for the results file."""
     result, sharp, scores, caught_by = outcome(img)
     return {"kind": kind, "attack": attack, "strength": strength, "photo": photo_number,
             "height": img.shape[0], "width": img.shape[1],
@@ -85,6 +86,7 @@ def summary(rows, title):
 
 
 def main():
+    """Check every real photo, then fakes made from a sample of them, and print a summary."""
     # Photos are numbered (photo 1, 2, ...) so no file names end up in the results
     paths = sorted(p for p in PHOTOS_DIR.iterdir() if p.suffix.lower() in (".jpg", ".jpeg", ".png"))
     if not paths:
@@ -120,7 +122,8 @@ def main():
 
     real = [r for r in rows if r["kind"] == "real"]
     summary(real, "PART 1 - Real photos (should be ACCEPTED)")
-    # Same photos with the JPEG check ignored, for the JPEG decision
+    # Same photos again, but ignoring the JPEG check. This shows what would happen
+    # if the real scanner saves JPEGs and the JPEG check has to be turned off.
     no_jpeg = []
     for r in real:
         others = [c for c in r["caught_by"].split("+") if c and c != "jpeg"]

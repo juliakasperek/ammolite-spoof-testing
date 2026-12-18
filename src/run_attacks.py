@@ -237,6 +237,7 @@ def plot(rows_by_change, path):
 
 
 def main():
+    """Make every fake and normal change, test each one, and save the scores and chart."""
     # 1. Read the labels: gems["gem_01"]["angle"] = path to that photo
     gems, _ = load_labels()
     gem_ids = sorted(gems)

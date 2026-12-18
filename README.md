@@ -5,7 +5,48 @@ authentication system. Riipen LevelUp project.
 
 > Private repository. Check with the employer before sharing code or results outside the team.
 
-## Progress so far
+## Start here
+
+**What this is:** a set of Python tools and documents for testing whether a scanner that
+identifies Ammolite stones by their crack pattern and colour can be fooled with fakes
+(phone screens, printouts, edited photos, look-alike gems). There was no real scanner or
+dataset, so the code uses a stand-in scanner and made-up (synthetic) gems, and is set up so
+real photos can be swapped in later.
+
+**Main results**
+
+- The matcher tells gems apart with no mistakes on the synthetic set (cut-off score 15).
+- The fake detector stops all the screen, JPEG and cut-and-paste fakes we made (17% → 100%).
+- A good printout gets past every single-photo check. The two-angle colour check stops all of
+  them (100% → 0%) while still accepting every real gem.
+- On the 413 real photos, the JPEG check calls almost every real gem fake, because the photos
+  are already JPEGs. The scanner should save uncompressed photos.
+- Still open: a video of the gem being tilted, which needs challenge-response (random lighting).
+
+**Quick start** (Mac or Linux; on Windows use `venv\Scripts\activate`)
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+cp config.example.yaml config.yaml
+python src/generate_synthetic.py      # make the synthetic gems
+python src/run_attacks.py             # test every fake against the scanner
+python src/generate_two_angle.py      # make the two-angle photos
+python src/run_two_angle.py           # test the two-angle colour check
+```
+
+**Where to find things**
+
+| I want to... | Go to |
+|---|---|
+| Understand how the matcher, detector and two-angle check work | Sections 4, 8 and 10 below |
+| See all the test results | Sections 6, 9, 10 and 11 below |
+| Run the tests on my own Ammolite photos | Section 12 below |
+| Read the threat model, attack list or recommendations | `docs/` (see Repository layout) |
+| Read the full write-up or see the slides | `docs/06-final-report/` |
+
+## What we built, step by step
 
 ### 1. Repository structure
 
