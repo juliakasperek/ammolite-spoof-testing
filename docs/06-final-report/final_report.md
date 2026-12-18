@@ -113,3 +113,19 @@ To transition from synthetic benchmarks to production deployment, Phase 2 physic
 - `docs/04-measurements-mitigations/mitigations.md` — Baseline benchmarks, real-photo detector results, and **M-1 to M-4** mitigation roadmap.
 - `docs/05-physical-validation/physical_validation.md` — Hardware validation protocol and privacy rules.
 - `research/literature_notes.md` — Optical PUF, aragonite platelet interference, and ISO/IEC 30107 reference notes.
+
+---
+
+## 8. References
+1. **ISO/IEC 30107-1:2023** — *Information technology — Biometric presentation attack detection — Part 1: Framework.* International Organization for Standardization (ISO).  
+   Used to define presentation attacks (such as printed photos and phone screen replays), liveness checks, and how fake vs. real scans are categorized.
+2. **ISO/IEC 30107-3:2023** — *Information technology — Biometric presentation attack detection — Part 3: Testing and reporting.* International Organization for Standardization (ISO).  
+   Used for standard anti-spoofing test metrics—specifically measuring how often fake samples get accepted (`APCER`) versus how often genuine gems get rejected (`BPCER`).
+3. **Pappu, R., Recht, B., Taylor, J., & Gershenfeld, N. (2002).** *Physical One-Way Functions.* Science, 297(5589), 2026–2030.  
+   The foundational paper introducing Optical Physical Unclonable Functions (O-PUFs)—the idea that natural, random microscopic structures act like uncopyable hardware fingerprints when illuminated.
+4. **Arppe, R., & Sørensen, T. J. (2017).** *Physical unclonable functions generated through chemical methods for anti-counterfeiting.* Nature Reviews Chemistry, 1(4), 0031.  
+   Explains how microscopic surface patterns and randomness are registered during enrollment and verified later to prevent counterfeiting.
+5. **Myung, J. H., et al. (2025).** *A guide for assessing optically imaged physically unclonable functions.* Applied Physics Reviews, 12(2), 021314.  
+   Covers how optical PUF scanners compare repeated photos of the same object (intra-class matching) against different objects (inter-class matching) to set reliable pass/fail thresholds.
+6. **Ramachandra, R., & Busch, C. (2017).** *Presentation Attack Detection Methods for Biometric Systems: A Comprehensive Survey.* ACM Computing Surveys, 50(1), 1–37.  
+   Provides methods for catching digital replay and print spoofs by detecting screen pixel grids, moiré patterns, glare, and image quality degradation.
