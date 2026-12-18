@@ -15,8 +15,9 @@ Across controlled synthetic benchmarks (**120 images**, **334 baseline pairwise 
 - **100%** impostor rejection across distinct and look-alike synthetic specimens.
 - **100%** rejection of single-axis digital spoofing attacks (screen replay, low-quality JPEG copies, and cut-and-paste splices).
 - **99.7%** (`293 / 294`) real-photo consistency acceptance under normal perturbations.
+- **0%** acceptance of high-quality 2D printouts once the two-angle colour check (**M-2**) is enabled, down from **100%** with single-photo checks only, while still accepting **100%** of genuine gems (synthetic two-angle benchmark).
 
-This report also defines three priority engineering mitigations (**M-1**, **M-2**, **M-3**) and a **physical hardware validation protocol** to close remaining Phase 2 gaps—most notably high-resolution flat 2D prints and real camera JPEG calibration.
+This report also defines three priority engineering mitigations (**M-1**, **M-2**, **M-3**) and a **physical hardware validation protocol** to close remaining Phase 2 gaps—most notably calibrating the two-angle check on real stones, video replay of a tilting gem, and real camera JPEG calibration.
 
 ---
 
@@ -36,13 +37,14 @@ All incoming probe images pass through two sequential gates aligned with ISO/IEC
 | **Gate 1B** | `src/detector.py` | FFT Screen Grid Peak | `≤ 50` | **Reject** (screen replay detected) |
 | **Gate 1B** | `src/detector.py` | `8×8` JPEG Block Boundary Ratio | `≤ 1.10` | **Reject** (JPEG copy artifact detected) |
 | **Gate 1B** | `src/detector.py` | Linear Splice Seam Gradient | `≤ 17` | **Reject** (cut-and-paste seam detected) |
+| **Gate 1C** | `src/detector.py` | Two-Angle Colour Shift (`colour_shift_score`, Angle A vs. Angle B) | `≥ 5` | **Reject** (flat print / screen copy detected) |
 | **Gate 2** | `src/matcher.py` | Greyscale Keypoint Match Score | `≥ 15` | **Reject** (impostor / look-alike) |
 
 ### 2.3 Evaluation Group Mapping
 Capture events are evaluated across three groups:
 1. **Group 1 — Normal Variations (Bona Fide):** Lighting, angle, rotation, crop, mild defocus, and sensor grain (`colour.py`, `geometry.py`, `blur_noise.py`) → **Expected: Accept** (or **Retake** if below quality gate).
 2. **Group 2 — Different / Look-Alike Gems (Zero-Effort Impostor):** Distinct fracture patterns with matching colour palettes (`fake_pattern.py`) → **Expected: Reject**.
-3. **Group 3 — Spoofing / Presentation Attacks (PAI):** Screen replays, blurred screens, JPEG copies, and splices (`screen.py`, `compression.py`, `splice.py`) → **Expected: Reject**.
+3. **Group 3 — Spoofing / Presentation Attacks (PAI):** Screen replays, blurred screens, JPEG copies, splices, and high-quality 2D printouts (`screen.py`, `compression.py`, `splice.py`, `print_copy.py`) → **Expected: Reject**.
 
 ---
 
@@ -53,7 +55,8 @@ A prioritized **12-vector attack matrix (`AV-01` to `AV-12`)** categorizes physi
 - **Image Splicing & Composites (`splice.py`):** Cut-and-paste tampering mixing genuine fracture patterns with altered regions.
 - **Impostor & Look-Alike Substitution (`fake_pattern.py`):** Visually similar gems sharing dominant colour palettes but distinct crack geometry.
 - **Environmental & Defocus Degradation (`blur_noise.py`, `geometry.py`, `colour.py`):** Stress-testing genuine capture boundaries.
-- **Residual High-Risk Gap:** Sharp, high-resolution **2D physical prints** that preserve genuine fracture networks without leaving screen moiré, JPEG block artifacts, or splice seams.
+- **2D Physical Prints (`print_copy.py`):** Sharp, high-resolution printouts that preserve genuine fracture networks without leaving screen moiré, JPEG block artifacts, or splice seams. These bypass all single-frame checks and are now addressed by the two-angle colour check (Gate 1C).
+- **Residual High-Risk Gap:** A **video replay** of the genuine gem being tilted, which would reproduce angle-dependent colour change. Mitigation requires challenge-response capture (scanner-selected random angle or light direction).
 
 ---
 
@@ -69,6 +72,7 @@ All tests run in a reproducible Python virtual environment (`requirements.txt`, 
 - **Baseline Matcher Evaluation (`src/test_synthetic.py`):** 334 pairwise greyscale keypoint comparisons (100 genuine, 48 look-alike impostor, 186 unrelated impostor), establishing the `score ≥ 15` cut-off between the highest look-alike score (`14`) and lowest genuine score (`17`).
 - **Perturbation & Spoof Testing (`src/run_attacks.py`):** Evaluated across `strength ∈ {0.2, 0.5, 1.0}` comparing Matcher-Only vs. the Two-Gate Scanner (`detector.py` + `matcher.py`).
 - **Real-Photo Robustness Check:** 49 photographs (not 49 confirmed individual gemstones) × 6 normal perturbations = **294 probe-vs-original comparisons**.
+- **Two-Angle Colour Check (`src/generate_two_angle.py`, `src/run_two_angle.py`):** Angle A / Angle B image pairs for all 20 synthetic gems (`data/two_angle/`, `.gitignore`), with each colour patch shifting 10–35 hue steps between angles. Each gem is tested as a genuine capture, a 2D printout, and a phone-screen replay at three strengths, comparing the single-photo scanner against the scanner with the colour check. Scores saved to `results/two_angle_scores.csv`.
 
 ---
 
@@ -78,10 +82,11 @@ All tests run in a reproducible Python virtual environment (`requirements.txt`, 
 - **Impostor Rejection (Synthetic Group 2):** `100%` rejected.
 - **Single-Axis Spoof Rejection (Synthetic Group 3):** `100%` blocked (`IAPMR` / `APCER = 0%`).
 - **Real-Photo Consistency:** `293 / 294` (`99.7%`) accepted under normal capture perturbations.
+- **Two-Angle Colour Check (Synthetic):** Genuine gems `100%` accepted (colour shift `18–25`); 2D printouts `0%` accepted at all strengths (colour shift `~1`, previously `100%` accepted); phone-screen replays `0%` accepted (colour shift `0–2`).
 
 ### 5.2 Priority Engineering Mitigations
 - **M-1 — Pre-Match Focus & Framing Gating:** Enforce Laplacian variance sharpness gating (`≥ 7.0`) and ROI framing checks prior to keypoint matching to eliminate blur/crop false rejects and prevent defocused spoofs from bypassing artifact checks.
-- **M-2 — Two-Angle Iridescence Liveness Check:** Capture genuine subsurface aragonite platelet colour shifts across two viewing angles (**Angle A** / **Angle B**) to detect flat, high-resolution 2D prints that defeat single-frame static matchers.
+- **M-2 — Two-Angle Iridescence Liveness Check:** Capture genuine subsurface aragonite platelet colour shifts across two viewing angles (**Angle A** / **Angle B**) to detect flat, high-resolution 2D prints that defeat single-frame static matchers. **Status: implemented and tested on synthetic data** (`detector.colour_shift_score`, limit `5`). The amount of real colour shift is simulated and must be measured on real stones at known angles before the limit is final. A video replay of a tilting gem is not yet covered and needs challenge-response capture.
 - **M-3 — Artifact Hardening for Compound Attacks:** Strengthen detection against resized/cropped (grid-shifted) JPEG replays, feathered/curved image splices, and compound multi-transform spoofs.
 
 ---
@@ -91,7 +96,8 @@ To transition from synthetic benchmarks to production deployment, Phase 2 physic
 1. **Capture Format Decision:** Confirm whether production scanners output uncompressed **PNG/RAW** or **lossy JPEG** to properly calibrate or replace the `8×8` JPEG block-boundary check.
 2. **Optical Rig & Specimen Set:** Fixed-distance macro capture rig supporting **Angle A** (straight-on) and **Angle B** (tilted) views with 15–30 real Ammolite stones stored locally under anonymized coded IDs (`.gitignore` enforced).
 3. **Physical PAD Test Matrix:** Live testing of smartphone/tablet/laptop screen replays, matte and glossy 2D prints, grid-shifted JPEG replays, and physical/digital splices.
-4. **Target Acceptance Criteria:** Maintain `BPCER` near `0%`, target `APCER` / `IAPMR = 0%`, and tune the `Retake` threshold for real-world usability.
+4. **Two-Angle Calibration & Challenge-Response:** Measure real Ammolite colour shift between Angle A and Angle B to set the `colour_shift_score` limit, and add scanner-selected random angle or light direction to block pre-recorded video replays.
+5. **Target Acceptance Criteria:** Maintain `BPCER` near `0%`, target `APCER` / `IAPMR = 0%`, and tune the `Retake` threshold for real-world usability.
 
 ---
 
