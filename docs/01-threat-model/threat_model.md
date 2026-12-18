@@ -23,12 +23,9 @@ The proposed system authenticates physical Ammolite gemstones as **Optical Physi
 
 ---
 
-## 3. Two-Gated Verification Architecture & Test Mapping
-To prevent single-point failures, verification enforces a **two-gated decision pipeline** (both gates must pass):
+## 3. Threat Scenarios, Two-Gated Verification & Test Mapping
 
-## 3. Threat Scenarios & Test Group Mapping
-
-To evaluate the authentication pipeline systematically, potential capture events are divided into three operational evaluation groups. Each group maps directly to specific trust boundaries (`TB-1` to `TB-3`) and ISO/IEC 30107-3 Presentation Attack Detection (PAD) outcomes (Bona Fide vs. Presentation Attack / Zero-Effort Impostor).
+To prevent single-point failures, verification enforces a **two-gated decision pipeline** in which both gates must pass (Section 3.2). To evaluate the authentication pipeline systematically, potential capture events are divided into three operational evaluation groups. Each group maps directly to specific trust boundaries (`TB-1` to `TB-3`) and ISO/IEC 30107-3 Presentation Attack Detection (PAD) outcomes (Bona Fide vs. Presentation Attack / Zero-Effort Impostor).
 
 ### 3.1 Evaluation Group Definitions
 
@@ -45,10 +42,13 @@ To evaluate the authentication pipeline systematically, potential capture events
    * **Passive Artifact Checks (`screen ≤ 50`, `JPEG ≤ 1.10`, `seam ≤ 17`):** Targets **Group 3** digital and physical-replay artifacts at `TB-1` and `TB-2` (FFT periodic pixel peaks, `8×8` DCT block discontinuities, and linear splice seams) before the greyscale matcher evaluates structural keypoints.
 2. **Gate 2 — Structural Crack-Pattern Verification (`src/matcher.py`):**
    * Evaluates greyscale local keypoint correspondences against the enrolled reference (`TB-3`) with an acceptance threshold of **`≥ 15`**.
-   * Because `matcher.py` operates in greyscale to remain invariant to **Group 1** lighting and colour shifts, it reliably separates **Group 1** genuine gems from **Group 2** look-alikes, but relies entirely on Gate 1 (and future two-angle iridescence verification) to block **Group 3** pattern-preserving spoofs.
+   * Because `matcher.py` operates in greyscale to remain invariant to **Group 1** lighting and colour shifts, it reliably separates **Group 1** genuine gems from **Group 2** look-alikes, but relies entirely on Gate 1 to block **Group 3** pattern-preserving spoofs.
+3. **Gate 1C — Two-Angle Colour Check (`detector.colour_shift_score`):**
+   * Compares two captures (Angle A and Angle B). Genuine Ammolite changes colour between angles; a flat print or screen does not. A shift below **`5`** is rejected as a flat copy. On synthetic gems this stopped `100%` of printouts that passed every single-photo check, while accepting all genuine gems. The limit must be re-set on real stones.
 
 ### 3.3 Residual Threat Gaps Addressed in Phase 2
 
-* **Sharp Physical Replicas (No Digital Artifacts):** High-resolution 2D prints or optical transfers that preserve sharp fracture lines without introducing FFT screen grids, JPEG block boundaries, or splice seams bypass single-frame static checks and require multi-angle iridescence verification.
-* **JPEG Pipeline Ambiguity:** Production scanners that output standard lossy JPEG images can trigger the `8×8` block detector (`JPEG > 1.10`), requiring either uncompressed raw capture at `TB-2` or recalibrated compression thresholds.
+* **Sharp Physical Replicas (No Digital Artifacts):** High-resolution 2D prints or optical transfers that preserve sharp fracture lines without introducing FFT screen grids, JPEG block boundaries, or splice seams bypass single-frame static checks. Flat prints are now addressed by Gate 1C on synthetic data; validation on real stones is still required.
+* **Video Replay of a Tilting Gem:** A recorded video reproduces genuine angle-dependent colour change and could pass a fixed two-angle check. Requires challenge-response capture (scanner-selected random light direction).
+* **JPEG Pipeline Ambiguity:** Production scanners that output standard lossy JPEG images trigger the `8×8` block detector (`JPEG > 1.10`): on the real controlled photos it fired on `411 / 413` genuine stones. This requires either uncompressed raw capture at `TB-2` or removing the JPEG check.
 * **Compound & Non-Linear Spoofs:** Rotated/cropped JPEG replays (shifting `8×8` block alignment) and feathered or curved cut-and-paste boundaries require expanded Phase 2 stress testing.

@@ -17,7 +17,9 @@ Across controlled synthetic benchmarks (**120 images**, **334 baseline pairwise 
 - **99.7%** (`293 / 294`) real-photo consistency acceptance under normal perturbations.
 - **0%** acceptance of high-quality 2D printouts once the two-angle colour check (**M-2**) is enabled, down from **100%** with single-photo checks only, while still accepting **100%** of genuine gems (synthetic two-angle benchmark).
 
-This report also defines three priority engineering mitigations (**M-1**, **M-2**, **M-3**) and a **physical hardware validation protocol** to close remaining Phase 2 gaps—most notably calibrating the two-angle check on real stones, video replay of a tilting gem, and real camera JPEG calibration.
+Running the single-photo checks on all **413 real controlled photos** (`src/run_real_photos.py`) showed that the `8×8` JPEG check flags `411 / 413` genuine JPEG captures, and that the sharpness and seam limits set on synthetic gems need re-calibration on real scanner images.
+
+This report also defines four priority engineering mitigations (**M-1** to **M-4**) and a **physical hardware validation protocol** to close remaining Phase 2 gaps—most notably calibrating the two-angle check on real stones, video replay of a tilting gem, and real camera JPEG calibration.
 
 ---
 
@@ -49,14 +51,14 @@ Capture events are evaluated across three groups:
 ---
 
 ## 3. Attack Taxonomy (`docs/02-attack-taxonomy/`)
-A prioritized **12-vector attack matrix (`AV-01` to `AV-12`)** categorizes physical, optical, and digital threats under ISO/IEC 30107 PAD standards, mapping directly to `src/spoof_tests/` modules:
+A prioritized **13-vector attack matrix (`AV-01` to `AV-13`)** categorizes physical, optical, and digital threats under ISO/IEC 30107 PAD standards, mapping directly to `src/spoof_tests/` modules:
 - **Screen & Display Replays (`screen.py`):** Smartphone, tablet, and monitor displays (including dimmed, tilted, and slightly defocused replays).
 - **Lossy Compression & Copy Attacks (`compression.py`):** Re-saved low-quality JPEG copies and resized/cropped grid-shifted replays.
 - **Image Splicing & Composites (`splice.py`):** Cut-and-paste tampering mixing genuine fracture patterns with altered regions.
 - **Impostor & Look-Alike Substitution (`fake_pattern.py`):** Visually similar gems sharing dominant colour palettes but distinct crack geometry.
 - **Environmental & Defocus Degradation (`blur_noise.py`, `geometry.py`, `colour.py`):** Stress-testing genuine capture boundaries.
 - **2D Physical Prints (`print_copy.py`):** Sharp, high-resolution printouts that preserve genuine fracture networks without leaving screen moiré, JPEG block artifacts, or splice seams. These bypass all single-frame checks and are now addressed by the two-angle colour check (Gate 1C).
-- **Residual High-Risk Gap:** A **video replay** of the genuine gem being tilted, which would reproduce angle-dependent colour change. Mitigation requires challenge-response capture (scanner-selected random angle or light direction).
+- **Residual High-Risk Gap (`AV-13`):** A **video replay** of the genuine gem being tilted, which would reproduce angle-dependent colour change. Mitigation requires challenge-response capture (scanner-selected random angle or light direction).
 
 ---
 
@@ -73,6 +75,7 @@ All tests run in a reproducible Python virtual environment (`requirements.txt`, 
 - **Perturbation & Spoof Testing (`src/run_attacks.py`):** Evaluated across `strength ∈ {0.2, 0.5, 1.0}` comparing Matcher-Only vs. the Two-Gate Scanner (`detector.py` + `matcher.py`).
 - **Real-Photo Robustness Check:** 49 photographs (not 49 confirmed individual gemstones) × 6 normal perturbations = **294 probe-vs-original comparisons**.
 - **Two-Angle Colour Check (`src/generate_two_angle.py`, `src/run_two_angle.py`):** Angle A / Angle B image pairs for all 20 synthetic gems (`data/two_angle/`, `.gitignore`), with each colour patch shifting 10–35 hue steps between angles. Each gem is tested as a genuine capture, a 2D printout, and a phone-screen replay at three strengths, comparing the single-photo scanner against the scanner with the colour check. Scores saved to `results/two_angle_scores.csv`.
+- **Real-Photo Detector Check (`src/run_real_photos.py`):** Sharpness, screen, JPEG and seam checks run on all 413 real controlled photos, plus phone-screen, JPEG, cut-and-paste and printout fakes made from a fixed sample of 40. Folder locations are read from `config.yaml` (`src/config.py`), so a future controlled dataset can be swapped in without code changes. Only scores are saved; photos are referenced by number.
 
 ---
 
@@ -83,11 +86,13 @@ All tests run in a reproducible Python virtual environment (`requirements.txt`, 
 - **Single-Axis Spoof Rejection (Synthetic Group 3):** `100%` blocked (`IAPMR` / `APCER = 0%`).
 - **Real-Photo Consistency:** `293 / 294` (`99.7%`) accepted under normal capture perturbations.
 - **Two-Angle Colour Check (Synthetic):** Genuine gems `100%` accepted (colour shift `18–25`); 2D printouts `0%` accepted at all strengths (colour shift `~1`, previously `100%` accepted); phone-screen replays `0%` accepted (colour shift `0–2`).
+- **Detector on Real Controlled Photos (`413` photos):** the JPEG check fires on `411 / 413` genuine JPEG captures. With it turned off, `77%` are accepted, `20%` are asked to retake (sharpness `< 7`), and `3%` are falsely flagged by the seam/screen checks. No phone-screen fake made from a real photo was accepted, while `68%` of printouts of real photos passed the single-photo checks, confirming the need for M-2.
 
 ### 5.2 Priority Engineering Mitigations
 - **M-1 — Pre-Match Focus & Framing Gating:** Enforce Laplacian variance sharpness gating (`≥ 7.0`) and ROI framing checks prior to keypoint matching to eliminate blur/crop false rejects and prevent defocused spoofs from bypassing artifact checks.
 - **M-2 — Two-Angle Iridescence Liveness Check:** Capture genuine subsurface aragonite platelet colour shifts across two viewing angles (**Angle A** / **Angle B**) to detect flat, high-resolution 2D prints that defeat single-frame static matchers. **Status: implemented and tested on synthetic data** (`detector.colour_shift_score`, limit `5`). The amount of real colour shift is simulated and must be measured on real stones at known angles before the limit is final. A video replay of a tilting gem is not yet covered and needs challenge-response capture.
 - **M-3 — Artifact Hardening for Compound Attacks:** Strengthen detection against resized/cropped (grid-shifted) JPEG replays, feathered/curved image splices, and compound multi-transform spoofs.
+- **M-4 — Challenge-Response Capture:** The reader picks a random sequence of LED light directions for each scan and checks that each frame's colour matches the response enrolled for that light, within a short time window. This blocks pre-recorded video replays of a tilting gem (`AV-13`), which can defeat a fixed two-angle check.
 
 ---
 
@@ -103,8 +108,8 @@ To transition from synthetic benchmarks to production deployment, Phase 2 physic
 
 ## 7. Supporting Documentation & Repository Map
 - `docs/01-threat-model/threat_model.md` — Security objectives, trust boundaries, Section 3 test-group mapping, and two-gate thresholds.
-- `docs/02-attack-taxonomy/attack_taxonomy.md` — Prioritized 12-vector ISO/IEC 30107 PAD attack matrix.
+- `docs/02-attack-taxonomy/attack_taxonomy.md` — Prioritized 13-vector ISO/IEC 30107 PAD attack matrix.
 - `docs/03-test-procedures/test_procedures.md` — Repeatable environment, synthetic, and real-photo evaluation procedures.
-- `docs/04-measurements-mitigations/mitigations.md` — Baseline benchmarks and **M-1 / M-2 / M-3** mitigation roadmap.
+- `docs/04-measurements-mitigations/mitigations.md` — Baseline benchmarks, real-photo detector results, and **M-1 to M-4** mitigation roadmap.
 - `docs/05-physical-validation/physical_validation.md` — Hardware validation protocol and privacy rules.
 - `research/literature_notes.md` — Optical PUF, aragonite platelet interference, and ISO/IEC 30107 reference notes.
