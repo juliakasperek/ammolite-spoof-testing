@@ -225,7 +225,8 @@ slightly blurry "focus" photos.
   synthetic photos get their fine detail partly from added camera noise. The limit will need
   to be set again on real photos.
 - Spoofs that keep the pattern and are sharp but leave no screen, JPEG or seam clue (for
-  example a high-quality print) are not caught yet; the two-angle colour check is meant for those.
+  example a high-quality print) can't be caught from one photo. See section 10 for the
+  two-angle colour check that catches them.
 - The seam check finds straight seams only; a cut-and-paste with a wavy cut could get through.
 - The JPEG check assumes the 8x8 squares line up with the photo's edges. A JPEG that is then
   cropped or resized would move the squares and could get through.
@@ -233,20 +234,61 @@ slightly blurry "focus" photos.
   test on the `role-c-testing` branch: 24 of 32 flagged at JPEG quality 85 and below). This
   is only safe if the real scanner saves uncompressed photos.
 
+### 10. Two-angle colour check (catches printouts)
+
+Real Ammolite changes colour when you tilt it: its colour comes from thin layers inside the
+stone, so green can turn orange or red, and each patch changes by its own amount. A printout
+or a phone screen doesn't do this. Tilting it only makes it brighter or darker, or adds glare.
+
+So the scanner takes **two photos**, at angle A and angle B, and checks that the colours changed.
+
+| File | What it does |
+|---|---|
+| `src/generate_two_angle.py` | Makes an angle A and an angle B photo of each of the 20 synthetic gems. In angle B each patch shifts its colour by 10 to 35 steps (out of 180 on the colour wheel). Saved to `data/two_angle/` (ignored by git). |
+| `src/spoof_tests/print_copy.py` | A high-quality printout of a gem photo (slightly duller colours, lighter darks, faint paper texture), and tilting a flat copy (warp, brightness, glare, no colour change). |
+| `src/detector.py` | New `colour_shift_score()`: lines up photo B on photo A (same "find matching spots" idea as the matcher), then measures the typical colour change. Under 5 = flat copy. |
+| `src/run_two_angle.py` | Tries the real gem, a printout and a phone screen for every gem, with the old scanner (photo A only) and the new scanner (with the colour check). Saves the photos to `results/two_angle/` and the scores to `results/two_angle_scores.csv`. |
+
+**Results** (share of the 20 gems the scanner accepted)
+
+| Attempt | Should | Old scanner (photo A only) | New scanner (with colour check) | Colour change |
+|---|---|---|---|---|
+| Real gem | accept | 100% | **100%** | 18 – 25 |
+| Printout (weak / medium / strong) | reject | 100% / 100% / 100% | **0% / 0% / 0%** | 1 |
+| Phone screen (weak / medium / strong) | reject | 0% / 0% / 0% | **0% / 0% / 0%** | 0 – 2 |
+
+**Findings**
+
+- A good printout gets past every single-photo check: it is sharp, matches the saved photo,
+  and has no screen grid, JPEG squares or seam. The old scanner accepted all of them.
+- With the two-angle colour check, no printout got in, and every real gem was still accepted.
+- Phone screens were already stopped by the single-photo checks; the colour check stops them too.
+
+**Limitations**
+
+- How much real Ammolite changes colour is made up here (10 to 35 steps). It must be measured
+  on real stones at known angles before the limit of 5 means anything for the real scanner.
+  This fits the physical validation plan (`docs/05-physical-validation/`).
+- A **video** of the real gem being tilted, played on a screen, would show changing colours.
+  The fix is "challenge-response": the scanner picks the angle or light direction at random
+  each time, so a pre-recorded video won't match. Not built yet.
+- The printout is simulated in software. A real print, under real light, may look different.
+
 ### Next steps
 
 - Decide with the team and employer whether the real scanner saves JPEG or uncompressed
   photos, and change or document the JPEG check to match
-- Add two-angle captures (angle A and angle B) to the synthetic dataset, and a detector check
-  for colours that don't change between the two angles (real Ammolite does). This is meant
-  to catch spoofs that leave no screen, JPEG or seam clue, such as a high-quality print.
+- Measure how much real Ammolite changes colour between two angles, and set the two-angle
+  limit again on real stones
+- Add challenge-response (the scanner picks the angle or light direction at random) so a
+  video of the gem being tilted can't fool the two-angle check
 - Test more combined spoofs (for example cut-and-paste + JPEG, or screen + rotate)
 - Run the photo changes and the detector on the real Ammolite photos in `data/controlled/`,
   not only on the synthetic gems (results stay local, since the photos are controlled), and
   set the limits again on real photos
 - Finish `docs/01-threat-model/` (section 3 is cut off) and match the three groups to it
-- Put the sharpness check, matcher and detector together into one verify step (saved photo +
-  new photo -> accept, retake or reject), so the scanner's decision lives in one place
+- Put the sharpness check, matcher, detector and two-angle check together into one verify step
+  (saved photo + two new photos -> accept, retake or reject), so the scanner's decision lives in one place
 - Read data locations from `config.yaml` instead of fixed paths (low priority)
 
 ## Repository layout
@@ -264,11 +306,14 @@ slightly blurry "focus" photos.
 | `src/generate_synthetic.py` | Synthetic dataset generator |
 | `src/test_synthetic.py` | Matcher evaluation on the synthetic dataset |
 | `src/spoof_tests/` | Photo changes: one file per change (normal changes, fake gem, and spoofs) |
-| `src/detector.py` | Sharpness check and fake detector (screen, JPEG and seam checks) |
+| `src/detector.py` | Sharpness check, fake detector (screen, JPEG and seam checks) and two-angle colour check |
 | `src/run_attacks.py` | Tests every photo change against the scanner, by group, with and without the detector |
+| `src/generate_two_angle.py` | Makes angle A and angle B photos of the synthetic gems |
+| `src/run_two_angle.py` | Tests the two-angle colour check against printouts and phone screens |
 | `data/sample/` | Public, open-license, or simulated images (record each image's source and licence) |
 | `data/controlled/` | Controlled Ammolite and texture images; ignored by git, never committed |
 | `data/synthetic/` | Generated synthetic dataset; ignored by git, recreate with the generator |
+| `data/two_angle/` | Generated two-angle photos; ignored by git, recreate with `generate_two_angle.py` |
 | `results/` | Test outputs; ignored by git |
 
 ## Setup
@@ -288,6 +333,8 @@ Run these from the repository folder with the environment active (`(venv)` shows
 python src/generate_synthetic.py    # creates the 120 synthetic images (about 10 seconds)
 python src/test_synthetic.py        # runs the 334 comparisons (about 30 seconds)
 python src/run_attacks.py           # makes the fakes and tests them (about 40 seconds)
+python src/generate_two_angle.py    # makes the angle A and angle B photos (a few seconds)
+python src/run_two_angle.py         # tests printouts and screens with the two-angle check (about 30 seconds)
 ```
 
 ## Team

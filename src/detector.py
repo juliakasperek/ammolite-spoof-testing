@@ -17,6 +17,11 @@ The three checks:
 
 Each check gives a score. If a score is above its limit, the photo is called fake.
 
+There is also a two-angle check, which needs TWO photos (angle A and angle B):
+    4. Colour-shift check: real Ammolite changes colour when tilted. A printout
+       or a screen doesn't. If the colours barely change between the two
+       photos, it's a flat copy. This is the only check that catches a good printout.
+
 Before those checks, there is a sharpness check:
     Blur hides the clues above (for example, it smudges a screen's pixel grid),
     and blurry photos are hard for the matcher too. So a photo that is too
@@ -29,6 +34,9 @@ How the limits were chosen:
     The sharpness limit sits between the sharp real photos (lowest 10) and the
     blurred screen fakes (highest 6). The slightly blurry real photos ("focus",
     1 to 10) mostly fall below it, so they are asked to retake too.
+    The colour-shift limit (5) sits between printouts and screens (0 to 2) and
+    the real gems (18 to 25). But the real gems' colour change is made up in
+    generate_two_angle.py, so this limit must be set again on real stones.
 
 How to run (checks one photo):
     source venv/bin/activate
@@ -39,12 +47,16 @@ import sys
 import cv2
 import numpy as np
 
+from matcher import line_up
+
 # ---------------- Limits (a score above the limit = fake) ----------------
 SCREEN_LIMIT = 50
 JPEG_LIMIT = 1.10
 SEAM_LIMIT = 17
 # A sharpness score BELOW this limit = too blurry, ask for a retake
 SHARP_LIMIT = 7
+# Two-angle check: a colour change BELOW this limit = flat copy (print or screen)
+COLOUR_SHIFT_LIMIT = 5
 # --------------------------------------------------------------------------
 
 # Part of the photo to skip on each side (12%). Photos taken at an angle or
@@ -148,6 +160,40 @@ def seam_score(img, width=12):
             # Size of the colour change (distance between the two average colours)
             best = max(best, np.hypot(diff_a, diff_b))
     return float(best)
+
+
+def colour_shift_score(img_a, img_b):
+    """How much the colours changed between two photos of the same thing taken
+    at two angles. Real Ammolite changes colour when tilted (high score);
+    a print or a screen does not (score near 0)."""
+    # 1. Line up photo B on top of photo A, so each pixel shows the same spot
+    #    of the gem in both photos (same "find matching spots" idea as the matcher)
+    grey_a = cv2.cvtColor(img_a, cv2.COLOR_BGR2GRAY)
+    grey_b = cv2.cvtColor(img_b, cv2.COLOR_BGR2GRAY)
+    move, _, _ = line_up(grey_b, grey_a)
+    if move is None:
+        return 0.0            # can't line them up, so we can't see any colour change
+    h, w = grey_a.shape
+    b_on_a = cv2.warpPerspective(img_b, move, (w, h))
+
+    # 2. Compare the colour (hue) of each spot in both photos
+    hsv_a = cv2.cvtColor(middle_part(img_a), cv2.COLOR_BGR2HSV).astype(np.float32)
+    hsv_b = cv2.cvtColor(middle_part(b_on_a), cv2.COLOR_BGR2HSV).astype(np.float32)
+    # Only use spots that are clearly coloured and not too dark in both photos.
+    # Grey, white (glare) and black (cracks) spots have no reliable colour.
+    usable = ((hsv_a[..., 1] > 80) & (hsv_b[..., 1] > 80) &
+              (hsv_a[..., 2] > 60) & (hsv_b[..., 2] > 60))
+    if usable.sum() < 1000:
+        return 0.0            # not enough coloured spots to compare
+    # Hue goes round in a circle (0 to 180, where 180 = 0), so take the short way round
+    change = np.abs((hsv_b[..., 0] - hsv_a[..., 0] + 90) % 180 - 90)
+    # Score: the typical (middle) colour change over all usable spots
+    return float(np.median(change[usable]))
+
+
+def is_flat_copy(img_a, img_b):
+    """True if the colours barely changed between the two angles, like a print or screen."""
+    return colour_shift_score(img_a, img_b) < COLOUR_SHIFT_LIMIT
 
 
 def check(img):

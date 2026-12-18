@@ -47,9 +47,17 @@ def load_gray(path):
 def match(path1, path2):
     """Compare two photos. Returns (inliers, good_matches).
     inliers is the score we use: a higher number means more likely the same piece."""
-    img1 = load_gray(path1)
-    img2 = load_gray(path2)
+    _, mask, good = line_up(load_gray(path1), load_gray(path2))
+    inliers = int(mask.sum()) if mask is not None else 0
+    return inliers, good
 
+
+def line_up(img1, img2):
+    """Work out how to line up grey photo 1 with grey photo 2.
+    Returns (line_up, mask, good_matches):
+      line_up = how to move photo 1 so it sits on top of photo 2 (None if it can't)
+      mask    = which matches agree with that line-up (the inliers)
+    detector.py also uses this, to line up two photos before comparing their colours."""
     # ORB finds up to 2000 distinctive spots per photo and describes each one
     orb = cv2.ORB_create(nfeatures=2000)
     kp1, des1 = orb.detectAndCompute(img1, None)
@@ -57,7 +65,7 @@ def match(path1, path2):
 
     # If either photo has no distinctive spots, they can't match
     if des1 is None or des2 is None:
-        return 0, 0
+        return None, None, 0
 
     # For each spot in photo 1, find its 2 closest look-alikes in photo 2
     matcher = cv2.BFMatcher(cv2.NORM_HAMMING)
@@ -70,7 +78,7 @@ def match(path1, path2):
 
     # Need at least 4 matches to check whether they line up consistently
     if len(good) < 4:
-        return 0, len(good)
+        return None, None, len(good)
 
     # Get the positions of the matching spots in each photo
     pts1 = np.float32([kp1[m.queryIdx].pt for m in good])
@@ -80,10 +88,8 @@ def match(path1, path2):
     # 5.0 = a match counts as lining up if it lands within 5 pixels of where it should be.
     # Find the best way to line up photo 1 with photo 2, and count how many
     # matches agree with it (inliers). Random coincidences won't line up.
-    _, mask = cv2.findHomography(pts1, pts2, cv2.RANSAC, 5.0)
-    inliers = int(mask.sum()) if mask is not None else 0
-
-    return inliers, len(good)
+    move, mask = cv2.findHomography(pts1, pts2, cv2.RANSAC, 5.0)
+    return move, mask, len(good)
 
 
 if __name__ == "__main__":

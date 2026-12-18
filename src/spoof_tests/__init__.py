@@ -21,6 +21,9 @@ The changes fall into three groups (see GROUPS in src/run_attacks.py):
     compression.py   save the photo at low quality (blocky patches)
     screen.py        make it look like a photo of a phone screen
     splice.py        cut part of one gem and paste it onto another
+    print_copy.py    a high-quality printout, and tilting it in front of the camera
 
-src/run_attacks.py runs all of them and checks if the scanner gives the right answer.
+src/run_attacks.py runs all of them (except print_copy.py) and checks if the scanner
+gives the right answer. src/run_two_angle.py tests print_copy.py, because a printout
+can only be caught with two photos taken at two angles.
 """
